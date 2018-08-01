@@ -1,4 +1,3 @@
-# Teaching resources for bioinformatics courses
 ### Table of Contents
 **[OS and software pre-requisites](#os-and-software-pre-requisites)**<br>
 **[QTL mapping pipeline](#qtl-mapping-pipeline)**<br>

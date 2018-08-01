@@ -14,4 +14,3 @@ diego.garrido@crg.eu
 Centre for Genomic Regulation (CRG)  
 Doctor Aiguader, 88  - 08003 BARCELONA<sub>
 
-<sub>_last updated: 01/08/2018_</sub>

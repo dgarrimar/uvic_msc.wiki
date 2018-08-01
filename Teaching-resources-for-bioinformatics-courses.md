@@ -1,6 +1,7 @@
 ### Table of Contents
 **[1. OS and software pre-requisites](#os-and-software-pre-requisites)**<br>
-**[2. QTL mapping pipeline](#qtl-mapping-pipeline)**<br>
+**[2. Background](#background)**<br>
+**[3. eQTL mapping pipeline](#eqtl-mapping-pipeline)**<br>
 **[Contact](#contact)**<br>
 ## 1. OS and software pre-requisites <a name="os-and-software-pre-requisites"></a><br>
 ### 1.1. OS
@@ -21,11 +22,20 @@ You need to install the _Windows Subsystem for Linux (WSL)_ following these [ste
 Although the Docker daemon cannot run directly on _WSL_, you can use the Docker CLI in _WSL_ to connect to a remote Docker daemon running through _Docker for Windows_.
 First, install [Docker for Windows](https://docs.docker.com/docker-for-windows/install/); then, follow these [instructions](https://nickjanetakis.com/blog/setting-up-docker-for-windows-and-wsl-to-work-flawlessly) to install the Docker CLI in the _WSL_.
 
-
-
 #### Mac OS
 
-## 2. QTL mapping pipeline<a name="qtl-mapping-pipeline"></a><br>
+## 2. Background<a name="background"></a><br>
+We need to revisit several basic (and some advanced) concepts on statistics, informatics and molecular biology before addressing the eQTL mapping problem.
+### 2.2. Basics of Bash scripting
+### 2.1. Basics of Git and GitHub 
+### 2.3. Basics of Docker
+### 2.4. Linear regression
+### 2.5. Basic concepts in genomics  
+### 2.6. Genome-Wide Association Studies (GWAS)
+### 2.7. Next-Generation Sequencing (RNA-Seq) 
+
+
+## 3. eQTL mapping pipeline<a name="eqtl-mapping-pipeline"></a><br>
 
 ## Contact<a name="contact"></a><br>
 Diego Garrido Martín  

@@ -20,7 +20,7 @@ You need to install the _Windows Subsystem for Linux (WSL)_ following these [ste
 
 #### Windows 
 Although the Docker daemon cannot run directly on _WSL_, you can use the Docker CLI in _WSL_ to connect to a remote Docker daemon running through _Docker for Windows_.
-First, install [Docker for Windows](https://docs.docker.com/docker-for-windows/install/); then, follow these [instructions](https://nickjanetakis.com/blog/setting-up-docker-for-windows-and-wsl-to-work-flawlessly) to install the Docker CLI in the _WSL_.
+First, install [Docker for Windows](https://docs.docker.com/docker-for-windows/install/) and then follow these [instructions](https://nickjanetakis.com/blog/setting-up-docker-for-windows-and-wsl-to-work-flawlessly) to install the Docker CLI in the _WSL_.
 
 #### Mac OS
 

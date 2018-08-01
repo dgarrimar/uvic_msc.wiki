@@ -26,7 +26,7 @@ First, install [Docker for Windows](https://docs.docker.com/docker-for-windows/i
 
 ## 2. Background<a name="background"></a><br>
 We need to revisit several basic (and some advanced) concepts on statistics, informatics and molecular biology before addressing the eQTL mapping problem.
-### 2.1. Basics of Bash scripting
+### 2.1. Basics of Bash and R programming
 ### 2.2. Basics of Git and GitHub 
 ### 2.3. Basics of Docker
 ### 2.4. Linear regression

@@ -30,12 +30,16 @@ We need to revisit several basic (and some advanced) concepts on statistics, inf
 ### 2.2. Basics of Git and GitHub 
 ### 2.3. Basics of Docker
 ### 2.4. Linear regression
-### 2.5. Basic concepts in genomics  
+### 2.5. Basic concepts in genomics: genomes, genes, variants, LD 
 ### 2.6. Genome-Wide Association Studies (GWAS)
-### 2.7. Next-Generation Sequencing (RNA-Seq) 
+### 2.7. Next-Generation Sequencing (WGS and RNA-Seq) 
 
 
 ## 3. eQTL mapping pipeline<a name="eqtl-mapping-pipeline"></a><br>
+### 3.1. eQTL mapping, co-localization and fine-mapping
+### 3.2. Tutorial
+### 3.3. Build your own pipeline
+
 
 ## Contact<a name="contact"></a><br>
 Diego Garrido Martín  

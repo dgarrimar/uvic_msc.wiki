@@ -36,7 +36,7 @@ We need to revisit several basic (and some advanced) concepts on statistics, inf
 
 
 ## 3. eQTL mapping pipeline<a name="eqtl-mapping-pipeline"></a><br>
-### 3.1. eQTL mapping, co-localization and fine-mapping
+### 3.1. Concepts of eQTL mapping, co-localization and fine-mapping
 ### 3.2. Hands-on
 ### 3.3. Exercises
 

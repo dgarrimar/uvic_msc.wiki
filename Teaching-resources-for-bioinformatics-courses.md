@@ -13,7 +13,7 @@ Make sure your OS fulfills the following requisites:
 #### Linux and Mac OS
 You don't need to do anything! The Bash shell is available on nearly every Linux system and Mac OS.
 #### Windows
-You need to install the _Windows Subsystem for Linux (WSL)_ following these [steps](https://docs.microsoft.com/en-us/windows/wsl/install-win10). Choose [Ubuntu](https://www.microsoft.com/store/p/ubuntu/9nblggh4msv6) from the available distributions.
+You need to install the _Windows Subsystem for Linux (WSL)_ following these [steps](https://docs.microsoft.com/en-us/windows/wsl/install-win10). Choose [Ubuntu](https://www.microsoft.com/store/p/ubuntu/9nblggh4msv6) from the linux distributions available.
 ### 1.3. Docker
 #### Linux
 

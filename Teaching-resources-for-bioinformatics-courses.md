@@ -6,27 +6,29 @@
 ## 1. OS and software pre-requisites <a name="os-and-software-pre-requisites"></a><br>
 ### 1.1. OS
 Make sure your OS fulfills the following requisites:
-- Linux (Preferably Ubuntu >=16.04)
-- Windows 10 __x64__ (>=17.09) 
-- Mac OS ()
+- Linux (Ubuntu >=Trusty/14.04, __64-bit__)
+- Mac (OS X El Capitán >=10.11)
+- Windows 10 Pro (build >=16215, __64-bit__ ) 
+
 
 ### 1.2. Bash
-#### Linux and Mac OS
+#### Linux and Mac
 The Bash shell is available on nearly every Linux system and Mac OS.
 #### Windows
-You need to install the _Windows Subsystem for Linux (WSL)_ following these [steps](https://docs.microsoft.com/en-us/windows/wsl/install-win10). Choose [Ubuntu](https://www.microsoft.com/store/p/ubuntu/9nblggh4msv6) from the linux distributions available.
+You need to install the _Windows Subsystem for Linux (WSL)_ following these [steps](https://docs.microsoft.com/en-us/windows/wsl/install-win10). Choose [Ubuntu](https://www.microsoft.com/store/p/ubuntu/9nblggh4msv6) from the Linux distributions available.
 ### 1.3. Docker
-#### Linux
-
+#### Linux and Mac
+Read the at Docker website to install [Docker for Ubuntu](https://docs.docker.com/install/linux/docker-ce/ubuntu/)
+or [Docker for Mac](https://docs.docker.com/docker-for-mac/install/).
 #### Windows 
 Although the Docker daemon cannot run directly on _WSL_, you can use the Docker CLI in _WSL_ to connect to a remote Docker daemon running through _Docker for Windows_.
 First, install [Docker for Windows](https://docs.docker.com/docker-for-windows/install/) and then follow these [instructions](https://nickjanetakis.com/blog/setting-up-docker-for-windows-and-wsl-to-work-flawlessly) to install the Docker CLI in the _WSL_.
 
-#### Mac OS
+
 
 ## 2. Background<a name="background"></a><br>
 We need to revisit several basic (and some advanced) concepts on statistics, informatics and molecular biology before addressing the eQTL mapping problem.
-### 2.1. Basics of Bash and R programming
+### 2.1. Basics of Bash programming
 ### 2.2. Basics of Git and GitHub 
 ### 2.3. Basics of Docker
 ### 2.4. Linear regression

@@ -27,8 +27,10 @@ First, install [Docker for Windows](https://docs.docker.com/docker-for-windows/i
 
 
 ## 2. Background<a name="background"></a><br>
-We need to revisit several basic (and some advanced) concepts on statistics, informatics and molecular biology before addressing the eQTL mapping problem.
+We need to revisit several basic (and some advanced) concepts on statistics, informatics and molecular biology before addressing the eQTL mapping problem. 
 ### 2.1. Basics of Bash programming
+The Bash shell is the command language interpreter that we will use along the course. The aim of this section is not to provide a comprehensive description of the Bash programming language, but to get to know the most useful commands and be able to write simple scripts.
+
 ### 2.2. Basics of Git and GitHub 
 ### 2.3. Basics of Docker
 ### 2.4. Linear regression

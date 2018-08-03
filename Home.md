@@ -32,6 +32,8 @@ We need to revisit several basic (and some advanced) concepts on statistics, inf
 The Bash shell is the command language interpreter that we will use along the course. The aim of this section is not to provide a comprehensive description of the Bash programming language, but to get to know the most useful commands and be able to write simple scripts. You can find here the [slides](https://github.com/dgarrimar/teaching/slides/bash_programming.pdf) and the [hands-on](https://github.com/dgarrimar/teaching/wiki/Bash--hands-on).
 
 ### 2.2. Basics of Git and GitHub 
+Git is a version control system for tracking changes in computer files and coordinating work on those files among multiple people. It is primarily used for source code management in software development, but it can be used to keep track of changes in any set of files. GitHub is a web-based hosting service for version control using Git. Learn more about Git and GitHub on these [slides](https://github.com/dgarrimar/teaching/slides/git_and_github.pdf) and [hands-on](https://github.com/dgarrimar/teaching/wiki/Git--hands-on).
+
 ### 2.3. Basics of Docker
 ### 2.4. Linear regression
 ### 2.5. Basic concepts in genomics: genomes, genes, variants, LD 

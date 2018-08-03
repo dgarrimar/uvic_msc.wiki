@@ -35,7 +35,7 @@ The Bash shell is the command language interpreter that we will use along the co
 Git is a version control system that enables tracking changes in computer files and coordinating work on those files among multiple collaborators. GitHub is a web-based hosting service for version control using Git. You will use Git and GitHub to access the course materials and to upload the exercises. Learn the basics about them on our [slides](https://github.com/dgarrimar/teaching/slides/git_and_github.pdf) and [hands-on](https://github.com/dgarrimar/teaching/wiki/Git--hands-on).
 
 ### 2.3. Basics of Docker
-Docker is a software that performs operating-system-level virtualization _aka_ containerization. This is an advanced topic in (bio)informatics and we will only cover the most basic concepts and usage. You will need Docker to run most of the software needed for the expression QTL pipeline. You can find here our [slides](https://github.com/dgarrimar/teaching/slides/docker.pdf) and [hands-on](https://github.com/dgarrimar/teaching/wiki/Docker--hands-on).
+Docker is a software that performs operating-system-level virtualization _aka_ containerization. This is an advanced topic in informatics and we will only cover the most basic concepts and usage. You will need Docker to run most of the software needed for the expression QTL pipeline. You can find here our [slides](https://github.com/dgarrimar/teaching/slides/docker.pdf) and [hands-on](https://github.com/dgarrimar/teaching/wiki/Docker--hands-on).
 
 ### 2.4. Linear regression
 ### 2.5. Basic concepts in genomics: genomes, genes, variants, LD 

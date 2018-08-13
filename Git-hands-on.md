@@ -76,7 +76,7 @@ ___Hint:___ You can use `git add filename1 filename2` to add more than one file 
 
 ### git diff
 
-Remember that we wanted fix some flaws in our script. Let's convert to upper-case the input sequence. The script should look like:
+Remember that we wanted fix some flaws in our script. Among them, it does not deal with lower-case sequences. Let's fix it by converting to upper-case the input sequence. Now the script should look like:
 
 ```shell
 #!/bin/bash
@@ -94,7 +94,7 @@ else
   echo "The sequence is not DNA nor RNA"
 fi
 ```
-Nowe this should work properly:
+Notice that now this should work properly:
 
 ```shell
 ./seqClass.sh agtg

@@ -182,7 +182,7 @@ For more advanced (but really useful!) topics, such as branching or working with
 
 # 5. GitHub
 
-Even if during this course we will work just with one collaborator (that's yourself!), it is important to introduce the concept of the _remote repository_. Essentially, _remote repositories_ are versions of your project that are hosted somewhere so that they are accessible to you and your collaborators from different locations. This _somewhere_ is usually the Internet, but it can also be your local machine. For us, it will be our GitHub repository. You can revisit this concepts on the [slides](link). Before starting the GitHub hands-on, please create a [GitHub](https://github.com/) account.
+Even if during this course we will work just with one collaborator (that's yourself!), it is important to introduce the concept of the _remote repository_. Essentially, _remote repositories_ are versions of your project that are hosted somewhere so that they are accessible to you and your collaborators from different locations. This _somewhere_ is usually the Internet, but it can also be your local machine. For us, it will be our GitHub repository. Importantly, GitHub provides a more user-friendly manner to browse your commits and track the changes in your files. Before starting the GitHub hands-on, please create a [GitHub](https://github.com/) account.
 
 ### Create a repository on GitHub
 Create an empty repository in your GitHub account named `seq_analysis`. Make it a remote repository for the local repository you created before, using:

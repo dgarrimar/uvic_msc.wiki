@@ -171,7 +171,7 @@ Still, if you carry out a change, stage and commit, and then decide that you do 
 git reset commit_SHA
 ```
 
-This command works by using the first 7 characters of the SHA of any previous commit. For example, if the SHA of the previous commit is 5d692065cf51a2f50ea8e7b19b5a7ae512f633ba, use `git reset 5d69206` to _come back_ to this commit. HEAD is now set to that previous commit. 
+This command works by using the first 7 characters of the SHA of any previous commit. For example, if the SHA of the previous commit is `5d692065cf51a2f50ea8e7b19b5a7ae512f633ba`, use `git reset 5d69206` to _come back_ to this commit. HEAD is now set to that previous commit. 
 
 ___Task 9:___ Edit your script to add a comment line explaining what it does, stage it and commit. Then use `git reset` to go back to the original commit.  
 __Hint:__ You can use `git log` to get the SHA of the original commit. Note `git log` only shows one commit after resetting!

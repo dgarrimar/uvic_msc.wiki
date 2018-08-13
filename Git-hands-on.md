@@ -163,7 +163,7 @@ What if, before you commit, you accidentally delete an important line from your 
 git reset HEAD filename
 ```
 ___Task 8:___ Remove any line from your script. Then, add the changes to the staging area, and undo this action using `git reset`.   
-___Hint:___ This command resets the file in the staging area to be the same as the HEAD commit. It does not discard file changes from the working directory, it just removes them from the staging area, so you will need to use `git checkout` to recover the erased line in your working dir!
+___Hint:___ This command resets the file in the staging area to be the same as the HEAD commit. It does not discard file changes from the working directory, it just removes them from the staging area, so you will need to use `git checkout` to recover the erased line in your working directory!
 
 Still, if you carry out a change, stage and commit, and then decide that you do not want this edit anymore, you can still revert the change using
 

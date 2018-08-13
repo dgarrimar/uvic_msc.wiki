@@ -1,4 +1,4 @@
-Store all the commands that you run to accomplish each task in `run.sh`. Use `#` to add comments in the script explaining what each command does, e.g.
+Use the `nano` text editor to create a bash script named `run.sh`, where you will store all the commands you need to run to accomplish each of the following tasks. Use `#` to add comments in the script explaining what each command does, as in this example:
 
 ```shell
 ## Author: Diego Garrido
@@ -15,21 +15,23 @@ mkdir newFolder     # I create a new folder named 'newFolder'
 ## Basic directory commands
 
 ___Task 1___
-Here you can practice the commands `cd`, `mkdir`, `rmdir`, `pwd`, `ls`
+Here you can practice the commands `cd`, `cp`, `ls`, `mkdir`, `mv`, `pwd` and `rmdir`
 
 - Go to your `$HOME` directory and create a folder named `bash_HandsOn`. 
 - Within it, create a folder named `task_1`
-- Within `task_1`, make 5 subdirectories, named `bin`, `input`, `output`, `logs`, `trash` and `trash2`
+- Within `task_1`, make 4 subdirectories, named `bin`, `input`, `output`, `logs`, `trash`
 - List the content of `task_1` folder (_long format_, including hidden files)
+- Copy the `trash` directory to `trash2`
+- Rename the `trash` directory to `trash1` 
 - Remove the `trash2` directory
 
 ___Task 2___
-Here you can practice the commands `cp`, `curl`, `history`, `nano`, `rm`, `wget`
+Here you can practice the commands `cp`, `mv`, `rm` and `wget`
 
-- Download the file ___X___ .
+- Download the file ___X___ into the `trash_1` folder.
 - Rename the file you just downloaded to `input.tsv` and move it to the `input` folder
-- Make a copy of the file in the `trash` folder, named `input_copy.tsv`
-- Remove the `trash` folder, together with its content.
+- Make a copy of the file in the `trash1` folder, named `input_copy.tsv`
+- Remove the `trash1` folder, together with its content.
 
 
 

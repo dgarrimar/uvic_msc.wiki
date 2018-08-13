@@ -59,7 +59,7 @@ git status
 ```
 ___Task 2:___ Check the status of the `seq_analysis` project. In the output, notice the file in red under untracked files. Untracked means that Git sees the file but has not started tracking changes yet.
 
-___Hint:___ Review the basic Git work flow [slides](link)!  
+___Hint:___ Review the basic Git workflow in our [slides](../uvic/slides/git_github.pdf)!  
 
 ### git add
 

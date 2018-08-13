@@ -67,7 +67,7 @@ In order for Git to start tracking `seqClass.sh`, the file needs to be added to 
 We can add a file to the staging area with 
 
 ```shell 
-git add filename
+git add seqClass.sh
 ```
 
 ___Task 3:___ Add `seqClass.sh` to the staging are and check the status of the project. In the output, notice that Git indicates the changes to be committed with `new file: seqClass.sh` in green text. Here Git tells us the file was added to the staging area.
@@ -80,7 +80,9 @@ Remember that we wanted fix some flaws in our script. Let's convert to upper-cas
 
 ```shell
 #!/bin/bash
-seq=$(echo $1 | tr a-z A-Z)
+#!/bin/bash
+seq=$1
+seq=$(echo $seq | tr a-z A-Z)
 if [[ $seq =~ ^[ACGTU]+$ ]]; then
   if [[ $seq =~ T ]]; then
     echo "The sequence is DNA"
@@ -96,6 +98,8 @@ fi
 
 Since the file is tracked, we can check the differences between the working directory and the staging area with:  
 
-`git diff filename`
+`git diff seqClass.sh`
+
+
 
 

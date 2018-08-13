@@ -16,7 +16,7 @@
 - `cp <filename1> <dest>` copies a file
 - `cut -d <del> -f <fld> <filename>` from `<filename>`, `<del>`-separated, prints only the `<fld>` field(s).
 - `diff <filename1> <filename2>` compares files, and shows where they differ
-- `grep <pattern> <filename>`  returns the lines of _filename_ where there is a match for _pattern_. `grep -v` returns the lines that _don't_ match the pattern. Other useful options are `-w`, `-F` or `-f`. See $- `gzip <filename>`, `gunzip <filename>` compresses/uncompresses files using gzip algorithm
+- `grep <pattern> <filename>`  returns the lines of `<filename>` where there is a match for `<pattern>`. `grep -v` returns the lines that _don't_ match the pattern. Other useful options are `-w`, `-F` or `-f`. See $- `gzip <filename>`, `gunzip <filename>` compresses/uncompresses files using gzip algorithm
 - `head <filename>`, `tail <filename>` outputs the first/last `-n` lines of file (default: 10 lines)
 - `ls` lists your files in current directory, `ls <dir>` to list files in a specific directory. `ls -l` lists your files in 'long format', which contains the size of the file, the owner, the permissions, and wh$- `more <filename>`, `less <filename>` shows the first part of a file (move with space and type `q` to quit)
 - `mv <filename1> <dest>` moves a file to destination, behavior will change based on 'dest' type (dir: file is placed into dir; file: file will replace dest -useful for renaming-)

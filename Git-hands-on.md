@@ -40,15 +40,21 @@ We will learn the basics of Git by using it to keep track of the changes done in
 
 # 2. Basic Git commands
 
-#### `git init`
+####  git init 
 
-Now that we have started working on our script, let’s turn the `seq_analysis` directory into a Git project. We do this using `git init`. The word `init` means _initialize_. The command sets up all the tools Git needs to begin tracking changes made to the project. 
-___Task 1:___ Initialize an empty Git repo in the `seq_analysis` folder.
-Notice the output `Initialized empty Git repository in: /path/to/git_hands_on/.git/`
+Now that we have started working on our script, let’s turn the `seq_analysis` directory into a Git project. We do this using `git init`. The word _init_ means _initialize_. The command sets up all the tools Git needs to begin tracking changes made to the project.  
 
-#### `git status`
-As you modify `seqClass.sh`, you will be changing the contents of the working directory. You can check the status of those changes with `git status`. Remember the basic Git [WorkFlow](link)!
+___Task 1:___ Initialize an empty Git repo in the `seq_analysis` folder. Notice the message `Initialized empty Git repository in: /path/to/git_hands_on/.git/`  
 
-___Task 2___ Check the status of the seq_analysis project.
+#### git status
+As you modify `seqClass.sh`, you will be changing the contents of the working directory. You can check the status of those changes with `git status`. Remember the basic Git [WorkFlow](link)!  
 
-In the output, notice the file in red under untracked files. Untracked means that Git sees the file but has not started tracking changes yet.
+___Task 2:___ Check the status of the `seq_analysis` project. In the output, notice the file in red under untracked files. Untracked means that Git sees the file but has not started tracking changes yet.
+
+#### git add
+
+In order for Git to start tracking `seqClass.sh`, the file needs to be added to the staging area.
+We can add a file to the staging area with `git add filename`.
+
+___Task 3:___ Add `seqClass.sh` to the staging are and check the status of the project. In the output, notice that Git indicates the changes to be committed with `new file: seqClass.sh` in green text. Here Git tells us the file was added to the staging area.
+

@@ -1,4 +1,4 @@
-Use the `nano` text editor to create a bash script named `run.sh`, where you will store all the commands you need to run to accomplish each of the following tasks. Use `#` to add comments in the script explaining what each command does, as in this example:
+Use the `nano` text editor to create a bash script named `run.sh`, where you will store all the commands needed to accomplish each of the following tasks. Use `#` to add comments in the script explaining what each command does, as in this example:
 
 ```shell
 ## Author: Diego Garrido

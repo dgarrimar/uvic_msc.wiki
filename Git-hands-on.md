@@ -169,11 +169,35 @@ git reset commit_SHA
 
 This command works by using the first 7 characters of the SHA of any previous commit. For example, if the SHA of the previous commit is 5d692065cf51a2f50ea8e7b19b5a7ae512f633ba, use `git reset 5d69206` to _come back_ to this commit. HEAD is now set to that previous commit. 
 
-___Task 9:___ Edit your script to add a comment line explaining what it does, stage it and commit. Then use `git reset` to go back to the original commit. 
+___Task 9:___ Edit your script to add a comment line explaining what it does, stage it and commit. Then use `git reset` to go back to the original commit.  
 __Hint:__ You can use `git log` to get the SHA of the original commit. Note `git log` only shows one commit after resetting!
 
 # 4. Branches and collaborators
 
 For more advanced (but really useful!) topics, such as branching or working with collaborators, you can _optionally_ follow the last two lessons of this [course](https://www.codecademy.com/es/learn/learn-git). The first two contain essentially what we have already covered here. Note you will be asked to create an account.
 
-# 4. GitHub
+# 5. GitHub
+
+Even if during this course we will work just with one collaborator (that's yourself!), it is important to introduce the concept of the _remote repository_. Essentially, _remotes_ are versions of your project that are hosted somewhere so that they are accessible to you and your collaborators from different locations. This _somewhere_ is usually the Internet, but it can also be your local machine. For us, it will be our [GitHub](https://github.com/) _repo_. You can revisit this concepts on the [slides](link). Before starting the GitHub hands-on, please create a GitHub account.
+
+### Create the GitHub repo and make it a remote repo
+Create a repository from your [GitHub](https://github.com/) account named `seq_analysis`.
+
+```shell
+git remote add origin https://github.com/username/seq_analysis
+git push -u origin master
+```
+Notice you should substitute _username_ in the previous command with your actual user name. This step needs to be done only once. You will be asked to introduce your GitHub username and password. Now you can see your repo at GitHub!!
+
+### git push
+
+
+### git pull
+### git fork
+### git clone
+
+ 
+# 6. Exercise
+
+
+

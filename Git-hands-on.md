@@ -178,20 +178,39 @@ For more advanced (but really useful!) topics, such as branching or working with
 
 # 5. GitHub
 
-Even if during this course we will work just with one collaborator (that's yourself!), it is important to introduce the concept of the _remote repository_. Essentially, _remotes_ are versions of your project that are hosted somewhere so that they are accessible to you and your collaborators from different locations. This _somewhere_ is usually the Internet, but it can also be your local machine. For us, it will be our [GitHub](https://github.com/) _repo_. You can revisit this concepts on the [slides](link). Before starting the GitHub hands-on, please create a GitHub account.
+Even if during this course we will work just with one collaborator (that's yourself!), it is important to introduce the concept of the _remote repository_. Essentially, _remote repositories_ are versions of your project that are hosted somewhere so that they are accessible to you and your collaborators from different locations. This _somewhere_ is usually the Internet, but it can also be your local machine. For us, it will be our GitHub repository. You can revisit this concepts on the [slides](link). Before starting the GitHub hands-on, please create a [GitHub](https://github.com/) account.
 
-### Create the GitHub repo and make it a remote
-Create an empty repository in your [GitHub](https://github.com/) account named `seq_analysis`. Make it a remote repo for your local repo you created before, using
+### Create the GitHub repository
+Create an empty repository in your GitHub account named `seq_analysis`. Make it a remote repository for the local repository you created before, using
 
 ```shell
 git remote add origin https://github.com/username/seq_analysis
 git push -u origin master
 ```
-Notice you should substitute _username_ in the previous command with your actual user name. This step needs to be done only once. You will be prompted to introduce your GitHub username and password. When done, you will be able to see your repo at GitHub!
+Notice you should substitute _username_ in the previous command with your actual user name. This step needs to be done only once. You will be prompted to introduce your GitHub username and password. When done, you will be able to see your repository at GitHub!
 
 ### git push
+
+When you commit the changes in your file(s), this action takes place in the local repository. However, you often want to reflect that in your remote repository. You can do so with
+
+```shell
+git push
+```
+___Task 10:___ Edit your script to add some comment lines explaining how it works, stage it and commit. Then push the committed changes to your remote repository. The changes will be visible through GitHub.
+
 ### git pull
+
+Even if we will not deal with collaborative projects during this course, it may happen that you make commit some changes through the GitHub webpage (yes, you can do it too!). In that case, these changes would be present in your GitHub repository, but not in your local repository. You should update your local repository accordingly using:
+
+```shell
+git pull
+```
+
+___Task 10:___ Through the GitHub webpage, add a README.md file with some information depicting the repository. It can be just a line, or something more elaborated. If you want to learn more about _Markdown_ you can have a look at this [cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet). Once this action has been committed in the GitHub repository, pull the changes to your local repository.
+
+
 ### Fork/clone another repo
+
 
  
 # 6. Exercises

@@ -2,7 +2,7 @@
 
 Git is a software that allows you to keep track of changes made to a project over time. Git works by recording the changes you make to a project, storing those changes, then allowing you to reference them as needed. 
 
-Let's create a folder called `git_hands_on` and move to it. Then, you can use `nano` to create a bash script called `seqClass.sh` with the following content: 
+Let's create a folder called `seq_analysis` and move to it. Then, you can use `nano` to create a bash script called `seqClass.sh` with the following content: 
 
 ```shell
 #!/bin/bash
@@ -42,8 +42,13 @@ We will learn the basics of Git by using it to keep track of the changes done in
 
 #### `git init`
 
-Now that we have started working on our script, let’s turn the `git_hands_on` directory into a Git project. We do this using `git init`. The word `init` means _initialize_. The command sets up all the tools Git needs to begin tracking changes made to the project. Note the output `Initialized empty Git repository in: /path/to/git_hands_on/.git/`
+Now that we have started working on our script, let’s turn the `seq_analysis` directory into a Git project. We do this using `git init`. The word `init` means _initialize_. The command sets up all the tools Git needs to begin tracking changes made to the project. 
+___Task 1:___ Initialize an empty Git repo in the `seq_analysis` folder.
+Notice the output `Initialized empty Git repository in: /path/to/git_hands_on/.git/`
 
-#### git WF
+#### `git status`
+As you modify `seqClass.sh`, you will be changing the contents of the working directory. You can check the status of those changes with `git status`. Remember the basic Git [WorkFlow](link)!
 
-Remember the basic Git [WorkFlow](../uvic/slides/git_wf.svg)
+___Task 2___ Check the status of the seq_analysis project.
+
+In the output, notice the file in red under untracked files. Untracked means that Git sees the file but has not started tracking changes yet.

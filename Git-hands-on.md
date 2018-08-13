@@ -102,7 +102,9 @@ Notice that now this should work properly:
 
 Since the file is tracked, we can check the differences between the working directory and the staging area with:  
 
-`git diff filename`
+```shell
+git diff filename
+```
 
 ___Task 4:___ use this command to check the difference between the working directory and the staging area. 
 Changes to the file are marked with a `+` and are indicated in green. 

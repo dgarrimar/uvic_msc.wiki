@@ -113,7 +113,7 @@ A commit permanently stores changes from the staging area inside the repository.
 `git commit -m "user-defined message"`
 
 ___Task 5:___ Commit the changes in `seqClass.sh`.  
-___Hint:___ Remember you should add the changes to the staging area before commiting using `git add filename`. You can add a brief (maximum 50 char) message in quotes using the option `-m`. You can use `git status` to make sure there is nothing to commit.
+___Hint:___ Remember you should add the changes to the staging area before _committing_ using `git add filename`. You can add a brief (maximum 50 char) message in quotes using the option `-m`. You can use `git status` to make sure there is nothing to commit.
 
 ### git log
 

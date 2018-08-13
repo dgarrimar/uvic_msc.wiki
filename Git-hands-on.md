@@ -216,7 +216,7 @@ ___Task 10:___ Through the GitHub webpage, add a README.md file with some inform
 
 ### git clone
 
-You can get a local copy of other people's public GitHub repositories using
+You can get a local copy of other people's public GitHub repositories using:
 
 ```shell
 git clone https://github.com/username/repo

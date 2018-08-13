@@ -185,7 +185,7 @@ For more advanced (but really useful!) topics, such as branching or working with
 Even if during this course we will work just with one collaborator (that's yourself!), it is important to introduce the concept of the _remote repository_. Essentially, _remote repositories_ are versions of your project that are hosted somewhere so that they are accessible to you and your collaborators from different locations. This _somewhere_ is usually the Internet, but it can also be your local machine. For us, it will be our GitHub repository. You can revisit this concepts on the [slides](link). Before starting the GitHub hands-on, please create a [GitHub](https://github.com/) account.
 
 ### Create a repository on GitHub
-Create an empty repository in your GitHub account named `seq_analysis`. Make it a remote repository for the local repository you created before, using
+Create an empty repository in your GitHub account named `seq_analysis`. Make it a remote repository for the local repository you created before, using:
 
 ```shell
 git remote add origin https://github.com/username/seq_analysis
@@ -200,18 +200,18 @@ When you commit the changes in your file(s), this action takes place in the loca
 ```shell
 git push
 ```
-___Task 10:___ Edit your script to add some comment lines explaining how it works, stage it and commit. Then push the committed changes to your remote repository. The changes will be visible at GitHub.
+___Task 10:___ Edit your script to add some comment lines explaining what every piece of code does, stage it and commit. Then push the commits to your remote repository. The changes will be visible at GitHub.
 
 
 ### git pull
 
-Even if we will not deal with collaborative projects during this course, it may happen that you make commit some changes through the GitHub webpage (yes, you can do it too!). In that case, these commits would be stored in your GitHub repository, but not in your local repository. Thus, you should update your local repository accordingly using:
+Even if we will not deal with collaborative projects during this course, it may happen that you make commit some changes through the GitHub webpage (yes, you can do it too!). In that case, these commits would be stored in your GitHub repository, but not in your local repository. Thus, if you make new commits in your local repository, you will not be able to `push` them to your GitHub repository until you update your local repo accordingly using:
 
 ```shell
 git pull
 ```
 
-___Task 10:___ Through the GitHub webpage, add a README.md file with some information depicting your repository. It can be just a line, or something more elaborated. If you want to learn more about _Markdown_ you can have a look at this [cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet). Once this action has been committed in the GitHub repository, pull the changes to your local repository.
+___Task 10:___ Through the GitHub webpage, add a README.md file with some information depicting your repository. It can be just a line, or something more elaborated. If you want to learn more about _Markdown_ you can have a look at this [cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet). Once this changes are committed in the GitHub repository, you can also make some changes at local level, stage and commit. You will see that you are not be able to `push` them to your GitHub repo, first you will need to `pull` the "README.md creation" commit.
 
 
 ### git clone

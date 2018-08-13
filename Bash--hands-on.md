@@ -12,7 +12,7 @@ mkdir newFolder     # I create a new folder named 'newFolder'
 
 ```
 
-## Basic directory commands
+## 1. Basic directory commands
 
 ___Task 1___
 Here you can practice the commands `cd`, `cp`, `ls`, `mkdir`, `mv`, `pwd` and `rmdir`
@@ -25,22 +25,51 @@ Here you can practice the commands `cd`, `cp`, `ls`, `mkdir`, `mv`, `pwd` and `r
 - Rename the `trash` directory to `trash1` 
 - Remove the `trash2` directory
 
+## 2. Basic file commands
+
 ___Task 2___
 Here you can practice the commands `cp`, `mv`, `rm` and `wget`
 
-- Download the file ___X___ into the `trash_1` folder.
+- Download the file ___X___ into the `task_1` folder.
 - Rename the file you just downloaded to `input.tsv` and move it to the `input` folder
 - Make a copy of the file in the `trash1` folder, named `input_copy.tsv`
 - Remove the `trash1` folder, together with its content.
 
+___Task 3___
+
+___Task 4___
+
+___Task 5___
 
 
-## Basic file commands
 ## I/O redirection
-## Other commands
-## sed
-## awk
-## variables
-## if/else statements
-## while and for loops
 
+___Task 6___
+
+## 3. Other commands
+
+___Task 7___
+
+## 4. sed
+
+___Task 8___
+
+## 5. awk
+
+___Task 9___
+
+## 6. variables
+
+___Task 10___
+
+## 7. if/else statements
+
+___Task 11___
+
+## 8. while and for loops
+
+___Task 12___
+
+## 9. Exercises
+
+## 10. Additional resources

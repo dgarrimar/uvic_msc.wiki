@@ -81,7 +81,7 @@ Remember that we wanted fix some flaws in our script. Let's convert to upper-cas
 ```shell
 #!/bin/bash
 seq=$1
-seq=$(echo $seq | tr a-z A-Z)
+seq=$(echo $seq | tr a-z A-Z) # Note we just added this line
 if [[ $seq =~ ^[ACGTU]+$ ]]; then
   if [[ $seq =~ T ]]; then
     echo "The sequence is DNA"

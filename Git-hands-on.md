@@ -108,7 +108,17 @@ A commit permanently stores changes from the staging area inside the repository.
 `git commit -m "user-defined message"`
 
 ___Task 5:___ Commit the changes in `seqClass.sh`.  
-___Hint:___ Remember you should add the changes to the staging area before commiting using `git add filename`!.
+___Hint:___ Remember you should add the changes to the staging area before commiting using `git add filename`. You can add a brief (maximum 50 char) message in quotes using the option `-m`.  
+
+### git log
+
+Often with Git, you'll need to refer back to an earlier version of a project. Commits are stored chronologically in the repository and can be viewed with: 
+
+```bash
+git log
+```
+___Task 6:___ log a list of your commits. In the output, notice 1) a 40-character code, called a SHA, that uniquely identifies the commit (in orange), 2) the commit author, 3) the date and time of the commit and 4) the commit message.
+
 
 
 

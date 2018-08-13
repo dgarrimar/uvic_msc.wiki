@@ -126,7 +126,7 @@ Often with Git, you'll need to refer back to an earlier version of a project. Co
 ```bash
 git log
 ```
-___Task 6:___ log a list of your commits. In the output, notice 1) a 40-character code, called a SHA, that uniquely identifies the commit (in orange), 2) the commit author, 3) the date and time of the commit and 4) the commit message.
+___Task 6:___ log a list of your commits. In the output, notice 1) a 40-character code, called a SHA, that uniquely identifies the commit (in orange), 2) the commit author, 3) the date and time of the commit and 4) the commit message.  
 ___Hint:___ You may need to type `q` to exit the log mode.
 
 # 3. Backtracking

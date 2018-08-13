@@ -39,13 +39,13 @@ However, you realize it has some flaws that you would like to fix:
 
 We will learn the basics of Git by using it to keep track of the changes done in this simple bash script.
 
-# 2. Basic Git commands
+# 2. Basic Git workflow
 
 ###  git init 
 
 Now that we have started working on our script, let’s turn the `seq_analysis` directory into a Git project. We do this using
 ```shell
-git status
+git init
 ```
 The word _init_ means _initialize_. The command sets up all the tools Git needs to begin tracking changes made to the project.  
 
@@ -67,12 +67,12 @@ In order for Git to start tracking `seqClass.sh`, the file needs to be added to 
 We can add a file to the staging area with 
 
 ```shell 
-git add seqClass.sh
+git add filename
 ```
 
 ___Task 3:___ Add `seqClass.sh` to the staging are and check the status of the project. In the output, notice that Git indicates the changes to be committed with `new file: seqClass.sh` in green text. Here Git tells us the file was added to the staging area.
 
-___Hint:___ You can use `git add *` to add all your files to the staging area.
+___Hint:___ You can use `git add filename1 filename2` to add more than one file to the staging area. To add all files use `git add *`.
 
 ### git diff
 
@@ -81,7 +81,7 @@ Remember that we wanted fix some flaws in our script. Let's convert to upper-cas
 ```shell
 #!/bin/bash
 seq=$1
-seq=$(echo $seq | tr a-z A-Z) # Note we just added this line
+seq=$(echo $seq | tr a-z A-Z)  # Note we just added this line
 if [[ $seq =~ ^[ACGTU]+$ ]]; then
   if [[ $seq =~ T ]]; then
     echo "The sequence is DNA"
@@ -94,10 +94,15 @@ else
   echo "The sequence is not DNA nor RNA"
 fi
 ```
+Nowe this should work properly:
+
+```shell
+./seqClass.sh agtg
+```
 
 Since the file is tracked, we can check the differences between the working directory and the staging area with:  
 
-`git diff seqClass.sh`
+`git diff filename`
 
 ___Task 4:___ use this command to check the difference between the working directory and the staging area. 
 Changes to the file are marked with a `+` and are indicated in green. 
@@ -119,8 +124,58 @@ git log
 ```
 ___Task 6:___ log a list of your commits. In the output, notice 1) a 40-character code, called a SHA, that uniquely identifies the commit (in orange), 2) the commit author, 3) the date and time of the commit and 4) the commit message.
 
+# 3. Backtracking
+When working on a Git project, sometimes we make changes that we want to get rid of. Git offers a few eraser-like features that allow us to undo mistakes during project creation. 
 
+### The HEAD commit
+In Git, the commit you are currently on is known as the HEAD commit. In many cases, the most recently made commit is the HEAD commit. To see the HEAD commit, enter
 
+```shell
+git show HEAD
+``` 
 
+The output of this command will display everything the git log command displays for the HEAD commit, plus all the file changes that were committed.
 
+___Task 6:___ Display the last commit using `git show HEAD`. 
 
+### git checkout
+
+What if you decided to make a change in your script, but then realized you wanted to discard that change?
+You could rewrite the line how it was originally, but what if you forgot the exact wording? The command
+
+```shell
+git checkout HEAD filename
+```
+will restore the file in your working directory to look exactly as it did when you last made a commit. 
+
+___Task 7:___ Edit your script to add a comment line in your script describing what it does. Then, undo it using `git chekout`.
+
+### git reset 
+
+What if, before you commit, you accidentally delete an important line from your script? Unthinkingly, you add the file to the staging area. However, you do not want to commit this change! You can unstage that file from the staging area using
+
+```shell
+git reset HEAD filename
+```
+___Task 8:___ Remove any line from your script. Then, add the changes to the staging area, and undo this action using `git reset`. 
+___Hint:___ This command resets the file in the staging area to be the same as the HEAD commit. It does not discard file changes from the working directory, it just removes them from the staging area, so you will need to use `git checkout` to recover the erased line in your working dir!
+
+Still, if you carry out a change, stage and commit, and then decide that you do not want this edit anymore, you can still revert the change using
+
+```shell
+git reset commit_SHA
+```
+
+You can also use git reset with a different purpose. Creating a project is like hiking in a forest. Sometimes you take a wrong turn and find yourself lost. Just like retracing your steps on that hike, Git enables you to rewind to the part before you made the wrong turn. You can do this with 
+
+```shell 
+git reset commit_SHA
+```
+
+This command works by using the first 7 characters of the SHA of any previous commit. For example, if the SHA of the previous commit is 5d692065cf51a2f50ea8e7b19b5a7ae512f633ba, use `git reset 5d69206` to "come back" to this commit. HEAD is now set to that previous commit. 
+
+___Task 9:___ Edit your script to add a comment, stage it and commit. Then use git reset to go back to the original commit.
+
+# 4. Branches and collaborators
+
+# 4. GitHub

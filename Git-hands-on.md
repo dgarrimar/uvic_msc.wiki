@@ -205,13 +205,13 @@ ___Task 10:___ Edit your script to add some comment lines explaining what every 
 
 ### git pull
 
-Even if we will not deal with collaborative projects during this course, it may happen that you make commit some changes through the GitHub webpage (yes, you can do it too!). In that case, these commits would be stored in your GitHub repository, but not in your local repository. Thus, if you make new commits in your local repository, you will not be able to `push` them to your GitHub repository until you update your local repo accordingly using:
+Even if we will not deal with collaborative projects during this course, it may happen that you make some commits through the GitHub webpage (yes, you can do it too!). In that case, these commits would be stored in your GitHub repository, but not in your local repository. Thus, if you make new commits in your local repository, you will not be able to `push` them to your GitHub repository until you update your local repository accordingly using:
 
 ```shell
 git pull
 ```
 
-___Task 10:___ Through the GitHub webpage, add a README.md file with some information depicting your repository. It can be just a line, or something more elaborated. If you want to learn more about _Markdown_ you can have a look at this [cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet). Once this changes are committed in the GitHub repository, you can also make some changes at local level, stage and commit. You will see that you are not be able to `push` them to your GitHub repo, first you will need to `pull` the "README.md creation" commit.
+___Task 10:___ Through the GitHub webpage, add a README.md file with some information depicting your repository. It can be just a line, or something more elaborated. If you want to learn more about _Markdown_ language you can have a look at this [cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet). Once this changes are committed in the GitHub repository, you can also make some changes at local level, stage them and commit. You will see that you are not able to `push` them to your GitHub repo; first you will need to `pull` the "Create README.md" commit!
 
 
 ### git clone

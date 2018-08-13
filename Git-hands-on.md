@@ -180,24 +180,18 @@ For more advanced (but really useful!) topics, such as branching or working with
 
 Even if during this course we will work just with one collaborator (that's yourself!), it is important to introduce the concept of the _remote repository_. Essentially, _remotes_ are versions of your project that are hosted somewhere so that they are accessible to you and your collaborators from different locations. This _somewhere_ is usually the Internet, but it can also be your local machine. For us, it will be our [GitHub](https://github.com/) _repo_. You can revisit this concepts on the [slides](link). Before starting the GitHub hands-on, please create a GitHub account.
 
-### Create the GitHub repo and make it a remote repo
-Create a repository from your [GitHub](https://github.com/) account named `seq_analysis`.
+### Create the GitHub repo and make it a remote
+Create an empty repository in your [GitHub](https://github.com/) account named `seq_analysis`. Make it a remote repo for your local repo you created before, using
 
 ```shell
 git remote add origin https://github.com/username/seq_analysis
 git push -u origin master
 ```
-Notice you should substitute _username_ in the previous command with your actual user name. This step needs to be done only once. You will be asked to introduce your GitHub username and password. Now you can see your repo at GitHub!!
+Notice you should substitute _username_ in the previous command with your actual user name. This step needs to be done only once. You will be prompted to introduce your GitHub username and password. When done, you will be able to see your repo at GitHub!
 
 ### git push
-
-
 ### git pull
-### git fork
-### git clone
+### Fork/clone another repo
 
  
-# 6. Exercise
-
-
-
+# 6. Exercises

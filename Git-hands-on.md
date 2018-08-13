@@ -57,9 +57,9 @@ As you modify `seqClass.sh`, you will be changing the contents of the working di
 ```shell
 git status
 ```
-___Hint:___ Review the basic Git [WorkFlow](link)!  
-
 ___Task 2:___ Check the status of the `seq_analysis` project. In the output, notice the file in red under untracked files. Untracked means that Git sees the file but has not started tracking changes yet.
+
+___Hint:___ Review the basic [Git WorkFlow](link)!  
 
 ### git add
 
@@ -80,7 +80,6 @@ Remember that we wanted fix some flaws in our script. Let's convert to upper-cas
 
 ```shell
 #!/bin/bash
-#!/bin/bash
 seq=$1
 seq=$(echo $seq | tr a-z A-Z)
 if [[ $seq =~ ^[ACGTU]+$ ]]; then
@@ -99,6 +98,18 @@ fi
 Since the file is tracked, we can check the differences between the working directory and the staging area with:  
 
 `git diff seqClass.sh`
+
+___Task 4:___ use this command to check the difference between the working directory and the staging area. 
+Changes to the file are marked with a `+` and are indicated in green. 
+
+### git commit
+A commit permanently stores changes from the staging area inside the repository. To commit the changes in your file(s) you can use:
+
+`git commit -m "user-defined message"`
+
+___Task 5:___ Commit the changes in `seqClass.sh`.  
+___Hint:___ Remember you should add the changes to the staging area before commiting using `git add filename`!.
+
 
 
 

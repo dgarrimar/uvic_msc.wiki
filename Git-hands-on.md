@@ -127,7 +127,7 @@ Often with Git, you'll need to refer back to an earlier version of a project. Co
 git log
 ```
 ___Task 6:___ log a list of your commits. In the output, notice 1) a 40-character code, called a SHA, that uniquely identifies the commit (in orange), 2) the commit author, 3) the date and time of the commit and 4) the commit message.  
-___Hint:___ You may need to type `q` to exit the log mode.
+___Hint:___ You may need to type `q` to exit the `log` mode.
 
 # 3. Backtracking
 When working on a Git project, sometimes we make changes that we want to get rid of. Git offers a few eraser-like features that allow us to undo mistakes during project creation. 
@@ -162,7 +162,7 @@ What if, before you commit, you accidentally delete an important line from your 
 ```shell
 git reset HEAD filename
 ```
-___Task 8:___ Remove any line from your script. Then, add the changes to the staging area, and undo this action using `git reset`. 
+___Task 8:___ Remove any line from your script. Then, add the changes to the staging area, and undo this action using `git reset`.   
 ___Hint:___ This command resets the file in the staging area to be the same as the HEAD commit. It does not discard file changes from the working directory, it just removes them from the staging area, so you will need to use `git checkout` to recover the erased line in your working dir!
 
 Still, if you carry out a change, stage and commit, and then decide that you do not want this edit anymore, you can still revert the change using

@@ -1,4 +1,4 @@
-# 1. Hello Git
+## 1. Hello Git
 
 Git is a software that allows you to keep track of changes made to a project over time. Git works by recording the changes you make to a project, storing those changes, then allowing you to reference them as needed. 
 
@@ -39,7 +39,7 @@ However, you realize it has some flaws that you would like to fix:
 
 We will learn the basics of Git by using it to keep track of the changes done in this simple bash script.
 
-# 2. Basic Git workflow
+## 2. Basic Git workflow
 
 ###  git init 
 
@@ -129,7 +129,7 @@ git log
 ___Task 6:___ log a list of your commits. In the output, notice 1) a 40-character code, called a SHA, that uniquely identifies the commit (in orange), 2) the commit author, 3) the date and time of the commit and 4) the commit message.  
 ___Hint:___ You may need to type `q` to exit the `log` mode.
 
-# 3. Backtracking
+## 3. Backtracking
 When working on a Git project, sometimes we make changes that we want to get rid of. Git offers a few eraser-like features that allow us to undo mistakes during project creation. 
 
 ### The HEAD commit
@@ -176,11 +176,11 @@ This command works by using the SHA (the first 7 characters are enough) of any p
 ___Task 9:___ Edit your script to add a comment line explaining what it does, stage it and commit. Then use `git reset` to go back to the original commit.  
 __Hint:__ You can use `git log` to get the SHA of the original commit. Note `git log` only shows one commit after resetting!
 
-# 4. Branches and collaborators
+## 4. Branches and collaborators
 
 For more advanced (but really useful!) topics, such as branching or working with collaborators, you can _optionally_ follow the last two lessons of this [course](https://www.codecademy.com/es/learn/learn-git). The first two contain essentially what we have already covered here. Note you will need to create a [Codeacademy](https://www.codecademy.com) account.
 
-# 5. GitHub
+## 5. GitHub
 
 Even if during this course we will work just with one collaborator (that's yourself!), it is important to introduce the concept of the _remote repository_. Essentially, _remote repositories_ are versions of your project that are hosted somewhere so that they are accessible to you and your collaborators from different locations. This _somewhere_ is usually the Internet, but it can also be your local machine. For us, it will be our GitHub repository. Importantly, GitHub provides a more user-friendly manner to browse your commits and track the changes in your files. Before starting the GitHub hands-on, please create a [GitHub](https://github.com/) account.
 

@@ -218,7 +218,15 @@ You can get a local copy of other people's public GitHub repositories using
 git clone https://github.com/username/repo
 ```
 
-___Task 11:___ Clone my repository!! You will find all the material and slides for the course.
+___Task 11:___ Clone my repository!! You will find there all the material needed for the course.
 
 
 # 6. Exercises
+
+___Exercise 1:___ 
+- Reset your local repository `seq_analysis` to the initial commit.
+- Fix the `seqClass.sh` script so that it is able to classify correctly any RNA or DNA sequence.
+- Add comments to explain your changes.
+- Add a README.md file explaining the usage of the script.
+- Stage and commit your changes in your local repository.
+- Push your commits to your GitHub repository. 

@@ -178,7 +178,7 @@ __Hint:__ You can use `git log` to get the SHA of the original commit. Note `git
 
 # 4. Branches and collaborators
 
-For more advanced (but really useful!) topics, such as branching or working with collaborators, you can _optionally_ follow the last two lessons of this [course](https://www.codecademy.com/es/learn/learn-git). The first two contain essentially what we have already covered here. Note you will be asked to create an account.
+For more advanced (but really useful!) topics, such as branching or working with collaborators, you can _optionally_ follow the last two lessons of this [course](https://www.codecademy.com/es/learn/learn-git). The first two contain essentially what we have already covered here. Note you will need to create a [Codeacademy](https://www.codecademy.com) account.
 
 # 5. GitHub
 

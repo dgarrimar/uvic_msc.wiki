@@ -72,7 +72,7 @@ git add seqClass.sh
 
 ___Task 3:___ Add `seqClass.sh` to the staging are and check the status of the project. In the output, notice that Git indicates the changes to be committed with `new file: seqClass.sh` in green text. Here Git tells us the file was added to the staging area.
 
-___Hint:___ You can use `git add *` to add to the staging area the changes in all your files.
+___Hint:___ You can use `git add *` to add all your files to the staging area.
 
 ### git diff
 

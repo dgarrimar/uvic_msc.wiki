@@ -149,7 +149,7 @@ git checkout HEAD filename
 ```
 will restore the file in your working directory to look exactly as it did when you last made a commit. 
 
-___Task 7:___ Edit your script to add a comment line in your script describing what it does. Then, undo it using `git chekout`.
+___Task 7:___ Edit your script to modify the message it prints when the sequence is not RNA nor DNA. Then, undo it using `git chekout`.
 
 ### git reset 
 
@@ -167,16 +167,13 @@ Still, if you carry out a change, stage and commit, and then decide that you do 
 git reset commit_SHA
 ```
 
-You can also use git reset with a different purpose. Creating a project is like hiking in a forest. Sometimes you take a wrong turn and find yourself lost. Just like retracing your steps on that hike, Git enables you to rewind to the part before you made the wrong turn. You can do this with 
+This command works by using the first 7 characters of the SHA of any previous commit. For example, if the SHA of the previous commit is 5d692065cf51a2f50ea8e7b19b5a7ae512f633ba, use `git reset 5d69206` to _come back_ to this commit. HEAD is now set to that previous commit. 
 
-```shell 
-git reset commit_SHA
-```
-
-This command works by using the first 7 characters of the SHA of any previous commit. For example, if the SHA of the previous commit is 5d692065cf51a2f50ea8e7b19b5a7ae512f633ba, use `git reset 5d69206` to "come back" to this commit. HEAD is now set to that previous commit. 
-
-___Task 9:___ Edit your script to add a comment, stage it and commit. Then use git reset to go back to the original commit.
+___Task 9:___ Edit your script to add a comment line explaining what it does, stage it and commit. Then use `git reset` to go back to the original commit. 
+__Hint:__ You can use `git log` to get the SHA of the original commit. Note `git log` only shows one commit after resetting!
 
 # 4. Branches and collaborators
+
+For more advanced (but really useful!) topics, such as branching or working with collaborators, you can _optionally_ follow the last two tutorials of this [course](https://www.codecademy.com/es/learn/learn-git). The first two contain essentially what we have already covered here. Note you will be asked to create an account.
 
 # 4. GitHub

@@ -14,7 +14,7 @@
 - `cat <filename>` prints file raw content
 - `chmod -options <filename>` lets you change the read, write, and execute file permissions
 - `cp <filename1> <dest>` copies a file
-- `cut -d <delimiter> -f <field(s)> <filename>` from `<filename>`, `<delimiter>`-separated, prints only the `<field(s)>` fields.
+- `cut -d <del> -f <fld> <filename>` from `<filename>`, `<del>`-separated, prints only the `<fld>` field(s).
 - `diff <filename1> <filename2>` compares files, and shows where they differ
 - `grep <pattern> <filename>`  returns the lines of _filename_ where there is a match for _pattern_. `grep -v` returns the lines that _don't_ match the pattern. Other useful options are `-w`, `-F` or `-f`. See $- `gzip <filename>`, `gunzip <filename>` compresses/uncompresses files using gzip algorithm
 - `head <filename>`, `tail <filename>` outputs the first/last `-n` lines of file (default: 10 lines)

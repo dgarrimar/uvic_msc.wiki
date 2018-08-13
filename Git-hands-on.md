@@ -38,4 +38,8 @@ However, you realize it has some flaws that you would like to fix:
 
 We will learn the basics of Git by using it to keep track of the changes done in this simple bash script.
 
+# Basic Git commands
 
+#### `git init`
+
+Now that we have started working on our script, let’s turn the `git_hands_on` directory into a Git project. We do this using `git init`. The word `init` means _initialize_. The command sets up all the tools Git needs to begin tracking changes made to the project. Note the output `Initialized empty Git repository in: /path/to/git_hands_on/.git/`

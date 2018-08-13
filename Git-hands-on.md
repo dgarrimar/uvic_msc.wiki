@@ -225,7 +225,7 @@ git clone https://github.com/username/repo
 ___Task 11:___ Clone my repository!! You will find there all the material needed for the course.
 
 
-# 6. Exercises
+## 6. Exercises
 
 ___Exercise 1:___ 
 - Reset your local repository `seq_analysis` to the initial commit.
@@ -234,3 +234,7 @@ ___Exercise 1:___
 - Add a README.md file explaining the usage of the script.
 - Stage and commit your changes in your local repository.
 - Push your commits to your GitHub repository. 
+
+___Exercise 2:___ 
+- Make a local repo with the Bash hands-on exercises
+- Push the commits to a remote GitHub repo named bash_HandsOn

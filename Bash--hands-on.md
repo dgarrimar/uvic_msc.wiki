@@ -17,9 +17,10 @@ mkdir newFolder     # I create a new folder named 'newFolder'
 ___Task 1___
 Here you can practice the commands `cd`, `cp`, `ls`, `mkdir`, `mv`, `pwd` and `rmdir`
 
-- Go to your `$HOME` directory and create a folder named `bash_HandsOn`. 
+- Go to your `$HOME` directory and create a folder named `bash_HandsOn`.
+- Store your `run.sh` file in the `bash_HandsOn` folder. 
 - Within it, create a folder named `task_1`
-- Within `task_1`, make 4 subdirectories, named `bin`, `input`, `output`, `logs`, `trash`
+- Within `task_1`, make 5 subdirectories, named `bin`, `input`, `output`, `logs` and `trash`
 - List the content of `task_1` folder (_long format_, including hidden files)
 - Copy the `trash` directory to `trash2`
 - Rename the `trash` directory to `trash1` 

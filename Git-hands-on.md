@@ -133,7 +133,7 @@ ___Hint:___ You may need to type `q` to exit the log mode.
 When working on a Git project, sometimes we make changes that we want to get rid of. Git offers a few eraser-like features that allow us to undo mistakes during project creation. 
 
 ### The HEAD commit
-In Git, the commit you are currently on is known as the HEAD commit. In many cases, the most recently made commit is the HEAD commit. To see the HEAD commit, enter
+In Git, the commit you are currently on is known as the HEAD commit. In many cases, the most recently made commit is the HEAD commit. To see the HEAD commit, enter:
 
 ```shell
 git show HEAD
@@ -146,18 +146,18 @@ ___Task 6:___ Display the last commit using `git show HEAD`.
 ### git checkout
 
 What if you decided to make a change in your script, but then realized you wanted to discard that change?
-You could rewrite the line how it was originally, but what if you forgot the exact wording? The command
+You could rewrite the line how it was originally, but what if you forgot the exact wording? The command:
 
 ```shell
 git checkout HEAD filename
 ```
 will restore the file in your working directory to look exactly as it did when you last made a commit. 
 
-___Task 7:___ Edit your script to modify the message it prints when the sequence is not RNA nor DNA. Then, undo it using `git chekout`.
+___Task 7:___ Edit your script to modify the message it prints when the sequence is not RNA nor DNA. Then, undo it using `git checkout`.
 
 ### git reset 
 
-What if, before you commit, you accidentally delete an important line from your script? Unthinkingly, you add the file to the staging area. However, you do not want to commit this change! You can unstage that file from the staging area using
+What if, before you commit, you accidentally delete an important line from your script? Unthinkingly, you add the file to the staging area. However, you do not want to commit this change! You can unstage that file from the staging area using:
 
 ```shell
 git reset HEAD filename

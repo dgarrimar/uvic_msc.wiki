@@ -6,10 +6,11 @@ Let's create a folder called `seq_analysis` and move to it. Then, you can use `n
 
 ```shell
 #!/bin/bash
-if [[ $1 =~ ^[ACGTU]+$ ]]; then
-  if [[ $1 =~ T ]]; then
+seq=$1
+if [[ $seq =~ ^[ACGTU]+$ ]]; then
+  if [[ $seq =~ T ]]; then
     echo "The sequence is DNA"
-  elif [[ $1 =~ U ]]; then
+  elif [[ $seq =~ U ]]; then
     echo "The sequence is RNA"
   else
     echo "The sequence can be DNA or RNA"
@@ -40,21 +41,61 @@ We will learn the basics of Git by using it to keep track of the changes done in
 
 # 2. Basic Git commands
 
-####  git init 
+###  git init 
 
-Now that we have started working on our script, let’s turn the `seq_analysis` directory into a Git project. We do this using `git init`. The word _init_ means _initialize_. The command sets up all the tools Git needs to begin tracking changes made to the project.  
+Now that we have started working on our script, let’s turn the `seq_analysis` directory into a Git project. We do this using
+```shell
+git status
+```
+The word _init_ means _initialize_. The command sets up all the tools Git needs to begin tracking changes made to the project.  
 
 ___Task 1:___ Initialize an empty Git repo in the `seq_analysis` folder. Notice the message `Initialized empty Git repository in: /path/to/git_hands_on/.git/`  
 
-#### git status
-As you modify `seqClass.sh`, you will be changing the contents of the working directory. You can check the status of those changes with `git status`. Remember the basic Git [WorkFlow](link)!  
+### git status
+As you modify `seqClass.sh`, you will be changing the contents of the working directory. You can check the status of those changes with 
+ 
+```shell
+git status
+```
+___Hint:___ Review the basic Git [WorkFlow](link)!  
 
 ___Task 2:___ Check the status of the `seq_analysis` project. In the output, notice the file in red under untracked files. Untracked means that Git sees the file but has not started tracking changes yet.
 
-#### git add
+### git add
 
 In order for Git to start tracking `seqClass.sh`, the file needs to be added to the staging area.
-We can add a file to the staging area with `git add filename`.
+We can add a file to the staging area with 
+
+```shell 
+git add filename
+```
 
 ___Task 3:___ Add `seqClass.sh` to the staging are and check the status of the project. In the output, notice that Git indicates the changes to be committed with `new file: seqClass.sh` in green text. Here Git tells us the file was added to the staging area.
+
+___Hint:___ You can use `git add *` to add to the staging area the changes in all your files.
+
+### git diff
+
+Remember that we wanted fix some flaws in our script. Let's convert to upper-case the input sequence. The script should look like:
+
+```shell
+#!/bin/bash
+seq=$(echo $1 | tr a-z A-Z)
+if [[ $seq =~ ^[ACGTU]+$ ]]; then
+  if [[ $seq =~ T ]]; then
+    echo "The sequence is DNA"
+  elif [[ $seq =~ U ]]; then
+    echo "The sequence is RNA"
+  else
+    echo "The sequence can be DNA or RNA"
+  fi
+else
+  echo "The sequence is not DNA nor RNA"
+fi
+```
+
+Since the file is tracked, we can check the differences between the working directory and the staging area with:  
+
+`git diff filename`
+
 

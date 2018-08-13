@@ -43,7 +43,7 @@ We will learn the basics of Git by using it to keep track of the changes done in
 
 ###  git init 
 
-Now that we have started working on our script, let’s turn the `seq_analysis` directory into a Git project. We do this using
+Now that we have started working on our script, let’s turn the `seq_analysis` directory into a Git project. We do this using:
 ```shell
 git init
 ```
@@ -52,7 +52,7 @@ The word _init_ means _initialize_. The command sets up all the tools Git needs 
 ___Task 1:___ Initialize an empty Git repo in the `seq_analysis` folder. Notice the message `Initialized empty Git repository in: /path/to/git_hands_on/.git/`  
 
 ### git status
-As you modify `seqClass.sh`, you will be changing the contents of the working directory. You can check the status of those changes with 
+As you modify `seqClass.sh`, you will be changing the contents of the working directory. You can check the status of those changes with:
  
 ```shell
 git status
@@ -64,7 +64,7 @@ ___Hint:___ Review the basic Git workflow in our [slides](../uvic/slides/git_git
 ### git add
 
 In order for Git to start tracking `seqClass.sh`, the file needs to be added to the staging area.
-We can add a file to the staging area with 
+We can add a file to the staging area with:
 
 ```shell 
 git add filename

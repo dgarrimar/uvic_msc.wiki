@@ -29,13 +29,14 @@ Here you can practice the commands `cd`, `cp`, `ls`, `mkdir`, `mv`, `pwd` and `r
 ## 2. Basic file commands
 
 ___Task 2___
-Here you can practice the commands `cp`, `mv`, `rm`, `touch` and `wget`
+Here you can practice the commands `cp`, `ln -s`, `mv`, `rm`, `touch` and `wget`
 
-- Download the file ___X___ into the `task_1` folder.
+- Download the file ___X___ into the `task_1` folder
 - Rename the file you just downloaded to `input.tsv` and move it to the `input` folder
-- Create an empty file within the `trash1` folder.
+- Make a symbolic link of the file in in the `trash1` folder, named `input_symlink`
 - Make a copy of the file in the `trash1` folder, named `input_copy.tsv`
-- Remove the `trash1` folder, together with its content.
+- Create an empty file within the `trash1` folder, named "IAmLearningSomeBash"
+- Remove the `trash1` folder, together with its content
 
 ___Task 3___
 

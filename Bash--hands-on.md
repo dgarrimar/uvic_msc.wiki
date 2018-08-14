@@ -44,12 +44,7 @@ ___Task 4___
 
 ___Task 5___
 
-
-## I/O redirection
-
 ___Task 6___
-
-## 3. Other commands
 
 ___Task 7___
 
@@ -60,10 +55,6 @@ ___Task 8___
 ## 5. awk
 
 ___Task 9___
-
-## 6. variables
-
-___Task 10___
 
 ## 7. if/else statements
 

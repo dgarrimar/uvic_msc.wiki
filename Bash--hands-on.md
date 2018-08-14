@@ -17,7 +17,7 @@ mkdir newFolder     # I create a new folder named 'newFolder'
 ___Task 1___
 Here you can practice the commands `cd`, `cp`, `ls`, `mkdir`, `mv`, `pwd` and `rmdir`
 
-- Go to your `$HOME` directory and create a folder named `bash_HandsOn`.
+- Go to your home directory and create a folder named `bash_HandsOn`.
 - Store your `run.sh` file in the `bash_HandsOn` folder. 
 - Within it, create a folder named `task_1`
 - Within `task_1`, make 5 subdirectories, named `bin`, `input`, `output`, `logs` and `trash`
@@ -29,10 +29,11 @@ Here you can practice the commands `cd`, `cp`, `ls`, `mkdir`, `mv`, `pwd` and `r
 ## 2. Basic file commands
 
 ___Task 2___
-Here you can practice the commands `cp`, `mv`, `rm` and `wget`
+Here you can practice the commands `cp`, `mv`, `rm`, `touch` and `wget`
 
 - Download the file ___X___ into the `task_1` folder.
 - Rename the file you just downloaded to `input.tsv` and move it to the `input` folder
+- Create an empty file within the `trash1` folder.
 - Make a copy of the file in the `trash1` folder, named `input_copy.tsv`
 - Remove the `trash1` folder, together with its content.
 

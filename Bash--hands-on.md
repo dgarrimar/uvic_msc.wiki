@@ -69,7 +69,7 @@ Here you can practice the commands `chmod`, `echo`, `gzip`, `tar` and `wget`
 
 - Download the file `scripts.tar.gz` from `URL`
 - Uncompress and _untar_ `scripts.tar.gz`. Move the file `usage.sh` to `bin`
-- Modify `usage.sh` so that it prints a message prior to the command line argument.
+- Modify `bin/usage.sh` so that it prints a message prior to the command line argument.
 - Give execution permissions to `usage.sh`
 - Run it and check that it works properly!
 

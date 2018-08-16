@@ -73,13 +73,15 @@ Here you can practice the commands `chmod`, `echo`, `gzip`, `gunzip`, `tar` and 
 
 ## 5. Exercises
 ___Exercise 1___ 
-- Make a new directory called `bash_exercise1` and move to it
-- Download data file `TAIR9_mRNA.bed.gz` from `URL`
-- Take a look at it, which commands could you use for that?
-- Extract all entries in chromosome one and store them in a new file called `chr1_TAIR9_mRNA.bed`
-- Use the file `TAIR9_mRNA.bed` to find the genes (column 4) that are lying on the `+` strand of chromosome one. How many different genes did you find?
-- Considering that the exon sizes of each entry in file `TAIR9_mRNA.bed` are located in field number 11, get the first 10 records of exon sizes
+- Within `bash_HandsOn`, create a new directory called `bash_exercise1` and move to it
+- Within `bash_exercise1`, create a new script called `exercise1.sh` to write the commands you are going to use.
+- Download the file `TAIR9_mRNA.bed` from `URL`. You can check the BED format [here](https://genome.ucsc.edu/FAQ/FAQformat.html#format1)
+- Take a look at `TAIR9_mRNA.bed`, which command(s) would you use for that? If you compress it, Which command(s) could you use to look at its content?
+- Find the genes that are lying on the `+` strand of chromosome 1. How many are them?
+- Considering that the exon sizes of each gene in file `TAIR9_mRNA.bed` are located in field number 11, get the first 10 lists of exon sizes
 - After the extraction, remove the last comma and print the length of the last exon (you can use `sed` and `awk` for that, respectively)
 - How would you now sort the records so that the first number shown is the largest exon size?
-- How would you eliminate the repeated values from the list?
-
+- How would you eliminate the repeated values?
+Additionally, 
+- How would you get the length of the ten longest exons in chromosome 10?
+- How would you get the name of the gene and the number of exons of the ten genes with more exons in chromosome 1? (in case there were duplicates, do not show them)

@@ -80,12 +80,6 @@ ___Exercise 1___
 - Download the file `TAIR9_mRNA.bed` from `URL`. 
 - Take a look at `TAIR9_mRNA.bed`, which command would you use for that? If you compress it, which command could you use to look at its content?
 - Find the genes that are lying on the `+` strand of chromosome 1. How many are them?
-- Considering that the exon sizes of each gene entry in file `TAIR9_mRNA.bed` are located in field number 11, get the first 10 lists of exon sizes
-- After the extraction, remove the last comma and print the length of the last exon (you can use `sed` and `awk` for that, respectively)
-- How would you now reorder the records so that the first number shown is the largest exon size?
-- How would you eliminate the repeated values?  
-
-___Exercise 2___ 
-
+- Considering that the exon sizes of each gene entry in file `TAIR9_mRNA.bed` are located in field number 11, get the first 10 lists of exon sizes. After the extraction, remove the last comma and print the length of the last exon (you can use `sed` and `awk` for that, respectively) How would you now reorder the records so that the first number shown is the largest exon size? Remove the repeated values.
 - How would get the length of the ten longest exons in chromosome 1?
 - How would you get the name of the gene and the number of exons of the ten genes with more exons in chromosome 1? (in case there were duplicates, do not show them)

@@ -85,5 +85,5 @@ ___Exercise 1___
 
 Additionally,    
 
-- How would get the length of the ten longest exons in chromosome 10?
+- How would get the length of the ten longest exons in chromosome 1?
 - How would you get the name of the gene and the number of exons of the ten genes with more exons in chromosome 1? (in case there were duplicates, do not show them)

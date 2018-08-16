@@ -80,8 +80,8 @@ ___Task 6___
 
 ## 5. Exercises
 ___Exercise 1___ 
-- Within `bash_HandsOn`, create a new directory called `bash_exercise1` and move to it
-- Within `bash_exercise1`, create a new script called `exercise1.sh` to write the commands you are going to use. Comment it properly.
+- Within `bash_HandsOn`, create a new directory called `exercises` and move to it
+- Within `exercises`, create a new script called `exercise1.sh` to write the commands you are going to use to address the following questions. Comment it properly.
 - Download the file `TAIR9_mRNA.bed` from `URL`. 
 - Take a look at `TAIR9_mRNA.bed`, which command would you use for that? If you compress it, which command could you use to look at its content?
 - Find the genes that are lying on the `+` strand of chromosome 1. How many are them?

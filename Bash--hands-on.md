@@ -74,7 +74,7 @@ Here you can practice the commands `chmod`, `echo`, `gzip`, `gunzip`, `tar` and 
 ## 5. Exercises
 ___Exercise 1___ 
 - Within `bash_HandsOn`, create a new directory called `bash_exercise1` and move to it
-- Within `bash_exercise1`, create a new script called `exercise1.sh` to write the commands you are going to use
+- Within `bash_exercise1`, create a new script called `exercise1.sh` to write the commands you are going to use. Comment it properly.
 - Download the file `TAIR9_mRNA.bed` from `URL`. You can check the BED format [here](https://genome.ucsc.edu/FAQ/FAQformat.html#format1)
 - Take a look at `TAIR9_mRNA.bed`, which command(s) would you use for that?. If you compress it, Which command(s) could you use to look at its content?
 - Find the genes that are lying on the `+` strand of chromosome 1. How many are them?

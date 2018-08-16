@@ -236,5 +236,5 @@ ___Exercise 1:___
 - Push your commits to your GitHub repository. 
 
 ___Exercise 2:___ 
-- Make a local repo with the Bash hands-on exercise
-- Push the commits to a remote GitHub repo named bash_exercise
+- Make a local repo with the Bash hands-on _Exercise 1_
+- Push the commits to a remote GitHub repo named bash_exercise1

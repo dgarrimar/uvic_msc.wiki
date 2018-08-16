@@ -64,10 +64,11 @@ Here you can practice the commands `sort`, `uniq`, `grep` and `diff`
 - Find the differences between both files and store them in `output/task_4/differences`. Explore the file using `less`. Which tissues are identical in both files?  
 
 ## 3. Download, (un)compress and execute
-___Task 5___
+___Task 5___  
 Here you can practice the commands `chmod`, `echo`, `gzip`, `gunzip`, `tar` and `wget`
 
 - Make a directory called `task_5` into `output`
+- Download the file `script.sh` from `URL` into bin/
 
 ## 4. Conditionals and loops
 ___Task 6___

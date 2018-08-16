@@ -38,7 +38,10 @@ Git is a version control system that enables tracking changes in computer files 
 Docker is a software that performs operating-system-level virtualization _aka_ containerization. This is an advanced topic in informatics and we will only cover the most basic concepts and usage. You will need Docker to run most of the software employed in the expression QTL pipeline. You can find here our [slides](https://github.com/dgarrimar/teaching/slides/docker.pdf) and [hands-on](https://github.com/dgarrimar/teaching/wiki/Docker--hands-on).
 
 ### 2.4. Linear regression
+From the statistical point of view, eQTL mapping is essentially a _linear regression_ and _multiple testing_ problem. We will revisit this concepts in our [slides]().
+
 ### 2.5. Basic concepts in genomics I (genomes, genes, annotations, SNPs, LD)
+
 ### 2.6. Basic concepts in genomics II (NGS, RNA-Seq, GWAS)
 
 

@@ -76,7 +76,7 @@ Here you can practice the commands `chmod`, `echo`, `gzip`, `tar` and `wget`
 ## 4. Conditionals and loops
 ___Task 6___
 
-- Modify `usage.sh` so that __if__ the first command-line argument is not empty, it prints ___every___ character of it. ___Otherwise___ print the message `No argument provided`
+- Modify `bin/usage.sh` so that __if__ the first command-line argument is not empty, it prints ___every___ character of it. ___Otherwise___ print the message `No argument provided`
 
 ## 5. Exercises
 ___Exercise 1___ 

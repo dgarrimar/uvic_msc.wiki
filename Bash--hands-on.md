@@ -56,7 +56,7 @@ ___Task 4___
 Here you can practice the commands `sort`, `uniq`, `grep` and `diff`
 
 - Make a directory called `task_4` into `output`
-- Get the second column of `input/input.tsv`
+- Get the second column of `input/input.tsv`,  
   sort it _reversely_,  
   remove the lines containing `Adipose` or `Artery` and  
   store the unique values into `output/task_4/unique.tissues2.txt` (_Hint_ - Use the _pipe_ to conect the commands)

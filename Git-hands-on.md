@@ -236,5 +236,5 @@ ___Exercise 1:___
 - Push your commits to your GitHub repository. 
 
 ___Exercise 2:___ 
-- Make a local repo with the Bash hands-on
+- Make a local repo in the Bash hands-on folder, stage and commit the changes.
 - Push the commits to a remote GitHub repo named bash_HandsOn

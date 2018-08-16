@@ -69,14 +69,14 @@ Here you can practice the commands `chmod`, `echo`, `gzip`, `tar` and `wget`
 
 - Download the file `scripts.tar.gz` from `URL`
 - Uncompress and _untar_ `scripts.tar.gz`. Move the file `usage.sh` to `bin`
-- Modify `bin/usage.sh` so that it prints a message prior to the command line argument.
+- Modify `bin/usage.sh` so that it prints the required message (see  the script content)
 - Give execution permissions to `usage.sh`
-- Run it and check that it works properly!
+- Run it!
 
 ## 4. Conditionals and loops
 ___Task 6___
 
-- Modify `usage.sh` so that if the first command-line argument is not empty, it prints every character of it.
+- Modify `usage.sh` so that __if__ the first command-line argument is not empty, it prints ___every___ character of it.
 
 ## 5. Exercises
 ___Exercise 1___ 

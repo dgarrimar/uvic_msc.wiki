@@ -81,4 +81,5 @@ ___Exercise 1___
 - Considering that the exon sizes of each entry in file `TAIR9_mRNA.bed` are located in field number 11, get the first 10 records of exon sizes
 - After the extraction, remove the last comma and print the length of the last exon (you can use `sed` and `awk` for that, respectively)
 - How would you now sort the records so that the first number shown is the largest exon size?
+- How would you eliminate the repeated values from the list?
 

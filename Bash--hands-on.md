@@ -85,7 +85,7 @@ ___Exercise 1___
 - How would you now reorder the records so that the first number shown is the largest exon size?
 - How would you eliminate the repeated values?  
 
-Additionally,    
+___Exercise 2___ 
 
 - How would get the length of the ten longest exons in chromosome 1?
 - How would you get the name of the gene and the number of exons of the ten genes with more exons in chromosome 1? (in case there were duplicates, do not show them)

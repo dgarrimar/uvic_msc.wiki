@@ -17,7 +17,7 @@ mkdir newFolder     # I create a new folder named 'newFolder'
 
 ## 1. Basic directory commands
 
-___Task 1___
+___Task 1___  
 Here you can practice the commands `cd`, `cp`, `ls`, `mkdir`, `mv`, `pwd` and `rmdir`
 
 - Go to your home directory and create a folder named `bash_HandsOn`.
@@ -31,17 +31,17 @@ ___Hint___ - Store your `run.sh` script in the `bash_HandsOn/bin` folder.
 
 ## 2. Basic file commands
 
-___Task 2___
-Here you can practice the commands `cp`, `ln -s`, `mv`, `rm`, `touch` and `wget`
+___Task 2___  
+Here you can practice the commands `cp`, `ln -s`, `mv`, `rm`, `touch` 
 
-- Download the file `sample-groups.tsv` into the `bash_HandsOn` folder (_Hint_ - use `wget`)
+- Download the file `sample-groups.tsv` into the `bash_HandsOn` folder 
 - Rename the file you just downloaded to `input.tsv` and move it to the `input` folder
 - Make a symbolic link of the file in in the `trash1` folder, named `input_symlink`
 - Make a copy of the file in the `trash1` folder, named `input_copy`
 - Create an empty file within the `trash1` folder, named `IAmLearningSomeBash`
 - Remove the `trash1` folder, together with its content
 
-___Task 3___
+___Task 3___  
 Here you can practice the commands `cat`, `cut`, `head`, `paste`, `tail` and `wc`
 
 - Make a directory called `task_3` into `output`
@@ -52,48 +52,33 @@ Here you can practice the commands `cat`, `cut`, `head`, `paste`, `tail` and `wc
 - Paste together two copies of the first column of the concatenated file. Save them into `output/task_3/150firstcX2.tsv`
 _Hint_ - Use I/O redirection!  
 
-___Task 4___
+___Task 4___  
 Here you can practice the commands `sort`, `uniq`, `grep` and `diff`
 
 - Make a directory called `task_4` into `output`
-- Sort the content of `input/input.tsv` by the second column,  
-  get the second column,
+- Get the second column of `input/input.tsv`
+  sort it _reversely_,  
   remove the lines containing `Adipose` or `Artery` and  
-  store the unique values into `output/task_4/unique.tissues.txt` (_Hint_ - Use the _pipe_ to conect the commands)
-- Do the same with the third column, and store the output in `output/task_4/unique.tissues2.txt`
-- Find the differences between both files and store them in `output/task_4/differences`. Explore the file using `less`. Which tissues are identical in both files?
+  store the unique values into `output/task_4/unique.tissues2.txt` (_Hint_ - Use the _pipe_ to conect the commands)
+- Do the same with the third column, and store the output in `output/task_4/unique.tissues3.txt`
+- Find the differences between both files and store them in `output/task_4/differences`. Explore the file using `less`. Which tissues are identical in both files?  
 
-
-
-
-
-- 
-
-
-___Task 4___
-
+## 3. Download, (un)compress and execute
 ___Task 5___
+Here you can practice the commands `chmod`, `echo`, `gzip`, `gunzip`, `tar` and `wget`
 
-___Task 6___
+- Make a directory called `task_5` into `output`
 
-___Task 7___
+## 4. Conditionals and loops
 
-## 4. sed
+## 5. Exercises
+___Exercise 1___ 
+- Make a new directory called `bash_exercise1` and move to it
+- Download data file `TAIR9_mRNA.bed.gz` from `URL`
+- Take a look at it, which commands could you use for that?
+- Extract all entries in chromosome one and store them in a new file called `chr1_TAIR9_mRNA.bed`
+- Use the file `TAIR9_mRNA.bed` to find the genes (column 4) that are lying on the `+` strand of chromosome one. How many different genes did you find?
+- Considering that the exon sizes of each entry in file `TAIR9_mRNA.bed` are located in field number 11, get the first 10 records of exon sizes
+- After the extraction, remove the last comma and print the length of the last exon (you can use `sed` and `awk` for that, respectively)
+- How would you now sort the records so that the first number shown is the largest exon size?
 
-___Task 8___
-
-## 5. awk
-
-___Task 9___
-
-## 7. if/else statements
-
-___Task 11___
-
-## 8. while and for loops
-
-___Task 12___
-
-## 9. Exercises
-
-## 10. Additional resources

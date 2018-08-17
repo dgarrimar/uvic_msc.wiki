@@ -50,10 +50,10 @@ Docker is a software that performs operating-system-level virtualization _aka_ c
 ### 2.4. Linear regression<a name="linear-regression"></a><br>
 From the statistical point of view, eQTL mapping is essentially a _linear regression_ (and _multiple testing_) problem. We will revisit these concepts in our [slides]().
 
-### 2.5. Basic concepts in genomics I (genomes, genes, annotations, SNPs, LD)<a name="basic-concepts-in-genomics-i"></a><br>
-
-### 2.6. Basic concepts in genomics II (NGS, RNA-Seq, GWAS)<a name="basic-concepts-in-genomics-ii"></a><br>
-
+### 2.5. Basic concepts in genomics I <a name="basic-concepts-in-genomics-i"></a><br>
+NGS, Illumina sequencing, WGS, RNA-Seq, SNP-calling, Bioinformatics file formats
+### 2.6. Basic concepts in genomics II<a name="basic-concepts-in-genomics-ii"></a><br>
+Genome browsers, genomes, genes, annotation, LD
 
 ## 3. eQTL mapping pipeline<a name="eqtl-mapping-pipeline"></a><br>
 ### 3.1. Concepts of eQTL mapping, co-localization and fine-mapping<a name="eqtl-mapping-concepts"></a><br>

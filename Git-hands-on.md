@@ -175,7 +175,7 @@ git revert HEAD
 The new commit is an inverse of the last commit. This technicaly _undoes_ the last commit, although it still exists in the history.
 
 ___Task 9:___ Edit your script to add a comment line explaining what it does, stage it and commit. Then use `git revert` to _undo_ your commit.  
-__Hint:__ You will be asked to add a message for this action. You can use `git log` to check that `git revert` worked properly. Note that `git revert` __does__ discard file changes from the working directory. You can actually revert any commit using its SHA.
+__Hint:__ You will be asked to add a message for this action. Leave the default message and close the editor. You can use `git log` to check that `git revert` worked properly. Note that `git revert` __does__ discard file changes from the working directory. (You can actually revert any commit using its SHA)
 
 ## 4. Branches and collaborators
 
@@ -186,10 +186,10 @@ For more advanced (but really useful!) topics, such as branching or working with
 Even if during this course we will work just with one collaborator (that's yourself!), it is important to introduce the concept of the _remote repository_. Essentially, _remote repositories_ are versions of your project that are hosted somewhere so that they are accessible to you and your collaborators from different locations. This _somewhere_ is usually the Internet, but it can also be your local machine. For us, it will be our GitHub repository. Importantly, GitHub provides a more user-friendly manner to browse your commits and track the changes in your files. Before starting the GitHub hands-on, please create a [GitHub](https://github.com/) account.
 
 ### Create a repository on GitHub
-Create an empty repository in your GitHub account named `seq_analysis`. Make it a remote repository for the local repository you created before, using:
+Create an empty repository in your GitHub account named `git_HandsOn`. Make it a remote repository for the local repository you created before, using:
 
 ```shell
-git remote add origin https://github.com/username/seq_analysis
+git remote add origin https://github.com/username/git_HandsOn
 git push -u origin master
 ```
 Notice you should substitute _username_ in the previous command with your actual user name. This step needs to be done only once. You will be prompted to introduce your GitHub username and password. When done, you will be able to see your repository at GitHub!
@@ -230,7 +230,7 @@ ___Task 11:___ Clone my repository!! You will find there all the material needed
 
 ___Exercise 1:___ 
 - Fix the `seqClass.sh` script so that it is able to classify correctly any RNA or DNA sequence.
-- Add comments to explain your changes.
+- Make sure you add comments to explain your changes.
 - Stage and commit your changes in your local repository.
 - Push your commits to your GitHub repository. 
 

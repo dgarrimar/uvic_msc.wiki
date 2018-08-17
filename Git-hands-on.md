@@ -22,7 +22,7 @@ fi
 
 Let's give execution permissions to `seqClass.sh`:
 ```shell
-chmod u+x seqClass.sh
+chmod +x seqClass.sh
 ``` 
 
 Imagine that you have written this simple script to determine whether a sequence is RNA or DNA. To use it, you can try:

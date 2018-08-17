@@ -2,7 +2,7 @@
 
 Git is a software that allows you to keep track of changes made to a project over time. Git works by recording the changes you make to a project, storing those changes, then allowing you to reference them as needed. 
 
-Let's create a folder called `seq_analysis` and move to it. Then, you can use `nano` to create a bash script called `seqClass.sh` with the following content: 
+Let's create a folder called `git_HandsOn` and move to it. Then, you can use `nano` to create a bash script called `seqClass.sh` with the following content: 
 
 ```shell
 #!/bin/bash
@@ -237,4 +237,4 @@ ___Exercise 1:___
 
 ___Exercise 2:___ 
 - Make a local repo in the Bash hands-on folder, stage and commit the changes.
-- Push the commits to a remote GitHub repo named bash_HandsOn
+- Push the commits to a remote GitHub repo named `bash_HandsOn`

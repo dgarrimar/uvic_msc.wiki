@@ -155,7 +155,7 @@ git checkout HEAD <file>
 will restore the file in your working directory to look exactly as it did when you last made a commit. 
 
 ___Task 7:___ Edit your script to modify the message it prints when the sequence is not RNA nor DNA. Then, undo it using `git checkout`.   
-__Hint:__ You can actually substitute HEAD by any commit using the first characters ofits SHA. Also, a more general use of this command allows you to check out an old version of your working directory (`git checkout <SHA>`) or a file (`git checkout <SHA>` <file>). You can return to `master` using `git checkout master`. Try it!
+__Hint:__ You can actually substitute HEAD by any commit using the first characters of its SHA. Also, a more general use of this command allows you to check out an old version of your working directory (`git checkout <SHA>`) or a file (`git checkout <SHA> <file>`). You can return to `master` using `git checkout master`. Try it!
  
 ### git reset 
 

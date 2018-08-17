@@ -11,7 +11,8 @@
 &ensp; **[3.1. Concepts of eQTL mapping, colocalization and fine mapping](#eqtl-mapping-concepts)**<br>
 &ensp; **[3.2. eQTL mapping hands-on](#eqtl-mapping-hands-on)**<br>
 **[4. Final exercise](#final-exercise)**<br>
-**[Contact](#contact)**<br>
+
+
 ## 1. OS and software pre-requisites <a name="os-and-software-pre-requisites"></a><br>
 ### 1.1. OS
 Make sure your OS fulfills the following requisites:

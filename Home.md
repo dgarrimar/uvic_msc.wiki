@@ -29,7 +29,7 @@ First, install [Docker for Windows](https://docs.docker.com/docker-for-windows/i
 ## 2. Background<a name="background"></a><br>
 We need to revisit several basic (and some advanced) concepts on statistics, informatics and molecular biology before addressing the eQTL mapping problem. 
 ### 2.1. Basics of Bash programming
-The Bash shell is the command language interpreter that we will use along the course. The aim of this section is not to provide a comprehensive description of the Bash programming language, but to get to know the most useful commands and be able to write simple scripts. You can find here the [slides](https://github.com/dgarrimar/teaching/slides/bash_programming.pdf) and the [hands-on](https://github.com/dgarrimar/teaching/wiki/Bash--hands-on).
+The Bash shell is the command language interpreter that we will use along the course. The aim of this section is not to provide a comprehensive description of the Bash programming language, but to get to know the most useful commands and be able to write simple scripts. You can find here the [slides](https://docs.google.com/presentation/d/1KfvbDuFrA7Q7Z4ywob3cZGL5U5F5HYqR64b_8xB2pWA/edit?usp=sharing) and the [hands-on](https://github.com/dgarrimar/teaching/wiki/Bash--hands-on).
 
 ### 2.2. Basics of Git and GitHub 
 Git is a version control system that enables tracking changes in computer files and coordinating work on those files among multiple collaborators. GitHub is a web-based hosting service for version control using Git. You will use Git and GitHub to access the course materials and to upload the exercises. Learn the basics about them on our [slides](https://github.com/dgarrimar/teaching/slides/git_and_github.pdf) and [hands-on](https://github.com/dgarrimar/teaching/wiki/Git-hands-on).

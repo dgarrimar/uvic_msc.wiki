@@ -1,6 +1,6 @@
 ## 1. Hello Git
 
-Git is a software that allows you to keep track of changes made to a project over time. Git works by recording the changes you make to a project, storing those changes, then allowing you to reference them as needed. 
+Git is a software that allows you to keep track of changes made to a project over time. Git works by recording the changes you make to a project, storing those changes, then allowing you to reference them as needed. Probably you have it already installed, otherwise just follow these [steps](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git).
 
 Let's create a folder called `git_HandsOn` and move to it. Then, you can use `nano` to create a bash script called `seqClass.sh` with the following content: 
 

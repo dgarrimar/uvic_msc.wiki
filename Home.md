@@ -1,7 +1,16 @@
 ### Table of Contents
 **[1. OS and software pre-requisites](#os-and-software-pre-requisites)**<br>
 **[2. Background](#background)**<br>
+&ensp; **[2.1. Basics of Bash Programming](#basics-of-bash-programming)**<br>
+&ensp; **[2.2. Basics of Git and GitHub](#basics-of-git-and-github)**<br>
+&ensp; **[2.3. Basics of Docker](#basics-of-docker)**<br>
+&ensp; **[2.4. Linear regression](#linear-regression)**<br>
+&ensp; **[2.5. Basic concepts in genomics I](#basic-concepts-in-genomics-i)**<br>
+&ensp; **[2.6. Basic concepts in genomics II](#basic-concepts-in-genomics-ii)**<br>
 **[3. eQTL mapping pipeline](#eqtl-mapping-pipeline)**<br>
+&ensp; **[3.1. Concepts of eQTL mapping, colocalization and fine mapping](#eqtl-mapping-concepts)**<br>
+&ensp; **[3.2. eQTL mapping hands-on](#eqtl-mapping-hands-on)**<br>
+**[4. Final exercise](#final-exercise)**<br>
 **[Contact](#contact)**<br>
 ## 1. OS and software pre-requisites <a name="os-and-software-pre-requisites"></a><br>
 ### 1.1. OS
@@ -28,27 +37,29 @@ First, install [Docker for Windows](https://docs.docker.com/docker-for-windows/i
 
 ## 2. Background<a name="background"></a><br>
 We need to revisit several basic (and some advanced) concepts on statistics, informatics and molecular biology before addressing the eQTL mapping problem. 
-### 2.1. Basics of Bash programming
+### 2.1. Basics of Bash programming<a name="basics-of-bash-programming"></a><br>
 The Bash shell is the command language interpreter that we will use along the course. The aim of this section is not to provide a comprehensive description of the Bash programming language, but to get to know the most useful commands and be able to write simple scripts. You can find here the [slides](https://docs.google.com/presentation/d/1KfvbDuFrA7Q7Z4ywob3cZGL5U5F5HYqR64b_8xB2pWA/edit?usp=sharing) and the [hands-on](https://github.com/dgarrimar/teaching/wiki/Bash--hands-on).
 
-### 2.2. Basics of Git and GitHub 
+### 2.2. Basics of Git and GitHub<a name="basics-of-git-and-github"></a><br>
 Git is a version control system that enables tracking changes in computer files and coordinating work on those files among multiple collaborators. GitHub is a web-based hosting service for version control using Git. You will use Git and GitHub to access the course materials and to upload the exercises. Learn the basics about them on our [slides](https://github.com/dgarrimar/teaching/slides/git_and_github.pdf) and [hands-on](https://github.com/dgarrimar/teaching/wiki/Git-hands-on).
 
-### 2.3. Basics of Docker
+### 2.3. Basics of Docker<a name="basics-of-docker"></a><br>
 Docker is a software that performs operating-system-level virtualization _aka_ containerization. This is an advanced topic in informatics and we will only cover the most basic concepts and usage. You will need Docker to run most of the software employed in the expression QTL pipeline. You can find here our [slides](https://github.com/dgarrimar/teaching/slides/docker.pdf) and [hands-on](https://github.com/dgarrimar/teaching/wiki/Docker--hands-on).
 
-### 2.4. Linear regression
+### 2.4. Linear regression<a name="linear-regression"></a><br>
 From the statistical point of view, eQTL mapping is essentially a _linear regression_ (and _multiple testing_) problem. We will revisit these concepts in our [slides]().
 
-### 2.5. Basic concepts in genomics I (genomes, genes, annotations, SNPs, LD)
+### 2.5. Basic concepts in genomics I (genomes, genes, annotations, SNPs, LD)<a name="basic-concepts-in-genomics-i"></a><br>
 
-### 2.6. Basic concepts in genomics II (NGS, RNA-Seq, GWAS)
+### 2.6. Basic concepts in genomics II (NGS, RNA-Seq, GWAS)<a name="basic-concepts-in-genomics-ii"></a><br>
 
 
 ## 3. eQTL mapping pipeline<a name="eqtl-mapping-pipeline"></a><br>
-### 3.1. Concepts of eQTL mapping, co-localization and fine-mapping
-### 3.2. Hands-on
-### 3.3. Exercises
+### 3.1. Concepts of eQTL mapping, co-localization and fine-mapping<a name="eqtl-mapping-concepts"></a><br>
+### 3.2. Hands-on<a name="eqtl-mapping-hands-on"></a><br>
+
+## 4. Final Exercise<a name="final-exercise"></a><br>
+
 
 
 

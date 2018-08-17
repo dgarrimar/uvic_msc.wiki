@@ -81,7 +81,7 @@ A commit permanently stores changes from the staging area inside the repository.
 git commit -m "user-defined message"
 ```
 
-___Task 5:___ Make your first commit!  
+___Task 4:___ Make your first commit!  
 ___Hint:___ You can add a brief (maximum 50 char) message, in quotes, using the option `-m`. You can use `git status` to make sure there is nothing else to commit.
 
 ### git diff
@@ -116,9 +116,8 @@ Since the file is tracked, we can check the differences between the working dire
 git diff <file>
 ```
 
-___Task 4:___ use this command to check the difference between the working directory and the staging area. 
-Changes to the file are marked with a `+` and are indicated in green. 
-___Task 5:___ Commit the changes in `seqClass.sh`.  
+___Task 5:___ use this command to check the difference between the working directory and the staging area. 
+Changes to the file are marked with a `+` and are indicated in green. Then commit the changes in `seqClass.sh`.  
 ___Hint:___ Remember you should add the changes to the staging area before _committing_ using `git add <file>`. 
 
 ### git log

@@ -1,6 +1,6 @@
 ## Contact<a name="contact"></a><br>
 Diego Garrido Martín  
 diego.garrido@crg.eu   
-<sub>Computational Biology of RNA Processing  
+_Computational Biology of RNA Processing_  
 Centre for Genomic Regulation (CRG)  
-Doctor Aiguader, 88  - 08003 BARCELONA<sub>
+Doctor Aiguader, 88  - 08003 BARCELONA

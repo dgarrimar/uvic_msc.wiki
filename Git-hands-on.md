@@ -67,12 +67,22 @@ In order for Git to start tracking `seqClass.sh`, the file needs to be added to 
 We can add a file to the staging area with:
 
 ```shell 
-git add filename
+git add <file>
 ```
 
 ___Task 3:___ Add `seqClass.sh` to the staging area and check the status of the project. In the output, notice that Git indicates the changes to be committed with `new file: seqClass.sh` in green text. Here Git tells us the file was added to the staging area.
 
 ___Hint:___ You can use `git add filename1 filename2` to add more than one file to the staging area. To add all the files use `git add *`.
+
+### git commit
+A commit permanently stores changes from the staging area inside the repository. To commit the changes in your file(s) you can use:
+
+```shell
+git commit -m "user-defined message"
+```
+
+___Task 5:___ Make your first commit!  
+___Hint:___ You can add a brief (maximum 50 char) message, in quotes, using the option `-m`. You can use `git status` to make sure there is nothing else to commit.
 
 ### git diff
 
@@ -103,21 +113,13 @@ Notice that now this should work properly:
 Since the file is tracked, we can check the differences between the working directory and the staging area with:  
 
 ```shell
-git diff filename
+git diff <file>
 ```
 
 ___Task 4:___ use this command to check the difference between the working directory and the staging area. 
 Changes to the file are marked with a `+` and are indicated in green. 
-
-### git commit
-A commit permanently stores changes from the staging area inside the repository. To commit the changes in your file(s) you can use:
-
-```shell
-git commit -m "user-defined message"
-```
-
 ___Task 5:___ Commit the changes in `seqClass.sh`.  
-___Hint:___ Remember you should add the changes to the staging area before _committing_ using `git add filename`. You can add a brief (maximum 50 char) message, in quotes, using the option `-m`. You can use `git status` to make sure there is nothing else to commit.
+___Hint:___ Remember you should add the changes to the staging area before _committing_ using `git add filename`. 
 
 ### git log
 
@@ -149,7 +151,7 @@ What if you decided to make a change in your script, but then realized you wante
 You could rewrite the line how it was originally, but what if you forgot the exact wording? The command:
 
 ```shell
-git checkout HEAD filename
+git checkout HEAD <file>
 ```
 will restore the file in your working directory to look exactly as it did when you last made a commit. 
 
@@ -160,21 +162,21 @@ ___Task 7:___ Edit your script to modify the message it prints when the sequence
 What if, before you commit, you accidentally delete an important line from your script? Unthinkingly, you add the file to the staging area. However, you do not want to commit this change! You can unstage that file from the staging area using:
 
 ```shell
-git reset HEAD filename
+git reset HEAD <file>
 ```
 ___Task 8:___ Remove any line from your script. Then, add the changes to the staging area, and undo this action using `git reset`.   
 ___Hint:___ This command resets the file in the staging area to be the same as the HEAD commit. It does not discard file changes from the working directory, it just removes them from the staging area, so you will need to use `git checkout` to recover the erased line in your working directory!
 
+### git revert   
 Still, if you carry out a change, stage and commit, and then decide that you do not want this edit anymore, you can still revert the change using
 
 ```shell
-git reset commit_SHA
+git revert HEAD
 ```
+The new commit is an inverse of the last commit. This technicaly _undoes_ the last commit, although it still exists in the history.
 
-This command works by using the SHA (the first 7 characters are enough) of any previous commit. For example, if the SHA of the previous commit is `5d692065cf51a2f50ea8e7b19b5a7ae512f633ba`, use `git reset 5d69206` to _come back_ to that commit. HEAD is now set to this previous commit. 
-
-___Task 9:___ Edit your script to add a comment line explaining what it does, stage it and commit. Then use `git reset` to go back to the original commit.  
-__Hint:__ You can use `git log` to get the SHA of the original commit. Note `git log` only shows one commit after resetting!
+___Task 9:___ Edit your script to add a comment line explaining what it does, stage it and commit. Then use `git revert` to _undo_ your commit.  
+__Hint:__ You will be asked to add a message for this action. You can use `git log` to check that `git revert` worked properly. Note that `git revert` __does__ discard file changes from the working directory. You can actually revert any commit using its SHA.
 
 ## 4. Branches and collaborators
 
@@ -211,7 +213,7 @@ Even if we will not deal with collaborative projects during this course, it may 
 git pull
 ```
 
-___Task 10:___ Through the GitHub webpage, add a README.md file with some information depicting your repository. It can be just a line, or something more elaborated. If you want to learn more about _Markdown_ language you can have a look at this [cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet). Once this changes are committed in the GitHub repository, you can also make some changes at local level, stage them and commit. You will see that you are not able to `push` them to your GitHub repo; first you will need to `pull` the "Create README.md" commit!
+___Task 10:___ Through the GitHub webpage, add a README.md file explaining the usage of the script `seqClass.sh` . It can be just a line, or something more elaborated. If you want to learn more about _Markdown_ language you can have a look at this [cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet). Once this changes are committed in the GitHub repository, you can also make some changes at local level, stage them and commit. You will see that you are not able to `push` them to your GitHub repo; first you will need to `pull` the "Create README.md" commit!
 
 
 ### git clone
@@ -228,10 +230,8 @@ ___Task 11:___ Clone my repository!! You will find there all the material needed
 ## 6. Exercises
 
 ___Exercise 1:___ 
-- Reset your local repository `seq_analysis` to the initial commit.
 - Fix the `seqClass.sh` script so that it is able to classify correctly any RNA or DNA sequence.
 - Add comments to explain your changes.
-- Add a README.md file explaining the usage of the script.
 - Stage and commit your changes in your local repository.
 - Push your commits to your GitHub repository. 
 

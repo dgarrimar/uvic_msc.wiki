@@ -119,7 +119,7 @@ git diff <file>
 ___Task 4:___ use this command to check the difference between the working directory and the staging area. 
 Changes to the file are marked with a `+` and are indicated in green. 
 ___Task 5:___ Commit the changes in `seqClass.sh`.  
-___Hint:___ Remember you should add the changes to the staging area before _committing_ using `git add filename`. 
+___Hint:___ Remember you should add the changes to the staging area before _committing_ using `git add <file>`. 
 
 ### git log
 

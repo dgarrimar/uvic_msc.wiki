@@ -6,7 +6,6 @@
 &ensp; **[2.3. Basics of Docker](#basics-of-docker)**<br>
 &ensp; **[2.4. Linear regression](#linear-regression)**<br>
 &ensp; **[2.5. Basic concepts in genomics I](#basic-concepts-in-genomics-i)**<br>
-&ensp; **[2.6. Basic concepts in genomics II](#basic-concepts-in-genomics-ii)**<br>
 **[3. eQTL mapping pipeline](#eqtl-mapping-pipeline)**<br>
 &ensp; **[3.1. Concepts of eQTL mapping, colocalization and fine mapping](#eqtl-mapping-concepts)**<br>
 &ensp; **[3.2. eQTL mapping hands-on](#eqtl-mapping-hands-on)**<br>

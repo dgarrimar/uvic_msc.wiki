@@ -7,8 +7,6 @@
 &ensp; **[2.4. Linear regression](#linear-regression)**<br>
 &ensp; **[2.5. Basic concepts in genomics](#basic-concepts-in-genomics)**<br>
 **[3. eQTL mapping pipeline](#eqtl-mapping-pipeline)**<br>
-&ensp; **[3.1. Concepts of eQTL mapping, colocalization and fine mapping](#eqtl-mapping-concepts)**<br>
-&ensp; **[3.2. eQTL mapping hands-on](#eqtl-mapping-hands-on)**<br>
 **[4. Final exercise](#final-exercise)**<br>
 
 
@@ -53,8 +51,7 @@ From the statistical point of view, eQTL mapping is essentially a _linear regres
 NGS, Illumina sequencing, WGS, RNA-Seq, SNP-calling, Bioinformatics file formats, Genome browsers, genomes, genes, annotation, LD, GWAS
 
 ## 3. eQTL mapping pipeline<a name="eqtl-mapping-pipeline"></a><br>
-### 3.1. Concepts of eQTL mapping, co-localization and fine-mapping<a name="eqtl-mapping-concepts"></a><br>
-### 3.2. Hands-on<a name="eqtl-mapping-hands-on"></a><br>
+Concepts of eQTL mapping, co-localization and fine-mapping in our [slides]() and [hands-on]().
 
 ## 4. Final Exercise<a name="final-exercise"></a><br>
 

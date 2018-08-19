@@ -51,7 +51,6 @@ From the statistical point of view, eQTL mapping is essentially a _linear regres
 
 ### 2.5. Basic concepts in genomics I <a name="basic-concepts-in-genomics-i"></a><br>
 NGS, Illumina sequencing, WGS, RNA-Seq, SNP-calling, Bioinformatics file formats
-### 2.6. Basic concepts in genomics II<a name="basic-concepts-in-genomics-ii"></a><br>
 Genome browsers, genomes, genes, annotation, LD
 
 ## 3. eQTL mapping pipeline<a name="eqtl-mapping-pipeline"></a><br>

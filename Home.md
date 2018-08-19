@@ -5,7 +5,7 @@
 &ensp; **[2.2. Basics of Git and GitHub](#basics-of-git-and-github)**<br>
 &ensp; **[2.3. Basics of Docker](#basics-of-docker)**<br>
 &ensp; **[2.4. Linear regression](#linear-regression)**<br>
-&ensp; **[2.5. Basic concepts in genomics I](#basic-concepts-in-genomics-i)**<br>
+&ensp; **[2.5. Basic concepts in genomics](#basic-concepts-in-genomics)**<br>
 **[3. eQTL mapping pipeline](#eqtl-mapping-pipeline)**<br>
 &ensp; **[3.1. Concepts of eQTL mapping, colocalization and fine mapping](#eqtl-mapping-concepts)**<br>
 &ensp; **[3.2. eQTL mapping hands-on](#eqtl-mapping-hands-on)**<br>
@@ -49,9 +49,8 @@ Docker is a software that performs operating-system-level virtualization _aka_ c
 ### 2.4. Linear regression<a name="linear-regression"></a><br>
 From the statistical point of view, eQTL mapping is essentially a _linear regression_ (and _multiple testing_) problem. We will adress these topics in detail in our [slides](https://docs.google.com/presentation/d/1wKgexTJ3lRrEhyn2e0-hUfmAZ-ZTn6Ry-8g9WrQXxds/edit?usp=sharing). This is a relatively advanced lesson for which you will need to review some basic concepts in statistics (probability, random variables, sample, population, Normal and Student's _t_ distributions, mean, variance, covariance, correlation, conditional probability, variable independence, hypothesis testing, confidence intervals, type I and II errors, power) and basic linear algebra (linear combinations, matrix multiplication and inversion).
 
-### 2.5. Basic concepts in genomics I <a name="basic-concepts-in-genomics-i"></a><br>
-NGS, Illumina sequencing, WGS, RNA-Seq, SNP-calling, Bioinformatics file formats
-Genome browsers, genomes, genes, annotation, LD
+### 2.5. Basic concepts in genomics <a name="basic-concepts-in-genomics"></a><br>
+NGS, Illumina sequencing, WGS, RNA-Seq, SNP-calling, Bioinformatics file formats, Genome browsers, genomes, genes, annotation, LD, GWAS
 
 ## 3. eQTL mapping pipeline<a name="eqtl-mapping-pipeline"></a><br>
 ### 3.1. Concepts of eQTL mapping, co-localization and fine-mapping<a name="eqtl-mapping-concepts"></a><br>

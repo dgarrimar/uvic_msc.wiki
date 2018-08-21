@@ -48,7 +48,7 @@ Docker is a software that performs operating-system-level virtualization _aka_ c
 From the statistical point of view, eQTL mapping is essentially a _linear regression_ (and _multiple testing_) problem. We will adress these topics in detail in our [slides](https://docs.google.com/presentation/d/1wKgexTJ3lRrEhyn2e0-hUfmAZ-ZTn6Ry-8g9WrQXxds/edit?usp=sharing). This is a relatively advanced lesson for which you will need to review some basic concepts in statistics (probability, random variables, sample, population, Normal and Student's _t_ distributions, mean, variance, covariance, correlation, conditional probability, variable independence, hypothesis testing, confidence intervals, type I and II errors, power) and basic linear algebra (linear combinations, matrix multiplication and inversion).
 
 ### 2.5. Basic concepts in genomics <a name="basic-concepts-in-genomics"></a><br>
-We will revisit several topics, from very basic concepts in molecular biology (gene, genome, splicing, SNPs, LD, etc.) to others more advanced (Next-Generation Sequencing, WGS and RNA-Seq, SNP calling, bioinformatics file formats, Genome Browsers, Genome-Wide Association Studies, gene expression quantification, etc.) in our [slides](https://en.wikipedia.org/wiki/Linkage_disequilibrium#Formal_definition)  
+We will review several topics, from the very basic concepts in molecular biology (gene, genome, splicing, genetic variants, linkage disequilibrium, etc.) to others more advanced (Next-Generation Sequencing, RNA-Seq, SNP calling, genome browsers, Genome-Wide Association Studies, gene expression quantification, etc.) in our [slides](https://en.wikipedia.org/wiki/Linkage_disequilibrium#Formal_definition)  
 
 
 ## 3. eQTL mapping pipeline<a name="eqtl-mapping-pipeline"></a><br>

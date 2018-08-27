@@ -55,12 +55,7 @@ In eQTL mapping, i) multiple genetic variants are tested per per phenotype, and 
 ___Task 3:___ Use the script ``mtc.R`` to perform multiple testing correction using different methods (_&alpha;_=0.05): i) Bonferroni on all tests, ii) FDR on all tests, iii) permutation + FDR. How many significant eQTLs do we find after each correction? 
  
 ```bash
-# Bonferroni on all tests
-Rscript mtc.R --method bonferroni --alpha 0.05
-# FDR on all tests 
-Rscript mtc.R --method fdr --alpha 0.05
-# Permutation + FDR 
-Rscript mtc.R --method permutation --alpha 0.05
+Rscript mtc.R --method <method> --alpha 0.05 # Set method to 'bonferroni', 'fdr' or 'permute' 
 ```
 
   

@@ -74,7 +74,7 @@ Rscript mtc.R --inN <nominal pass output> --method <method> --alpha <alpha> --ou
 - Plot examples (Locus zoom)
 
 ## 7. eQTL fine-mapping (2 tools: caviar and caveman)
-- Perform fine mapping
+[CAVIAR](http://www.cell.com/ajhg/fulltext/S0002-9297(16)30439-6) (CAusal Variants Identification in Associated Regions) uses LD structure to model the observed marginal test statistics for each eGene as following a multivariate normal distribution (MVN). Applying this model, CAVIAR can define a credible set containing all causal variants with probability _&rho;_. 
 
 
 

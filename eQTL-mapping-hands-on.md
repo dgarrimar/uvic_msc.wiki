@@ -24,16 +24,16 @@ We can set the options:
 ``--window`` to modify the window around the TSS in which variants are tested and/or
 ``--region`` to test only genes in a specific genomic region.
 
-___Task 1:___ Run a nominal pass reporting all _p_-values in (0,1] and check the output file ``nominals.txt``. Have a look at [QTLtools documentation](https://qtltools.github.io/qtltools/) for a detailed description of the output format. Which information contains each field? Have a look at the _p_-value distribution. Are there pairs gene-variant with exactly the same _p_-value and effect size (_&beta;_)? How is this possible?
+___Task 1:___ Run a nominal pass reporting all _p_-values in (0,1] and check the output file ``nominals.txt``. Have a look at [QTLtools documentation](https://qtltools.github.io/qtltools/) for a detailed description of the output format. Which information contains each field? Are there pairs genotype-phenotype with exactly the same _p_-value and effect size (_&beta;_)? How is this possible?
 
-___Hint:___ Run the scripts ``pvdist.R`` and ``ldplot.R`` and check the output ``pdf``.
+Have a look at the _p_-value distribution and calculate LD between a subset of variants using: 
 
 ```bash
+
 ```
 
-
 ### 1.4. eQTL mapping (permutation pass)
-Let's run now a _permutation_ pass. The command below performs 1000 permutations (you can change this number) of the phenotypes and carries out linear regressions on every permutation analogously to the nominal pass. The distribution of the permuted _p_-values will be used later for multiple testing correction (see section 1.5).
+Let's run now a _permutation_ pass. The command below performs 1000 permutations (you can change this number) of the phenotypes and carries out linear regressions on the permuted data analogously to the nominal pass. The distribution of permuted _p_-values for each phenotype would be used to correct nominal _p_-values (review our [slides]()).
 
 ```bash
 QTLtools cis --vcf genotypes.chr22.vcf.gz --bed genes.50percent.chr22.bed.gz --cov genes.covariates.pc50.txt.gz --permute 1000 --normal --out permutations.txt
@@ -46,9 +46,26 @@ for j in $(seq 1 16); do
 done | xargs -P4 -n15 QTLtools
 cat permutations_*.txt > permutations.txt; rm permutations_*.txt 
 ```
+Check that the beta approximation _p_-values look like the permutation _p_-values using:
+```bash
+
+```
 
 ### 1.5. Multiple testing correction
-In the _nominal_ pass, i) multiple genetic variants are tested per per phenotype, and ii) multiple phenotypes are tested genome-wide. We will use permutations to correct for the former, and FDR to correct for the latter (review our [slides]()).
+In eQTL mapping, i) multiple genetic variants are tested per per phenotype, and ii) multiple phenotypes are tested genome-wide. We will use phenotype permutations to correct for the former, and FDR to correct for the latter (review our [slides]()).
+
+___Task 3:___ Use the script mtc.R to perform multiple testing correction using different methods: i) Bonferroni on all tests ii) Benjamini-Hochberg FDR on all tests, iii) two-level multiple testing correction (permutation + FDR). Select _&alpha;_=0.05. How many eQTLs do we find after each correction? 
+ 
+```bash
+# Bonferroni on all tests
+Rscript mtc.R --method bonferroni --alpha 0.05
+# FDR on all tests 
+Rscript mtc.R --method fdr --alpha 0.05
+# Permutation + FDR 
+Rscript mtc.R --method permutation --alpha 0.05
+```
+
+  
 
 
 

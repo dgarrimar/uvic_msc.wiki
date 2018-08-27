@@ -59,9 +59,24 @@ Rscript mtc.R --inN <nominal pass output> --method <method> --alpha <alpha> --ou
 # Set <method> to 'bonferroni', 'fdr' or 'permutation'. For the latter, add --inP <permuted pass output>
 ```
 
-## 2. eQTL and GWAS co-localization
+## 4. eQTL functional analysis
+- Enrichment in functional annotations (Ensembl regulatory build), promoters enhancers
+- Distance to TSS
+- VEP of variants of interest
+- GO enrichment of eGenes (revigo)
 
-  
+## 5. eQTL sharing
+- different populations and compute pi1/jaccard index.
+
+## 6. eQTL and GWAS co-localization (2 tools ecaviar and rtc)
+- Download and parse the GWAS catalog
+- Run co-localization
+- Plot examples (Locus zoom)
+
+## 7. eQTL fine-mapping (2 tools: caviar and caveman)
+- Perform fine mapping
+
+
 
 
 

@@ -32,7 +32,7 @@ Have a look at the _p_-value distribution:
 
 ```
 
-Calculate LD between a subset of significant variants using [PLINK](https://www.cog-genomics.org/plink2): 
+Calculate LD between a subset of significant variants for the same gene using [PLINK](https://www.cog-genomics.org/plink2): 
 
 ```bash
 

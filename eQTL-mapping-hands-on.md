@@ -1,4 +1,4 @@
-## 1. eQTL mapping
+## 1. _cis_ eQTL mapping
 
 ### 1.1. Input data and software
 

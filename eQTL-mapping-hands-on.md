@@ -2,8 +2,11 @@
 
 ### 1.1. Input data and software
 
-To perform expression QTL (eQTL) mapping we need gene expression and genotype data from a set of individuals (often _n_ > 100). We may also have covariate information (gender, age, inferred covariates, etc.). You can have a look at our [input files](../uvic/data/hands-on/eQTL), derived from the [GEUVADIS project](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3918453/pdf/nihms512974.pdf). In terms of computation, eQTL mapping requires performing thousands of linear regressions, the corresponding hypothesis tests for the _&beta;_ coefficients and a multiple testing correction in a very fast manner. [FastQTL](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4866519/pdf/btv722.pdf), now integrated in [QTLtools](https://qtltools.github.io/qtltools/), is one of the standard methods for eQTL mapping.
+For eQTL mapping we need gene expression and genotype data from a set of individuals. We may also have covariate information (gender, age, inferred covariates, etc.). In terms of computation, it requires performing thousands of linear regressions (as well as hypothesis testing for the _&beta;'s_ and a multiple testing correcction) in a very fast manner.
 
+___Task 1:___ Let's have a look at our [input files](../uvic/data/hands-on/eQTL), derived from the [GEUVADIS project](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3918453/pdf/nihms512974.pdf) and to [FastQTL](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4866519/pdf/btv722.pdf), now integrated in [QTLtools](https://qtltools.github.io/qtltools/), one of the standard methods for eQTL mapping and the one we will use during this hands-on.
+
+___Task 1:___ Let
 Install QTLtools/docker?
 ?PCA
 ?Filter genotype and phenotype
@@ -75,6 +78,8 @@ Rscript mtc.R --inN <nominal pass output> --method <method> --alpha <alpha> --ou
 
 ## 7. eQTL fine-mapping (2 tools: caviar and caveman)
 [CAVIAR](http://www.cell.com/ajhg/fulltext/S0002-9297(16)30439-6) (CAusal Variants Identification in Associated Regions) uses LD structure to model the observed marginal test statistics for each eGene as following a multivariate normal distribution (MVN). Applying this model, CAVIAR can define a credible set containing all causal variants with probability _&rho;_. 
+
+
 
 
 

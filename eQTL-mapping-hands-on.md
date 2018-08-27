@@ -59,6 +59,8 @@ Rscript mtc.R --inN <nominal pass output> --method <method> --alpha <alpha> --ou
 # Set <method> to 'bonferroni', 'fdr' or 'permutation'. For the latter, add --inP <permuted pass output>
 ```
 
+## 2. eQTL and GWAS co-localization
+
   
 
 

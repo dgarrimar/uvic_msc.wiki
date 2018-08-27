@@ -19,14 +19,18 @@ Let's run a _nominal_ pass. The command below performs, for each phenotype (i.e.
 QTLtools cis --vcf genotypes.chr22.vcf.gz --bed genes.50percent.chr22.bed.gz --cov genes.covariates.pc50.txt.gz --nominal 0.01 --normal --out nominals.txt
 ```
 We can set the options:
-``--normal`` to normalize gene expression values (remember linear regression assumptions!), 
-``--nominal <pv>`` to output only the associations gene-variant with a _p_-value below ``<pv>``,
+``--normal`` to normalize gene expression values (remember linear regression [assumptions]()), 
+``--nominal <pv>`` to output only the genotype-phenotype  associations with a _p_-value below ``<pv>``,
 ``--window`` to modify the window around the TSS in which variants are tested and/or
 ``--region`` to test only genes in a specific genomic region.
 
 ___Task 1:___ Run a nominal pass reporting all _p_-values in (0,1] and check the output file ``nominals.txt``. Have a look at [QTLtools documentation](https://qtltools.github.io/qtltools/) for a detailed description of the output format. Which information contains each field? Have a look at the _p_-value distribution. Are there pairs gene-variant with exactly the same _p_-value and effect size (_&beta;_)? How is this possible?
 
-___Hint:___ Use the scripts ``pvdist.R`` and ``ldplot.R`` in [location].
+___Hint:___ Use the scripts ``pvdist.R`` and ``ldplot.R`` in [location], as follows.
+
+```bash
+```
+
 
 ### 1.4. eQTL mapping (permutation pass)
 Let's run now a _permutation_ pass. The command below performs _P_ permutations (1000 in this example) of the phenotypes and carries out linear regressions on the permuted data analogously to the nominal pass.

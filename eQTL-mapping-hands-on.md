@@ -8,22 +8,35 @@ Install QTLtools/docker?
 ### 1.2. Explore input data
 ?PCA
 ?Filter genotype and phenotype
+?Learn covariates
 
 
 ### 1.3. eQTL mapping (nominal pass)
-Let's run a _nominal_ pass. The command below performs the linear regressions between gene expression and the genotypes of the variants in a window of 1Mb around the TSS of each gene (this can be modified using the option ``--window``). Note we set ``--normal`` to normalize gene expression values (remember linear model assumptions). We use ``--nominal 0.01`` to output only the associations gene-variant with a _p_-value below 0.01. You can use ``--region`` to test only genes in a specific genomic region.
+Let's run a _nominal_ pass. The command below performs the linear regressions between gene expression and the genotypes of the variants in a window of 1Mb around the TSS of each gene (this can be modified using the option ``--window``). Note we set ``--normal`` to normalize gene expression values (remember linear model assumptions!). We use ``--nominal 0.01`` to output only the associations gene-variant with a _p_-value below 0.01. You can use ``--region`` to test only genes in a specific genomic region.
 
 ```bash
-QTLtools cis --nominal 0.01 --normal --vcf genotypes.chr22.vcf.gz --bed genes.50percent.chr22.bed.gz --cov genes.covariates.pc50.txt.gz --out nominals.txt
+QTLtools cis --vcf genotypes.chr22.vcf.gz --bed genes.50percent.chr22.bed.gz --cov genes.covariates.pc50.txt.gz --nominal 0.01 --normal --out nominals.txt
 ```
-Check the output file ``nominals.txt``. You can have more information about the output format in [QTLtools documentation](https://qtltools.github.io/qtltools/).
+Check the output file ``nominals.txt``. Have a look at [QTLtools documentation](https://qtltools.github.io/qtltools/) to understand the output format. 
 
+?You can redirect the standard output to a log file using ">".
+? QQplot
+? Genes with QTLs?
+? LD check? / LD plot?
+? eQTL mapping for the 4 different populations
 
+We now have a _p_-value for each genotype-phenotype association. However, we have to deal with the multiple testing problem at two levels: multiple genotypes tested for each phenotype, and ii) multiple phenotypes tested genome-wide. We will use permutations to correct for the former, and FDR to correct for the latter (review our [slides]()).
 
 ### 1.4. eQTL mapping (permutation pass)
+Let's run now a _permutation_ pass. This command performs _P_ permutations (1000 in our example) of the phenotypes and carries out linear regressions on the permuted data analogously to the nominal pass.
+
+```bash
+QTLtools cis --vcf genotypes.chr22.vcf.gz --bed genes.50percent.chr22.bed.gz --cov genes.covariates.pc50.txt.gz --permute 1000 --normal --out permutations.txt
+```
+___Tip:___ You can go faster if you paralelize it ;)
 ```bash
 for j in $(seq 1 16); do
-  echo "cis --vcf genotypes.chr22.vcf.gz --bed genes.50percent.chr22.bed.gz --cov genes.covariates.pc50.txt.gz --permute 1000 --normal --chunk $j 16 --out permutations_$j\_16.txt";
+  echo "cis --vcf genotypes.chr22.vcf.gz --bed genes.50percent.chr22.bed.gz --cov genes.covariates.pc50.txt.gz --permute 1000 --normal --chunk $j 16 --out permutations_$j\_16.txt"
 done | xargs -P4 -n15 QTLtools
 ```
 

@@ -29,7 +29,7 @@ ___Task 2:___ Run a nominal pass reporting all _p_-values in (0,1] and check the
 Have a look at the _p_-value distribution:
 
 ```bash
-
+Rscript pvdist.R --input nominals.txt --col 12 --output pvdist.pdf
 ```
 
 Calculate LD between a subset of significant variants for the same gene using [PLINK](https://www.cog-genomics.org/plink2): 
@@ -53,7 +53,7 @@ for j in $(seq 1 16); do
 done | xargs -P4 -n15 QTLtools
 cat permutations_*.txt > permutations.txt; rm permutations_*.txt 
 ```
-Check that the beta approximation _p_-values look like the permutation _p_-values using:
+Check that the beta approximation _p_-values look like the permutation _p_-values:
 ```bash
 
 ```
@@ -84,6 +84,19 @@ Rscript mtc.R --inN <nominal pass output> --method <method> --alpha <alpha> --ou
 
 ## 7. eQTL fine-mapping (2 tools: caviar and caveman)
 [CAVIAR](http://www.cell.com/ajhg/fulltext/S0002-9297(16)30439-6) (CAusal Variants Identification in Associated Regions) uses LD structure to model the observed marginal test statistics for each eGene as following a multivariate normal distribution (MVN). Applying this model, CAVIAR can define a credible set containing all causal variants with probability _&rho;_. 
+
+Prepare input files for CAVIAR:
+
+```bash
+# Generate the rsID/Z-scores input file
+# Generate the LD matrix
+```
+
+___Task X:___ Obtain a credible set of causal variants with probability _&rho;_=0.9.
+
+```bash
+CAVIAR -z <xxxxx> -l <xxxxx> -r 0.9 o <xxxxx> 
+```
 
 
 

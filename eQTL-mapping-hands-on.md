@@ -24,33 +24,21 @@ We can set the options:
 ``--window`` to modify the window around the TSS in which variants are tested and/or
 ``--region`` to test only genes in a specific genomic region.
 
-___Task 1:___ Run a nominal pass reporting all __p__-values in (0,1]and check the output file ``nominals.txt``. Have a look at [QTLtools documentation](https://qtltools.github.io/qtltools/) for a description of the output format. Which information contains each field? Have a look at the __p__ value distribution. Are there pairs gene-variant with the same exact __p__-value and effect size (_&beta;_)? How is this possible?
+___Task 1:___ Run a nominal pass reporting all _p_-values in (0,1] and check the output file ``nominals.txt``. Have a look at [QTLtools documentation](https://qtltools.github.io/qtltools/) for a detailed description of the output format. Which information contains each field? Have a look at the _p_-value distribution. Are there pairs gene-variant with exactly the same _p_-value and effect size (_&beta;_)? How is this possible?
 
-__Hint:___ To generate a histogram and a QQplot for your _p_-values, use:
-
-```bash
-
-```
-
-In addition, generate an LD plot for the region __X__ using __X__:
-
-```bash
-
-```
-
-We now have a _p_-value for each genotype-phenotype association. However, we have to deal with the multiple testing problem at two levels: multiple genotypes tested for each phenotype, and ii) multiple phenotypes tested genome-wide. We will use permutations to correct for the former, and FDR to correct for the latter (review our [slides]()).
+___Hint:___ Use the scripts ``pvdist.R`` and ``ldplot.R`` in [location].
 
 ### 1.4. eQTL mapping (permutation pass)
-Let's run now a _permutation_ pass. This command performs _P_ permutations (1000 in this example) of the phenotypes and carries out linear regressions on the permuted data analogously to the nominal pass.
+Let's run now a _permutation_ pass. The command below performs _P_ permutations (1000 in this example) of the phenotypes and carries out linear regressions on the permuted data analogously to the nominal pass.
 
 ```bash
 QTLtools cis --vcf genotypes.chr22.vcf.gz --bed genes.50percent.chr22.bed.gz --cov genes.covariates.pc50.txt.gz --permute 1000 --normal --out permutations.txt
 ```
-___Tip:___ You can go faster if you paralelize it ;)
+___Task 2:___ Run a permutation pass and check the output file ``permutation.txt``. Have a look at [QTLtools documentation](https://qtltools.github.io/qtltools/) for a detailed description of the output format.
+___Hint:___ This can be done faster using a 4 threads:
 ```bash
 for j in $(seq 1 16); do
   echo "cis --vcf genotypes.chr22.vcf.gz --bed genes.50percent.chr22.bed.gz --cov genes.covariates.pc50.txt.gz --permute 1000 --normal --chunk $j 16 --out permutations_$j\_16.txt"
 done | xargs -P4 -n15 QTLtools
 cat permutations_*.txt > permutations.txt; rm permutations_*.txt 
 ```
-Check the output file ``permutations.txt``. Have a look at [QTLtools documentation](https://qtltools.github.io/qtltools/) to understand better the output format. 

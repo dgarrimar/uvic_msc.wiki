@@ -4,9 +4,8 @@
 
 For eQTL mapping we need gene expression and genotype data from a set of individuals. We may also have covariate information (gender, age, inferred covariates, etc.). In terms of computation, it requires performing thousands of linear regressions (as well as hypothesis testing for the _&beta;'s_ and a multiple testing correcction) in a very fast manner.
 
-___Task 1:___ Let's have a look at our [input files](../uvic/data/hands-on/eQTL), derived from the [GEUVADIS project](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3918453/pdf/nihms512974.pdf) and to [FastQTL](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4866519/pdf/btv722.pdf), now integrated in [QTLtools](https://qtltools.github.io/qtltools/), one of the standard methods for eQTL mapping and the one we will use during this hands-on.
+___Task 1:___ Have a look at the [input files](../uvic/data/hands-on/eQTL), derived from the [GEUVADIS project](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3918453/pdf/nihms512974.pdf); and to [FastQTL](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4866519/pdf/btv722.pdf) (now integrated in [QTLtools](https://qtltools.github.io/qtltools/)), one of the standard methods for eQTL mapping and the one we will use during this hands-on.
 
-___Task 1:___ Let
 Install QTLtools/docker?
 ?PCA
 ?Filter genotype and phenotype
@@ -25,13 +24,20 @@ We can set the options:
 ``--window`` to modify the window around the TSS in which variants are tested and/or
 ``--region`` to test only genes in a specific genomic region.
 
-___Task 1:___ Run a nominal pass reporting all _p_-values in (0,1] and check the output file ``nominals.txt``. Have a look at [QTLtools documentation](https://qtltools.github.io/qtltools/) for a detailed description of the output format. Which information contains each field? Are there pairs genotype-phenotype with exactly the same _p_-value and effect size (_&beta;_)? How is this possible?
+___Task 2:___ Run a nominal pass reporting all _p_-values in (0,1] and check the output file ``nominals.txt``. Have a look at [QTLtools documentation](https://qtltools.github.io/qtltools/) for a detailed description of the output format. Which information contains each field? Are there pairs genotype-phenotype with exactly the same _p_-value and effect size (_&beta;_)? How is this possible?
 
-Have a look at the _p_-value distribution and calculate LD between a subset of variants using: 
+Have a look at the _p_-value distribution:
 
 ```bash
 
 ```
+
+Calculate LD between a subset of variants using [PLINK](https://www.cog-genomics.org/plink2). 
+
+```bash
+
+```
+
 
 ### 1.3. _cis_ eQTL mapping (permutation pass)
 Let's run now a _permutation_ pass. The command below performs 1000 permutations (you can change this number) of the phenotypes and carries out linear regressions on the permuted data analogously to the nominal pass. The distribution of permuted _p_-values for each phenotype would be used to correct nominal _p_-values (review our [slides]()).

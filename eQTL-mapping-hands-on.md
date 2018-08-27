@@ -52,7 +52,7 @@ Check that the beta approximation _p_-values look like the permutation _p_-value
 ### 1.5. Multiple testing correction
 In eQTL mapping, i) multiple genetic variants are tested per per phenotype, and ii) multiple phenotypes are tested genome-wide. We will use phenotype permutations to correct for the former, and FDR to correct for the latter (review our [slides]()).
 
-___Task 3:___ Use the script ``mtc.R`` to perform multiple testing correction using different methods (_&alpha;_=0.05): i) Bonferroni on all tests, ii) FDR on all tests, iii) permutation + FDR. How many significant eQTLs do we find after each correction? 
+___Task 3:___ Use the script ``mtc.R`` to perform multiple testing correction using different methods: i) Bonferroni on all tests, ii) FDR on all tests, iii) permutation + FDR. Set _&alpha;_ to 0.05. How many significant eQTLs do we find in each case in comparison with the _nominal_ pass? 
  
 ```bash
 Rscript mtc.R --method <method> --alpha 0.05 # Set method to 'bonferroni', 'fdr' or 'permutation' 

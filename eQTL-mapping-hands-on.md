@@ -55,7 +55,8 @@ In eQTL mapping, i) multiple genetic variants are tested per per phenotype, and 
 ___Task 3:___ Use the script ``mtc.R`` to perform multiple testing correction through different methods: i) Bonferroni on all tests, ii) FDR on all tests, iii) permutation + FDR. Set _&alpha;_ to 0.05. How many significant eQTLs do we find in each case in comparison with the _nominal_ pass? 
  
 ```bash
-Rscript mtc.R --method <method> --alpha 0.05 # Set <method> to 'bonferroni', 'fdr' or 'permutation' 
+Rscript mtc.R --inputN <nominal pass output> --method <method> --alpha <alpha> --output <outfile> 
+# Set <method> to 'bonferroni', 'fdr' or 'permutation'. For the latter, add --inputP <permuted pass output>
 ```
 
   

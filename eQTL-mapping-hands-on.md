@@ -26,14 +26,14 @@ We can set the options:
 
 ___Task 1:___ Run a nominal pass reporting all _p_-values in (0,1] and check the output file ``nominals.txt``. Have a look at [QTLtools documentation](https://qtltools.github.io/qtltools/) for a detailed description of the output format. Which information contains each field? Have a look at the _p_-value distribution. Are there pairs gene-variant with exactly the same _p_-value and effect size (_&beta;_)? How is this possible?
 
-___Hint:___ Use the scripts ``pvdist.R`` and ``ldplot.R`` in [location], as follows.
+___Hint:___ Run the scripts ``pvdist.R`` and ``ldplot.R`` and check the output ``pdf``.
 
 ```bash
 ```
 
 
 ### 1.4. eQTL mapping (permutation pass)
-Let's run now a _permutation_ pass. The command below performs _P_ permutations (1000 in this example) of the phenotypes and carries out linear regressions on the permuted data analogously to the nominal pass.
+Let's run now a _permutation_ pass. The command below performs 1000 permutations (you can change this number) of the phenotypes and carries out linear regressions on every permutation analogously to the nominal pass. The distribution of the permuted _p_-values will be used later for multiple testing correction (see section 1.5).
 
 ```bash
 QTLtools cis --vcf genotypes.chr22.vcf.gz --bed genes.50percent.chr22.bed.gz --cov genes.covariates.pc50.txt.gz --permute 1000 --normal --out permutations.txt
@@ -46,3 +46,9 @@ for j in $(seq 1 16); do
 done | xargs -P4 -n15 QTLtools
 cat permutations_*.txt > permutations.txt; rm permutations_*.txt 
 ```
+
+### 1.5. Multiple testing correction
+In the _nominal_ pass, i) multiple genetic variants are tested per per phenotype, and ii) multiple phenotypes are tested genome-wide. We will use permutations to correct for the former, and FDR to correct for the latter (review our [slides]()).
+
+
+

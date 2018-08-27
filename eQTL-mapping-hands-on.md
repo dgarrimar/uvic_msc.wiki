@@ -11,13 +11,19 @@ Install QTLtools/docker?
 
 
 ### 1.3. eQTL mapping (nominal pass)
-Let's run a _nominal_ pass. This command subsets the genes in the genomic region of interest (i.e. chr22:17000000-18000000), the variants in a window of 1Mb around their TSS and performs the linear regressions. Note we set ``--normal`` to normalize gene expression values (remember linear model assumptions). ``--nominal 0.01`` outputs only the associations gene-variant with a _p_-value below 0.01.
+Let's run a _nominal_ pass. The command below performs the linear regressions between gene expression and the genotypes of the variants in a window of 1Mb around the TSS of each gene (this can be modified using the option ``--window``). Note we set ``--normal`` to normalize gene expression values (remember linear model assumptions). We use ``--nominal 0.01`` to output only the associations gene-variant with a _p_-value below 0.01. You can use ``--region`` to test only genes in a specific genomic region.
 
 ```bash
-QTLtools cis --nominal 0.01 --normal --region chr22:17000000-18000000 --normal --vcf genotypes.chr22.vcf.gz --bed genes.50percent.chr22.bed.gz --cov genes.covariates.pc50.txt.gz --out nominals.txt
+QTLtools cis --nominal 0.01 --normal --vcf genotypes.chr22.vcf.gz --bed genes.50percent.chr22.bed.gz --cov genes.covariates.pc50.txt.gz --out nominals.txt
 ```
-
+Check the output file ``nominals.txt``. You can have more information about the output format in [QTLtools documentation](https://qtltools.github.io/qtltools/).
 
 
 
 ### 1.4. eQTL mapping (permutation pass)
+```bash
+for j in $(seq 1 16); do
+  echo "cis --vcf genotypes.chr22.vcf.gz --bed genes.50percent.chr22.bed.gz --cov genes.covariates.pc50.txt.gz --permute 1000 --normal --chunk $j 16 --out permutations_$j\_16.txt";
+done | xargs -P4 -n15 QTLtools
+```
+

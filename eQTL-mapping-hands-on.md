@@ -1,4 +1,5 @@
 ## 1. eQTL mapping
+
 ### 1.1. Input data and software
 
 To perform eQTL mapping we need gene expression and genotype data from a set of individuals (often _n_ > 100). We may also have covariate (gender, age, inferred covariates, etc.) information. You can have a look at our [input files](../uvic/data/hands-on/eQTL), derived from the [GEUVADIS project](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3918453/pdf/nihms512974.pdf). In terms of computation, eQTL mapping requires performing thousands of linear regressions, the corresponding hypothesis tests for the _&beta;_ coefficients and a multiple testing correction in a very fast manner. [FastQTL](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4866519/pdf/btv722.pdf), now integrated in [QTLtools](https://qtltools.github.io/qtltools/), is one of the standard methods for eQTL mapping.
@@ -12,20 +13,30 @@ Install QTLtools/docker?
 
 
 ### 1.3. eQTL mapping (nominal pass)
-
-
-Let's run a _nominal_ pass. The command below performs the linear regressions between gene expression and the genotypes of the variants in a window of 1Mb around the TSS of each gene (this can be modified using the option ``--window``). Note we set ``--normal`` to normalize gene expression values (remember linear model assumptions!). We use ``--nominal 0.01`` to output only the associations gene-variant with a _p_-value below 0.01. You can use ``--region`` to test only genes in a specific genomic region.
+Let's run a _nominal_ pass. The command below performs, for each phenotype (i.e. gene expression), linear regressions between it and the genotypes of the variants in a window of 1Mb around the TSS. 
 
 ```bash
-QTLtools cis --vcf <genotypes> --bed <phenotypes> --cov <covariates> --out <output> --nominal 0.01
+QTLtools cis --vcf genotypes.chr22.vcf.gz --bed genes.50percent.chr22.bed.gz --cov genes.covariates.pc50.txt.gz --nominal 0.01 --normal --out nominals.txt
 ```
-Check the output file ``nominals.txt``. You can have a look at [QTLtools documentation](https://qtltools.github.io/qtltools/) to understand better the output format. 
+We can set the options:
+``--normal`` to normalize gene expression values (remember linear regression assumptions!), 
+``--nominal <pv>`` to output only the associations gene-variant with a _p_-value below ``<pv>``,
+``--window`` to modify the window around the TSS in which variants are tested and/or
+``--region`` to test only genes in a specific genomic region.
 
-?You can redirect the standard output to a log file using ">".
-? QQplot
-? Genes with QTLs?
-? LD check? / LD plot?
-? eQTL mapping for the 4 different populations
+___Task 1:___ Run a nominal pass reporting all __p__-values in (0,1]and check the output file ``nominals.txt``. Have a look at [QTLtools documentation](https://qtltools.github.io/qtltools/) for a description of the output format. Which information contains each field? Have a look at the __p__ value distribution. Are there pairs gene-variant with the same exact __p__-value and effect size (_&beta;_)? How is this possible?
+
+__Hint:___ To generate a histogram and a QQplot for your _p_-values, use:
+
+```bash
+
+```
+
+In addition, generate an LD plot for the region __X__ using __X__:
+
+```bash
+
+```
 
 We now have a _p_-value for each genotype-phenotype association. However, we have to deal with the multiple testing problem at two levels: multiple genotypes tested for each phenotype, and ii) multiple phenotypes tested genome-wide. We will use permutations to correct for the former, and FDR to correct for the latter (review our [slides]()).
 

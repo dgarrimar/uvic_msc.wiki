@@ -32,10 +32,10 @@ Have a look at the _p_-value distribution:
 Rscript pvdist.R --input nominals.txt --col 12 --output pvdist.pdf
 ```
 
-Calculate LD between a subset of significant variants for the same gene using [PLINK](https://www.cog-genomics.org/plink2): 
+Calculate LD between a pair of variants  of significant variants with exactly the same _p_-value and effect size using [PLINK](https://www.cog-genomics.org/plink2): 
 
 ```bash
-
+plink -ld <variant1> <variant2> <vcf>
 ```
 
 

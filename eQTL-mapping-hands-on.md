@@ -32,10 +32,10 @@ Have a look at the _p_-value distribution:
 Rscript pvdist.R --input nominals.txt --col 12 --output pvdist.pdf
 ```
 
-Calculate LD between a pair of variants  of significant variants with exactly the same _p_-value and effect size using [PLINK](https://www.cog-genomics.org/plink2): 
+Calculate LD between a pair of variants with exactly the same _p_-value and effect size using [PLINK](https://www.cog-genomics.org/plink2):
 
 ```bash
-plink --ld <variant1> <variant2> <vcf>
+plink --ld chr22_16177740 chr22_16286465 --vcf genotypes.chr22.vcf.gz
 ```
 
 
@@ -68,11 +68,32 @@ Rscript mtc.R --inN <nominal pass output> --method <method> --alpha <alpha> --ou
 # Set <method> to 'bonferroni', 'fdr' or 'permutation'. For the latter, add --inP <permuted pass output>
 ```
 
+___Task 4:___ Now have a look at your results! Use ``eQTLviewer.R`` to make a plot for the top 10 eQTLs
+```bash
+```
+
 ## 4. eQTL functional analysis
-- Enrichment in functional annotations (Ensembl regulatory build), promoters enhancers
-- Distance to TSS
-- VEP of variants of interest
-- GO enrichment of eGenes (revigo)
+Once we have a set of significant eQTLs, our goal is to study their functional characteristics. Are 
+
+___Task 4:___ Use the [Ensembl Regulatory Build](http://grch37.ensembl.org/info/genome/funcgen/regulatory_build.html) to assess the enrichment of eQTLs in annotated functional features. (density?) Compare with non-eQTLs.
+
+Download the Ensembl Regulatory Build
+```bash
+
+```
+
+Perform the enrichment
+```bash
+
+```
+
+Have a look at the distribution of the distance to the TSS
+```bash
+
+```
+___Task 5:___ Use the [Variant Effect Predictor (VEP)](http://grch37.ensembl.org/info/docs/tools/vep/index.html) to assess the impact of your eQTL variants.
+
+___Task 6:___ And what about eGenes? Perform a GO enrichment to learn more about their function.
 
 ## 5. eQTL sharing
 - different populations and compute pi1/jaccard index.

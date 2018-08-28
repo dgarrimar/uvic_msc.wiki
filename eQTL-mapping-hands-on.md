@@ -65,7 +65,7 @@ ___Task 3:___ Use the script ``mtc.R`` to perform multiple testing correction th
 ___Hint:___  Run ``Rscript mtc.R --help``
 
 ```bash
-Rscript mtc.R --n <nominal pass output> --p <permutation pass output> --method <method> --alpha <alpha> --out <output file> 
+Rscript mtc.R -n <nominal pass output> -p <permutation pass output> --method <method> --alpha <alpha> --out <output file> 
 ```
 
 ___Task 4:___ Now have a look at your results! Use ``eQTLviewer.R`` to make a plot for the top 10 eQTLs

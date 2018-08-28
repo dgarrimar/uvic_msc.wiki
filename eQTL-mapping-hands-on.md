@@ -123,10 +123,11 @@ Prepare input files for CAVIAR:
 
 ```bash
 # Generate the rsID/Z-scores input file
+
 # Generate the LD matrix
 ```
 
-___Task X:___ Obtain a credible set of causal variants with probability _&rho;_=0.9.
+___Task X:___ Obtain a credible set of causal variants with probability _&rho;_=0.9. qnorm(1-(_p_-value/2))
 
 ```bash
 CAVIAR -z <xxxxx> -l <xxxxx> -r 0.9 o <xxxxx> 

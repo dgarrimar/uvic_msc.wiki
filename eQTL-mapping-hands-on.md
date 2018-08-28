@@ -82,15 +82,15 @@ Download and parse the Ensembl Regulatory Build:
 ```bash
 # Download from ftp server
 rsync -av rsync://ftp.ensembl.org/ensembl/pub/grch37/release-86/regulation/homo_sapiens/AnnotatedFeatures.gff.gz .
-
 # Get chr, start, end and feature name in BED format
-zcat AnnotatedFeatures.gff.gz | awk 'BEGIN{FS=OFS="\t"}{print $1, $4-1, $5, $9}' | sed -r 's/Name=([^;]+);.*/\1/' > ERB.bed
-
+zcat AnnotatedFeatures.gff.gz | awk 'BEGIN{FS=OFS="\t"}{print $1, $4-1, $5, $9}' | sed -r 's/Name=([^;]+);.*/\1/' | grep -v '^GL' | sort -V > ERB.bed
 # Merge overlapping features of the same type 
 # e.g. chr1 100 200 feat1            chr1 100 300 feat1
 #      chr1 150 300 feat1     =>     chr1 100 250 feat2
 #      chr1 100 250 feat2
-
+for feat in $(cut -f4 ERB.bed | sort | uniq); do 
+  bedtools merge -i <(grep -F $feat ERB.bed) -c 4 -o collapse
+done > ERB.collapsed.bed
 ```
 
 Perform the enrichment

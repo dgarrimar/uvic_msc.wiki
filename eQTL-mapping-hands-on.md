@@ -32,7 +32,7 @@ Have a look at the _p_-value distribution:
 Rscript pvdist.R --input nominals.txt --col 12 --output pvdist.pdf
 ```
 
-Calculate LD between a pair of variants with exactly the same _p_-value and effect size using [PLINK](https://www.cog-genomics.org/plink2):
+Calculate LD between a pair of variants with exactly the same _p_-value and effect size using [PLINK](https://www.cog-genomics.org/plink2), for instance:
 
 ```bash
 plink --ld chr22_16177740 chr22_16286465 --vcf genotypes.chr22.vcf.gz
@@ -77,8 +77,19 @@ Once we have a set of significant eQTLs, our goal is to study their functional c
 
 ___Task 4:___ Use the [Ensembl Regulatory Build](http://grch37.ensembl.org/info/genome/funcgen/regulatory_build.html) to assess the enrichment of eQTLs in annotated functional features. (density?) Compare with non-eQTLs.
 
-Download the Ensembl Regulatory Build
+Download and parse the Ensembl Regulatory Build:
+
 ```bash
+# Download from ftp server
+rsync -av rsync://ftp.ensembl.org/ensembl/pub/grch37/release-86/regulation/homo_sapiens/AnnotatedFeatures.gff.gz .
+
+# Get chr, start, end and feature name in BED format
+zcat AnnotatedFeatures.gff.gz | awk 'BEGIN{FS=OFS="\t"}{print $1, $4-1, $5, $9}' | sed -r 's/Name=([^;]+);.*/\1/' > ERB.bed
+
+# Merge overlapping features of the same type 
+# e.g. chr1 100 200 feat1            chr1 100 300 feat1
+#      chr1 150 300 feat1     =>     chr1 100 250 feat2
+#      chr1 100 250 feat2
 
 ```
 

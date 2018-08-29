@@ -57,6 +57,8 @@ Check that the beta approximation _p_-values look like the permutation _p_-value
 ```bash
 # This is a trick to run R code without opening an interactive R session in the console. Check the output file Rplots.pdf
 Rscript -e 'p <- read.table("permutations.txt"); plot(p[, 18], p[, 19], xlab = "pv (perm)", ylab = "pv (beta)"); abline(0, 1, col = "red")'
+# Try now in -log10 space to check the behaviour
+Rscript -e 'p <- read.table("permutations.txt"); plot(-log10(p[, 18]), -log10(p[, 19]), xlab = "pv (perm)", ylab = "pv (beta)"); abline(0, 1, col = "red")'
 ```
 
 ### 1.4. Multiple testing correction

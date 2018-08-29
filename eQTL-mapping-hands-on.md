@@ -70,6 +70,7 @@ Rscript mtc.R -n <nominal pass output> -p <permutation pass output> --method <me
 
 ___Task 4:___ Now have a look at your results! Use ``eQTLviewer.R`` to make a plot for the top 10 eQTLs
 ```bash
+Rscript eQTLviewer.R -i <(head -n 10 <mtc output>) -g <genotype VCF> -expression <expression BED> -o <output>
 ```
 
 ## 4. eQTL functional analysis

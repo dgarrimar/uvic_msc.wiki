@@ -99,6 +99,12 @@ for feat in $(cut -f4 ERB.bed | sort | uniq); do
 done > ERB.collapsed.bed
 ```
 
+Prepare input files
+```bash
+sed '1d' <mtc output> | awk '{if($14 == 1){print $9, $10-1, $10, $8, $1, "+"}}' > eqtl.bed
+sed '1d' <mtc output> | awk '{print $2, $3-1, $3, $1, ".", $5}' | sort | uniq > phenotypes.bed
+```
+
 Perform the enrichment
 ```bash
 

@@ -1,3 +1,9 @@
+## Notes
+
+WSL users should work in a folder under ``/c``. They may need also to install ``QTLtools`` and ``bcftools locally``. Instructions are provided in the [Dockerfile](). Remember to add ``docker run -v <dir>:<dir> -w <dir> <cmmnd>`` before all the commands that need software installed in the Docker container. 
+
+Develop... (pull the container)
+
 ## 1. _cis_ eQTL mapping
 
 ### 1.1. Raw data and software
@@ -29,7 +35,6 @@ bcftools view -v snps,indels -m 2 -M 2 -q 0.05:minor -S input_data/comm.samples.
 
 ```
 
-Install QTLtools/docker?
 ?PCA
 ?Filter genotype and phenotype
 ?Learn covariates

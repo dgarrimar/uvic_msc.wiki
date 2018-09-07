@@ -1,10 +1,24 @@
 ## 1. _cis_ eQTL mapping
 
-### 1.1. Input data and software
+### 1.1. Raw data and software
 
 For eQTL mapping we need gene expression and genotype data from a set of individuals. We may also have covariate information (gender, age, inferred covariates, etc.). In terms of computation, it requires performing thousands of linear regressions (as well as hypothesis testing for the _&beta;'s_ and a multiple testing correcction) in a very fast manner.
 
-___Task 1:___ Have a look at the [input files](../uvic/data/hands-on/eQTL), derived from the [GEUVADIS project](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3918453/pdf/nihms512974.pdf); and to [FastQTL](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4866519/pdf/btv722.pdf) (now integrated in [QTLtools](https://qtltools.github.io/qtltools/)), one of the standard methods for eQTL mapping and the one we will use during this hands-on.
+___Task 1:___ Have a look at the [raw data](../uvic/data/hands-on/eQTL/raw_data), derived from the [GEUVADIS] (https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3918453/pdf/nihms512974.pdf) and the [1000G]() projects; and also to [FastQTL](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4866519/pdf/btv722.pdf) (now integrated in [QTLtools](https://qtltools.github.io/qtltools/)), one of the standard methods for eQTL mapping and the one we will use during this hands-on.
+
+### 1.1. Raw data preprocessing
+
+We need to modify our input files to adapt them to the format required by ``QTLtools``. We need the gene expression data in (pseudo) [BED]() format and the genotype data in [VCF](). Both should be indexed using [tabix]().
+
+First, we subset the chr22 ``VCF`` file, keeping only the __common samples__ with the gene expression file and __biallelic__ SNPs and _indels_ with __MAF &ge; 0.05__.
+```bash
+mkdir -p tmp input_data # Prepare output directories
+cut -f1 raw_data/geuvadis/geuvadis.metadata.txt | sed '1d' | sort | uniq > tmp/geuvadis.samples.txt # Get GEUVADIS samples from the metadata
+bcftools query -l raw_data/1000g/ALL.chr22.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz > tmp/1000g.samples.txt # Get 1000g samples from the metadata
+comm -12 tmp/geuvadis.samples.txt tmp/1000g.samples.txt > input_data/comm.samples.txt # Get common samples
+bcftools view -v snps,indels --max-alleles 2 -q 0.05:minor -S input_data/comm.samples.txt -Oz -o input_data/genotypes.chr22.vcf.gz raw_data/1000g/ALL.chr22.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz # Subset VCF 
+
+```
 
 Install QTLtools/docker?
 ?PCA

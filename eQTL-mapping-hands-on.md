@@ -6,7 +6,7 @@ For eQTL mapping we need gene expression and genotype data from a set of individ
 
 ___Task 1:___ Have a look at the [raw data](../uvic/data/hands-on/eQTL/raw_data), obtained from the [GEUVADIS](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3918453/pdf/nihms512974.pdf) and the [1000G]() projects; and also to [FastQTL](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4866519/pdf/btv722.pdf) (now integrated in [QTLtools](https://qtltools.github.io/qtltools/)), one of the standard methods for eQTL mapping and the one we will use during this hands-on.
 
-### 1.1. Raw data preprocessing
+### 1.2. Raw data preprocessing
 
 We need to modify our input files to adapt them to the format required by ``QTLtools``. We need the gene expression data in (pseudo) [BED]() format and the genotype data in [VCF](). Both should be indexed using [tabix]().
 
@@ -33,6 +33,8 @@ Install QTLtools/docker?
 ?PCA
 ?Filter genotype and phenotype
 ?Learn covariates
+
+### 1.3. Covariates
 
 
 ### 1.2. _cis_ eQTL mapping (nominal pass)

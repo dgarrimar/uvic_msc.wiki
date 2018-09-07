@@ -25,7 +25,7 @@ bcftools query -l raw_data/1000g/ALL.chr22.phase3_shapeit2_mvncall_integrated_v5
 comm -12 tmp/geuvadis.samples.txt tmp/1000g.samples.txt > input_data/comm.samples.txt 
 
 # Subset VCF (common samples, biallelic SNPs and indels, MAF >= 0.05)
-bcftools view -v snps,indels --max-alleles 2 -q 0.05:minor -S input_data/comm.samples.txt -Oz -o input_data/genotypes.chr22.vcf.gz raw_data/1000g/ALL.chr22.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz 
+bcftools view -v snps,indels -m 2 -M 2 -q 0.05:minor -S input_data/comm.samples.txt -Oz -o input_data/genotypes.chr22.vcf.gz raw_data/1000g/ALL.chr22.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz 
 
 ```
 

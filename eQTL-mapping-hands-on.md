@@ -34,7 +34,7 @@ comm -12 tmp/geuvadis.samples.txt tmp/1000g.samples.txt > input_data/comm.sample
 bcftools view -v snps,indels -m 2 -M 2 -q 0.05:minor -S input_data/comm.samples.txt -Oz -o input_data/genotypes.chr22.vcf.gz raw_data/1000g/ALL.chr22.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz 
 
 ```
-
+index
 ?PCA
 ?Filter genotype and phenotype
 ?Learn covariates

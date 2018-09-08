@@ -21,7 +21,7 @@ ___Task 1:___ Have a look to our [input data](../uvic/data/hands-on/eQTL/raw_dat
 
 ### 1.2. Input data preprocessing
 
-We need to modify the input files to select genes and variants of interest, perform data transformations (e.g. gene expression normalization) and adapt them to the [format required by QTLtools](https://qtltools.github.io/qtltools/pages/input_files.html))
+We need to modify the input files to select genes and variants of interest, perform data transformations (e.g. gene expression normalization) and adapt them to the [format required by QTLtools](https://qtltools.github.io/qtltools/pages/input_files.html)
 
 First, let's _prepare_ the genotype file!
 

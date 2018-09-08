@@ -21,7 +21,7 @@ ___Task 1:___ Have a look to our [input data](../uvic/data/hands-on/eQTL/raw_dat
 
 ### 1.2. Input data preprocessing
 
-We need to modify the input files to select genes and variants of interest, perform data transformations (e.g. gene expression normalization) and adapt them to the [QTLtools input format](https://qtltools.github.io/qtltools/pages/input_files.html): gene expression in _pseudo_ BED format ([example](http://jungle.unige.ch/QTLtools_examples/genes.50percent.chr22.bed.gz)) and genotype data in [VCF](), both compressed and [tabix]()-indexed. 
+We need to modify the input files to select genes and variants of interest, perform data transformations (e.g. gene expression normalization) and adapt them to the format required by ``QTLtools`` (you can check it [here]((ttps://qtltools.github.io/qtltools/pages/input_files.html))
 
 First, let's _prepare_ the genotype file!
 

@@ -21,7 +21,7 @@ ___Task 1:___ Have a look to our [input data](../uvic/data/hands-on/eQTL/raw_dat
 
 ### 1.2. Input data preprocessing
 
-We need to modify the input files to select genes and variants of interest, perform data transformations (e.g. gene expression normalization) and adapt them to the format required by ``QTLtools`` (you can check it [here]((ttps://qtltools.github.io/qtltools/pages/input_files.html))
+We need to modify the input files to select genes and variants of interest, perform data transformations (e.g. gene expression normalization) and adapt them to the [format required by QTLtools](https://qtltools.github.io/qtltools/pages/input_files.html))
 
 First, let's _prepare_ the genotype file!
 
@@ -47,7 +47,7 @@ ___Task 4:___ Use [GENCODE]() human gene annotation to obtain the information ab
 ___Hint:___ Check GEUVADIS [paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3918453/pdf/nihms512974.pdf) 
 
 ```bash
-# Set the variable ``release`` to the version of GENCODE used in GEUVADIS (e.g. ``release=2018``) and download the corresponding GENCODE annotation
+# Set the variable ``release`` to the version of GENCODE used in GEUVADIS (e.g. ``release=99``) and download the corresponding GENCODE annotation
 release=
 wget ftp://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_$release/gencode.v$release.annotation.gtf.gz
 mv gencode.v$release.annotation.gtf.gz raw_data/gencode/gencode.annotation.gtf.gz

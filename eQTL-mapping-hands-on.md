@@ -8,6 +8,7 @@ PATH, scaping, 0/1 indexing
 mkdir -p tmp input_data
 slides with description of the data at the end of qtl session
 wd
+bin? eQTL viewer problem not renormalize
 
 
 ## 1. _cis_ eQTL mapping
@@ -77,20 +78,25 @@ sed -i "s/^chr//" tmp/gencode.annotation.bed
 # Join the bed file with the expression file (both files should be ordered, but order and header are lost in the output file)
 join -1 4 -2 1 -t $'\t' <(sort -k4,4 tmp/gencode.annotation.bed) <(zcat raw_data/geuvadis/geuvadis.gene_expr_rpkm.tsv.gz | sort -k1,1) > tmp/joint.tsv
 
-# Recover the header, sort by chr and start position, compress and index the file
-paste <(awk 'BEGIN{OFS="\t"}{print $2,$3,$4,$1,$5,$6}' tmp/joint.tsv) <(cut -f1-6 --complement tmp/joint.tsv) | sort -k1,1V -k2,2n > tmp/joint.fixed.tsv
+# Subset chr22
+awk '$2==22' tmp/joint.tsv > tmp/joint.chr22.tsv
 
-cat <(zcat raw_data/geuvadis/geuvadis.gene_expr_rpkm.tsv.gz | head -1 | sed "s/TargetID/#chr\tstart\tend\tgene\tlength\tstrand/") tmp/joint.fixed.tsv > tmp/chr22.pclinc.ge.tsv
+# Recover the column order, sort by chr and start position, recover the header
+paste <(awk 'BEGIN{OFS="\t"}{print $2,$3,$4,$1,$5,$6}' tmp/joint.chr22.tsv) <(cut -f1-6 --complement tmp/joint.chr22.tsv) | sort -k1,1V -k2,2n > tmp/joint.chr22.bed
+
+cat <(zcat raw_data/geuvadis/geuvadis.gene_expr_rpkm.tsv.gz | head -1 | sed "s/TargetID/#chr\tstart\tend\tgene\tlength\tstrand/") tmp/joint.chr22.bed > tmp/chr22.pclinc.gene_expr_rpkm.bed
 
 ```
 
+The last step in gene expression pre-processing is gene expression normalization. We will also remove lowly expressed genes accross all the samples.
 
-
-?PCA
-?Filter genotype and phenotype
-?Learn covariates
+```bash
+# Run gene expression normalization, keep genes with more than 0.1 RPKM in 25% of the samples
+```
 
 ### 1.3. Covariates
+?PCA
+?Learn covariates
 
 
 ### 1.2. _cis_ eQTL mapping (nominal pass)

@@ -9,7 +9,7 @@ WSL users should work in a folder under ``/c``. Due to a problem with device mou
 Instructions are provided in the [Dockerfile](). 
 
 ### Docker
-Remember to add ``docker run -v <dir>:<dir> -w <dir> dgarrimar/eqtlmapping <command>`` before commands running software installed in the Docker container. You can review the [slides]() and [hands-on]() about Docker if you have any doubt.
+Docker Engine should be running. Remember to add ``docker run -v <dir>:<dir> -w <dir> dgarrimar/eqtlmapping <command>`` before commands running software installed in the ``dgarrimar/eqtlmapping`` container. You can review the [slides]() and [hands-on]() about Docker if you have any doubt.
 
 ## 1. _cis_ eQTL mapping
 

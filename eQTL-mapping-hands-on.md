@@ -3,7 +3,12 @@
 WSL users should work in a folder under ``/c``. They may need also to install ``QTLtools`` and ``bcftools locally``. Instructions are provided in the [Dockerfile](). Remember to add ``docker run -v <dir>:<dir> -w <dir> <cmmnd>`` before all the commands that need software installed in the Docker container. 
 
 Develop... (pull the container)
-PATH
+PATH, scaping, 0/1 indexing
+# Prepare output directories
+mkdir -p tmp input_data
+slides with description of the data at the end of qtl session
+wd
+
 
 ## 1. _cis_ eQTL mapping
 
@@ -11,31 +16,68 @@ PATH
 
 For eQTL mapping we need gene expression and genotype data from a set of individuals. We may also have covariate information (gender, age, inferred covariates, etc.). In terms of computation, it requires performing thousands of linear regressions (as well as hypothesis testing for the _&beta;'s_ and a multiple testing correcction) in a very fast manner.
 
-___Task 1:___ Have a look at the [raw data](../uvic/data/hands-on/eQTL/raw_data), obtained from the [GEUVADIS](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3918453/pdf/nihms512974.pdf) and the [1000G]() projects; and also to [FastQTL](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4866519/pdf/btv722.pdf) (now integrated in [QTLtools](https://qtltools.github.io/qtltools/)), one of the standard methods for eQTL mapping and the one we will use during this hands-on.
+___Task 1:___ Have a look to the [raw data](../uvic/data/hands-on/eQTL/raw_data): gene expression (RPKM) obtained from the [GEUVADIS](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3918453/pdf/nihms512974.pdf) project and genotype data from the [1000G]() project; and also to [FastQTL](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4866519/pdf/btv722.pdf) (now integrated in [QTLtools](https://qtltools.github.io/qtltools/)), one of the standard methods for eQTL mapping and the one we will use during this hands-on.
 
 ### 1.2. Raw data preprocessing
 
-We need to modify our input files to adapt them to the format required by ``QTLtools``. We need the gene expression data in (pseudo) [BED]() format and the genotype data in [VCF](). Both should be indexed using [tabix]().
+We need to modify the input files to adapt them to the format required by [QTLtools](https://qtltools.github.io/qtltools/): gene expression data in _pseudo_ [BED]() format and the genotype data in [VCF](). Both files should be indexed using [tabix](). 
 
-First, we subset the chr22 ``VCF`` file, keeping only the __common samples__ with the gene expression file and __biallelic__ SNPs and _indels_ with __MAF &ge; 0.05__.
+___Task 2:___ Subset the chr22 ``VCF`` file, keeping only __biallelic__ SNPs and _indels_ with __MAF &ge; 0.05__ and those sample IDs for which we have both expression and genotype data data. How many are they? 
+___Hint:___ The genotype file contains information from many samples, but only a subset of them has gene expression data in the GEUVADIS project. Note also that the metadata contains duplicated sample IDs, as gene expression in GEUVADIS is calculated from paired-end RNA-Seq data.
+
 ```bash
-# Prepare output directories
-mkdir -p tmp input_data
  
 # Get GEUVADIS samples from the metadata
 cut -f1 raw_data/geuvadis/geuvadis.metadata.txt | sed '1d' | sort | uniq > tmp/geuvadis.samples.txt 
 
-# Get 1000g samples from the metadata
-bcftools query -l raw_data/1000g/ALL.chr22.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz > tmp/1000g.samples.txt
+# Subset the VCF (common samples, biallelic SNPs and indels, MAF >= 0.05)
+bcftools view -v snps,indels -m 2 -M 2 -q 0.05:minor -S tmp/geuvadis.samples.txt -Oz -o input_data/genotypes.chr22.vcf.gz raw_data/1000g/ALL.chr22.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz 
 
-# Get common samples
-comm -12 tmp/geuvadis.samples.txt tmp/1000g.samples.txt > input_data/comm.samples.txt 
-
-# Subset VCF (common samples, biallelic SNPs and indels, MAF >= 0.05)
-bcftools view -v snps,indels -m 2 -M 2 -q 0.05:minor -S input_data/comm.samples.txt -Oz -o input_data/genotypes.chr22.vcf.gz raw_data/1000g/ALL.chr22.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz 
+# Index the VCF
+tabix input_data/genotypes.chr22.vcf.gz
 
 ```
-index
+
+Now let's modify the GEUVADIS gene expression file to include the fields required by ``QTLtools`` for each gene: chr, TSS position, length and strand. Where can we get this information? 
+
+___Task 4:___ Use [GENCODE]() human gene annotation to obtain the information above. Which version of GENCODE is GEUVADIS using? To which genome assembly correspond this annotation? 
+___Hint:___ Check GEUVADIS [paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3918453/pdf/nihms512974.pdf) 
+
+```bash
+# Set the variable release to the version of GENCODE used in GEUVADIS (e.g. release=19) and download the corresponding GENCODE annotation
+release=
+wget ftp://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_$release/gencode.v$release.annotation.gtf.gz
+mv gencode.v$release.annotation.gtf.gz raw_data/gencode/gencode.annotation.gtf.gz
+
+# Obtain a BED file from the GTF, selecting just the 'protein coding' and 'lincRNA' genes
+zcat raw_data/gencode/gencode.annotation.gtf.gz | grep "gene_type \"protein_coding\"\|gene_type \"lincRNA\"" | gtf2bed.sh > tmp/gencode.annotation.bed
+
+# It should look like this
+chr1    34553   36081   ENSG00000237613.2       .       -
+chr1    69090   70008   ENSG00000186092.4       .       +
+chr1    89550   91105   ENSG00000239945.1       .       -
+
+```
+
+Note that now we have a BED file with the information that we wanted, but not in the form that we wanted it. We have the _gene_ position, but we need the _TSS_ position. Also, we need the _length_ of the gene in field 5, instead of the _score_. Last (but not least!), do you remember the chromosome names in the VCF? They should match the ones here!
+
+___Task 4:___ Obtain the gene expression file in the right format to run ``QTLtools``
+___Hint___ Let's consider the TSS as the first base of the gene (5' -> 3'). Note BED positions are 0-indexed, non-inclusive end
+
+```bash
+# Compute gene lengths 
+awk 'BEGIN{OFS="\t"}{print $1,$2,$3,$4,$3-$2,$6}' tmp/gencode.annotation.bed > tmp/tmp; mv tmp/tmp tmp/gencode.annotation.bed
+
+# Compute TSS positions. Note that for genes in the '+' strand, the TSS is the start position, and for genes in the '-' strand is the end position!
+awk 'BEGIN{OFS="\t"}{if($6=="+"){print $1,$2,$2+1,$4,$5,$6}else{print $1,$3-1,$3,$4,$5,$6}}' tmp/gencode.annotation.bed > tmp/tmp; mv tmp/tmp tmp/gencode.annotation.bed
+
+# Remove 'chr' from chromosome names (-i option to modify the file 'in place')
+sed -i "s/^chr//" tmp/gencode.annotation.bed
+
+```
+
+
+
 ?PCA
 ?Filter genotype and phenotype
 ?Learn covariates

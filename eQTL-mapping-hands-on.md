@@ -17,7 +17,7 @@ Remember to add ``docker run -v <dir>:<dir> -w <dir> dgarrimar/eqtlmapping <comm
 
 For eQTL mapping we need gene expression and genotype data from a set of individuals. We may also have covariate information (gender, age, inferred covariates, etc.). In terms of computation, it requires performing thousands of linear regressions (as well as hypothesis testing for the _&beta;'s_ and a multiple testing correcction) in a very fast manner.
 
-___Task 1:___ Have a look to our [input data](../uvic/data/hands-on/eQTL/raw_data): gene expression (RPKM) of all annotated human genes obtained from the [GEUVADIS](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3918453/pdf/nihms512974.pdf) project and genotype data from the [1000G]() project (chr22), both with their corresponding metadata; and also to [QTLtools](https://qtltools.github.io/qtltools/)), one of the standard methods for eQTL mapping and the one that we will use during this hands-on.
+___Task 1:___ Have a look to our [input data](../uvic/data/hands-on/eQTL/raw_data): gene expression (RPKM) of all annotated human genes obtained from the [GEUVADIS](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3918453/pdf/nihms512974.pdf) project and genotype data from the [1000G]() project (chr22), both with their corresponding metadata; and also to [QTLtools](https://qtltools.github.io/qtltools/), one of the standard methods for eQTL mapping and the one that we will use during this hands-on.
 
 ### 1.2. Input data preprocessing
 

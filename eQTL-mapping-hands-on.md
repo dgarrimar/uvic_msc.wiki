@@ -105,7 +105,7 @@ The last step in gene expression pre-processing is gene expression normalization
 Let's run a _nominal_ pass. The command below performs, for each phenotype (i.e. gene expression), linear regressions between it and the genotypes of the variants in a window of 1Mb around the TSS. 
 
 ```bash
-QTLtools cis --vcf genotypes.chr22.vcf.gz --bed genes.50percent.chr22.bed.gz --cov genes.covariates.pc50.txt.gz --nominal 0.01 --normal --out nominals.txt
+QTLtools cis --vcf genotypes.chr22.vcf.gz --bed genes.chr22.bed.gz --cov covariates.txt.gz --nominal 0.01 --normal --out nominals.txt
 ```
 We can set the options:
 ``--normal`` to normalize gene expression values (remember linear regression [assumptions]()), 
@@ -124,7 +124,7 @@ Rscript pvdist.R --input nominals.txt --col 12 --output pvdist.pdf
 Calculate LD between a pair of variants with exactly the same _p_-value and effect size using [PLINK](https://www.cog-genomics.org/plink2), for instance:
 
 ```bash
-plink --ld chr22_16177740 chr22_16286465 --vcf genotypes.chr22.vcf.gz
+plink --ld XXXXX XXXXX --vcf genotypes.chr22.vcf.gz
 ```
 
 
@@ -132,13 +132,13 @@ plink --ld chr22_16177740 chr22_16286465 --vcf genotypes.chr22.vcf.gz
 Let's run now a _permutation_ pass. The command below performs 1000 permutations (you can change this number) of the phenotypes and carries out linear regressions on the permuted data analogously to the nominal pass. The distribution of permuted _p_-values for each phenotype would be used to correct nominal _p_-values (review our [slides]()).
 
 ```bash
-QTLtools cis --vcf genotypes.chr22.vcf.gz --bed genes.50percent.chr22.bed.gz --cov genes.covariates.pc50.txt.gz --permute 1000 --normal --out permutations.txt
+QTLtools cis --vcf genotypes.chr22.vcf.gz --bed genes.chr22.bed.gz --cov covariates.txt.gz --permute 1000 --normal --out permutations.txt
 ```
 ___Task 2:___ Run a permutation pass and check the output file ``permutation.txt``. Have a look at [QTLtools documentation](https://qtltools.github.io/qtltools/) for a detailed description of the output format.
 ___Hint:___ This can be done faster using a 4 threads:
 ```bash
 for j in $(seq 1 16); do
-  echo "cis --vcf genotypes.chr22.vcf.gz --bed genes.50percent.chr22.bed.gz --cov genes.covariates.pc50.txt.gz --permute 1000 --normal --chunk $j 16 --out permutations_$j\_16.txt"
+  echo "cis --vcf genotypes.chr22.vcf.gz --bed genes.chr22.bed.gz --cov covariates.txt.gz --permute 1000 --normal --chunk $j 16 --out permutations_$j\_16.txt"
 done | xargs -P4 -n15 QTLtools
 cat permutations_*.txt > permutations.txt; rm permutations_*.txt 
 ```

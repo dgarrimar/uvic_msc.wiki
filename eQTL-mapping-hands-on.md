@@ -4,7 +4,7 @@ WSL users should work in a folder under ``/c``. They may need also to install ``
 
 Develop... (pull the container)
 PATH, scaping, 0/1 indexing
-# Prepare output directories
+Prepare output directories
 mkdir -p tmp input_data
 slides with description of the data at the end of qtl session
 wd

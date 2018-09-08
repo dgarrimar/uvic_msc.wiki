@@ -21,9 +21,11 @@ ___Task 1:___ Have a look to our [input data](../uvic/data/hands-on/eQTL/raw_dat
 
 ### 1.2. Input data preprocessing
 
-We need to modify the input files to adapt them to the format required by ``QTLtools``: gene expression data in _pseudo_ BED format ([example](http://jungle.unige.ch/QTLtools_examples/genes.50percent.chr22.bed.gz)) and the genotype data in [VCF](). Both files should be indexed using [tabix](). 
+We need to modify the input files to select genes and variants of interest, perform data transformations (e.g. gene expression normalization) and adapt them to the input format of ``QTLtools``: gene expression in _pseudo_ BED format ([example](http://jungle.unige.ch/QTLtools_examples/genes.50percent.chr22.bed.gz)) and genotype data in [VCF](), both compressed and [tabix]()-indexed. 
 
-___Task 2:___ Subset the ``ALL.chr22.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz`` file, keeping only __biallelic__ SNPs and _indels_ with __MAF &ge; 0.05__ and those sample IDs for which we have both expression and genotype data data. How many are they? 
+First, let's _prepare_ the genotype file!
+
+___Task 2:___ Subset the chr22 ``VCF`` file ``ALL.chr22.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz``, keeping only __biallelic__ SNPs and _indels_ with __MAF &ge; 0.05__ and those sample IDs for which we have both expression and genotype data data. How many are they? 
 ___Hint:___ The genotype file contains information from many samples, but only a subset of them has gene expression data in the GEUVADIS project. Note also that the metadata contains duplicated sample IDs, as gene expression in GEUVADIS is calculated from paired-end RNA-Seq data.
 
 ```bash
@@ -39,13 +41,13 @@ tabix input_data/genotypes.chr22.vcf.gz
 
 ```
 
-Now let's modify the GEUVADIS gene expression file to include the fields required by ``QTLtools`` for each gene: chr, TSS position, length and strand. Where can we get this information? 
+Now let's parse the GEUVADIS gene expression file to include the fields required by ``QTLtools``: chr, TSS position, length and strand, for each gene. Where can we get this information? 
 
-___Task 4:___ Use [GENCODE]() human gene annotation to obtain the information above. Which version of GENCODE is GEUVADIS using? To which genome assembly correspond this annotation? 
+___Task 4:___ Use [GENCODE]() human gene annotation to obtain the information above. Which version of GENCODE is GEUVADIS using? To which genome assembly does this annotation correspond? 
 ___Hint:___ Check GEUVADIS [paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3918453/pdf/nihms512974.pdf) 
 
 ```bash
-# Set the variable release to the version of GENCODE used in GEUVADIS (e.g. release=19) and download the corresponding GENCODE annotation
+# Set the variable ``release`` to the version of GENCODE used in GEUVADIS (e.g. ``release=2018``) and download the corresponding GENCODE annotation
 release=
 wget ftp://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_$release/gencode.v$release.annotation.gtf.gz
 mv gencode.v$release.annotation.gtf.gz raw_data/gencode/gencode.annotation.gtf.gz
@@ -53,14 +55,14 @@ mv gencode.v$release.annotation.gtf.gz raw_data/gencode/gencode.annotation.gtf.g
 # Obtain a BED file from the GTF, selecting just the 'protein coding' and 'lincRNA' genes
 zcat raw_data/gencode/gencode.annotation.gtf.gz | grep "gene_type \"protein_coding\"\|gene_type \"lincRNA\"" | gtf2bed.sh > tmp/gencode.annotation.bed
 
-# It should look like this
+# The BED file should look like this:
 # chr1    34553   36081   ENSG00000237613.2       .       -
 # chr1    69090   70008   ENSG00000186092.4       .       +
 # chr1    89550   91105   ENSG00000239945.1       .       -
 
 ```
 
-Note that now we have a BED file with the information that we wanted, but not in the form that we wanted it. We have the _gene_ position, but we need the _TSS_ position. Also, we need the _length_ of the gene in field 5, instead of the _score_. Last (but not least!), do you remember the chromosome names in the VCF? They should match the ones here!
+Note that now we -implicitly- have the information that we wanted. We have the _gene_ position, but we need the _TSS_ position. Also, we need the _length_ of the gene in field 5, instead of the _score_. Last (but not least!), do you remember the chromosome names in the VCF? They should match the ones in this BED file!
 
 ___Task 4:___ Obtain the gene expression file in the right format to run ``QTLtools``
 ___Hint___ Let's consider the TSS as the first base of the gene (5' -> 3'). Note BED positions are 0-indexed, non-inclusive end. Remember also that the gene expression file contains data for all genes in the annotation, while we have subsetted only PC and lincRNA!

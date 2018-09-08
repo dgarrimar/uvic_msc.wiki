@@ -62,7 +62,7 @@ chr1    89550   91105   ENSG00000239945.1       .       -
 Note that now we have a BED file with the information that we wanted, but not in the form that we wanted it. We have the _gene_ position, but we need the _TSS_ position. Also, we need the _length_ of the gene in field 5, instead of the _score_. Last (but not least!), do you remember the chromosome names in the VCF? They should match the ones here!
 
 ___Task 4:___ Obtain the gene expression file in the right format to run ``QTLtools``
-___Hint___ Let's consider the TSS as the first base of the gene (5' -> 3'). Note BED positions are 0-indexed, non-inclusive end
+___Hint___ Let's consider the TSS as the first base of the gene (5' -> 3'). Note BED positions are 0-indexed, non-inclusive end. Remember also that the gene expression file contains data for all genes in the annotation, while we have subsetted only PC and lincRNA!
 
 ```bash
 # Compute gene lengths 
@@ -73,6 +73,14 @@ awk 'BEGIN{OFS="\t"}{if($6=="+"){print $1,$2,$2+1,$4,$5,$6}else{print $1,$3-1,$3
 
 # Remove 'chr' from chromosome names (-i option to modify the file 'in place')
 sed -i "s/^chr//" tmp/gencode.annotation.bed
+
+# Join the bed file with the expression file (both files should be ordered, but order and header are lost in the output file)
+join -1 4 -2 1 -t $'\t' <(sort -k4,4 tmp/gencode.annotation.bed) <(zcat raw_data/geuvadis/geuvadis.gene_expr_rpkm.tsv.gz | sort -k1,1) > tmp/joint.tsv
+
+# Recover the header, sort by chr and start position, compress and index the file
+paste <(awk 'BEGIN{OFS="\t"}{print $2,$3,$4,$1,$5,$6}' tmp/joint.tsv) <(cut -f1-6 --complement tmp/joint.tsv) | sort -k1,1V -k2,2n > tmp/joint.fixed.tsv
+
+cat <(zcat raw_data/geuvadis/geuvadis.gene_expr_rpkm.tsv.gz | head -1 | sed "s/TargetID/#chr\tstart\tend\tgene\tlength\tstrand/") tmp/joint.fixed.tsv > tmp/chr22.pclinc.ge.tsv
 
 ```
 

@@ -3,6 +3,7 @@
 WSL users should work in a folder under ``/c``. They may need also to install ``QTLtools`` and ``bcftools locally``. Instructions are provided in the [Dockerfile](). Remember to add ``docker run -v <dir>:<dir> -w <dir> <cmmnd>`` before all the commands that need software installed in the Docker container. 
 
 Develop... (pull the container)
+PATH
 
 ## 1. _cis_ eQTL mapping
 

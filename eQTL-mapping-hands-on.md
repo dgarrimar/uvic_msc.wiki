@@ -9,6 +9,7 @@ mkdir -p tmp input_data
 slides with description of the data at the end of qtl session
 wd
 bin? eQTL viewer problem not renormalize
+chr22 we will work with
 
 
 ## 1. _cis_ eQTL mapping

@@ -14,13 +14,13 @@ chr22 we will work with
 
 ## 1. _cis_ eQTL mapping
 
-### 1.1. Raw data and software
+### 1.1. Input data and software
 
 For eQTL mapping we need gene expression and genotype data from a set of individuals. We may also have covariate information (gender, age, inferred covariates, etc.). In terms of computation, it requires performing thousands of linear regressions (as well as hypothesis testing for the _&beta;'s_ and a multiple testing correcction) in a very fast manner.
 
-___Task 1:___ Have a look to the [raw data](../uvic/data/hands-on/eQTL/raw_data): gene expression (RPKM) obtained from the [GEUVADIS](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3918453/pdf/nihms512974.pdf) project and genotype data from the [1000G]() project; and also to [FastQTL](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4866519/pdf/btv722.pdf) (now integrated in [QTLtools](https://qtltools.github.io/qtltools/)), one of the standard methods for eQTL mapping and the one we will use during this hands-on.
+___Task 1:___ Have a look to the [input data](../uvic/data/hands-on/eQTL/raw_data): gene expression (RPKM) obtained from the [GEUVADIS](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3918453/pdf/nihms512974.pdf) project and genotype data from the [1000G]() project; and also to [FastQTL](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4866519/pdf/btv722.pdf) (now integrated in [QTLtools](https://qtltools.github.io/qtltools/)), one of the standard methods for eQTL mapping and the one we will use during this hands-on.
 
-### 1.2. Raw data preprocessing
+### 1.2. Input data preprocessing
 
 We need to modify the input files to adapt them to the format required by [QTLtools](https://qtltools.github.io/qtltools/): gene expression data in _pseudo_ [BED]() format and the genotype data in [VCF](). Both files should be indexed using [tabix](). 
 

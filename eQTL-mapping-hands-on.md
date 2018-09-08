@@ -17,13 +17,13 @@ Remember to add ``docker run -v <dir>:<dir> -w <dir> dgarrimar/eqtlmapping <comm
 
 For eQTL mapping we need gene expression and genotype data from a set of individuals. We may also have covariate information (gender, age, inferred covariates, etc.). In terms of computation, it requires performing thousands of linear regressions (as well as hypothesis testing for the _&beta;'s_ and a multiple testing correcction) in a very fast manner.
 
-___Task 1:___ Have a look to our [input data](../uvic/data/hands-on/eQTL/raw_data): gene expression (RPKM) of all annotated human genes obtained from the [GEUVADIS](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3918453/pdf/nihms512974.pdf) project and genotype data from the [1000G]() project (chr22); and also to [QTLtools](https://qtltools.github.io/qtltools/)), one of the standard methods for eQTL mapping and the one that we will use during this hands-on.
+___Task 1:___ Have a look to our [input data](../uvic/data/hands-on/eQTL/raw_data): gene expression (RPKM) of all annotated human genes obtained from the [GEUVADIS](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3918453/pdf/nihms512974.pdf) project and genotype data from the [1000G]() project (chr22), both with the corresponding metadata; and also to [QTLtools](https://qtltools.github.io/qtltools/)), one of the standard methods for eQTL mapping and the one that we will use during this hands-on.
 
 ### 1.2. Input data preprocessing
 
 We need to modify the input files to adapt them to the format required by ``QTLtools``: gene expression data in _pseudo_ BED format ([example](http://jungle.unige.ch/QTLtools_examples/genes.50percent.chr22.bed.gz)) and the genotype data in [VCF](). Both files should be indexed using [tabix](). 
 
-___Task 2:___ Subset the chr22 ``VCF`` file, keeping only __biallelic__ SNPs and _indels_ with __MAF &ge; 0.05__ and those sample IDs for which we have both expression and genotype data data. How many are they? 
+___Task 2:___ Subset the ``ALL.chr22.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz`` file, keeping only __biallelic__ SNPs and _indels_ with __MAF &ge; 0.05__ and those sample IDs for which we have both expression and genotype data data. How many are they? 
 ___Hint:___ The genotype file contains information from many samples, but only a subset of them has gene expression data in the GEUVADIS project. Note also that the metadata contains duplicated sample IDs, as gene expression in GEUVADIS is calculated from paired-end RNA-Seq data.
 
 ```bash

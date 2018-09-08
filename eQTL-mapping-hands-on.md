@@ -55,9 +55,9 @@ mv gencode.v$release.annotation.gtf.gz raw_data/gencode/gencode.annotation.gtf.g
 zcat raw_data/gencode/gencode.annotation.gtf.gz | grep "gene_type \"protein_coding\"\|gene_type \"lincRNA\"" | gtf2bed.sh > tmp/gencode.annotation.bed
 
 # It should look like this
-chr1    34553   36081   ENSG00000237613.2       .       -
-chr1    69090   70008   ENSG00000186092.4       .       +
-chr1    89550   91105   ENSG00000239945.1       .       -
+# chr1    34553   36081   ENSG00000237613.2       .       -
+# chr1    69090   70008   ENSG00000186092.4       .       +
+# chr1    89550   91105   ENSG00000239945.1       .       -
 
 ```
 

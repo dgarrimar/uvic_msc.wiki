@@ -78,12 +78,13 @@ sed -i "s/^chr//" tmp/gencode.annotation.bed
 # Join the bed file with the expression file (both files should be ordered, but order and header are lost in the output file)
 join -1 4 -2 1 -t $'\t' <(sort -k4,4 tmp/gencode.annotation.bed) <(zcat raw_data/geuvadis/geuvadis.gene_expr_rpkm.tsv.gz | sort -k1,1) > tmp/joint.tsv
 
-# Subset chr22
+# Subset chr22 (same as the VCF file)
 awk '$2==22' tmp/joint.tsv > tmp/joint.chr22.tsv
 
-# Recover the column order, sort by chr and start position, recover the header
+# Recover the column order, sort by chr and start position
 paste <(awk 'BEGIN{OFS="\t"}{print $2,$3,$4,$1,$5,$6}' tmp/joint.chr22.tsv) <(cut -f1-6 --complement tmp/joint.chr22.tsv) | sort -k1,1V -k2,2n > tmp/joint.chr22.bed
 
+# Recover the header
 cat <(zcat raw_data/geuvadis/geuvadis.gene_expr_rpkm.tsv.gz | head -1 | sed "s/TargetID/#chr\tstart\tend\tgene\tlength\tstrand/") tmp/joint.chr22.bed > tmp/chr22.pclinc.gene_expr_rpkm.bed
 
 ```

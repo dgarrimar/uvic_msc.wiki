@@ -62,10 +62,10 @@ zcat raw_data/gencode/gencode.annotation.gtf.gz | grep "gene_type \"protein_codi
 
 ```
 
-Note that now we -implicitly- have the information that we wanted. We have the _gene_ position, but we need the _TSS_ position. Also, we need the _length_ of the gene in field 5, instead of the _score_. Last (but not least!), do you remember the chromosome names in the VCF? They should match the ones in this BED file!
+Note that we -implicitly- have the information that we wanted. But how to get the TSS positions and the gene lengths from the gene positions?. Besides, do you remember the chromosome names in the VCF? They should match the ones in this BED file!
 
-___Task 4:___ Obtain the gene expression file in the right format to run ``QTLtools``
-___Hint___ Let's consider the TSS as the first base of the gene (5' -> 3'). Note BED positions are 0-indexed, non-inclusive end. Remember also that the gene expression file contains data for all genes in the annotation, while we have subsetted only PC and lincRNA!
+___Task 4:___ Obtain the gene expression file in the format required by ``QTLtools``
+___Hint___ Let's consider the TSS as the first base of the gene (5' -> 3'). Note BED positions are 0-indexed, with non-inclusive end. Remember also that the gene expression file contains data for all genes in the annotation, while in the BED file you have only a subset (PC and lincRNA).
 
 ```bash
 # Compute gene lengths 

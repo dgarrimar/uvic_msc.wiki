@@ -74,12 +74,20 @@ Here you can practice the commands `chmod`, `echo`, `gzip`, `tar` and `wget`
 - Give execution permissions to `usage.sh`
 - Run it!
 
-## 4. Conditionals and loops
+## 4. AWK and SED
 ___Task 6___
+Here you can practice the commands `awk`, `join`, `mv`, `sed`, `sort` and `wget`
 
-- Modify `bin/usage.sh` so that __if__ the first command-line argument is not empty, it prints ___every___ character of it. ___Otherwise___ print the message `No argument provided`
+- Download the file `unknown.samples.tsv` from `URL`
+- Join it with the file `sample-groups` by field 1 (sample ID) of both files, and store the output in a new file named `joint.tsv`. _Hint_ - The files should be sorted by field 1.
+- Print `joint.tsv` columns in reverse order, substituting all whitespaces (` `) by underscores (`_`), to a file with the same name.
 
-## 5. Exercises
+## 5. Conditionals and loops
+___Task 7___
+
+- Modify `bin/usage.sh` from task 5 so that __if__ the first command-line argument is not empty, it prints ___every___ character of it. ___Otherwise___ print the message `No argument provided`
+
+## 6. Exercises
 ___Exercise 1___ 
 - Within `bash_HandsOn`, create a new directory called `exercises` and move to it
 - Within `exercises`, create a new script called `exercise1.sh` to write the commands you are going to use to address the following questions. Comment it properly.

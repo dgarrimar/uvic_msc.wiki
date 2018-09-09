@@ -79,7 +79,18 @@ In file(file, "rt") :
   cannot open file 'data/data.txt': No such file or directory
 Execution halted
 ```
+It seems ``script.R`` cannot find ``data/data.txt``. Why? Because it is not there! You actually checked it before:
 
+```bash
+docker run <image> ls
+```
+
+To be able to _see_ your files and directories within the container, you need to be in the proper working directory within it (note the default working directory in the container is ``/``). The '-w' option sets the working directory inside the container to the current directory. Also, we need to _mount_ our working directory into the container. The '-v' option mounts the current working directory and all child folders inside the container to the same path (host_path:container_path). 
+
+
+If your files are in another folder, you can mount extra folders like this:
+
+docker run -v $PWD:$PWD
 
 ## 4. Exercises
 

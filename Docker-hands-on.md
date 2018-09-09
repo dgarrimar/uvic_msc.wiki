@@ -50,19 +50,19 @@ docker run <image> ls
 
 Maybe it is more intuitive to run the container interactively in order to understand what is happening. The command ``docker run -it <image>`` _moves you within_ the container. What's inside? Check the path of ``script.R`` You can exit the container using ``exit``. Note any changes you do in this mode will be discarded when exiting.
 
-___Task 4:___ Run ``script.R --help`` outside the container (locally) and inside the container (both interactive and non-interactive mode).
-___Hint:___ You need to provide execution permissions to ``script.R``, and to add the ``scripts`` folder to the ``PATH`` environment variable (you already know how to do it _outside_ the container!). However, how to do it _inside_ the container? Just modify your ``Dockerfile`` to include the following statements:
+___Task 4:___ Run ``script.R --help`` inside the container.
+___Hint:___ You need to provide execution permissions to ``script.R``, and to add the ``scripts`` folder to the ``PATH`` environment variable (you already know how to do it _outside_ the container). However, how to do it _inside_ the container? Just modify your ``Dockerfile`` to include the following statements:
 
 ```bash
 RUN chmod +x /scripts/script.R      # Give execution permissions to script.R
 ENV PATH="$PATH:/scripts"           # Add /scripts folder to the PATH environment variable
 ```
 
-and build again your image! Note the previous commands are _cached_.
+and build again your image! Note the previous commands are _cached_. Which are the arguments required by ``script.R``?
 
 ## 3. Device mount and working directory
 
-Wow! you did it. Now we have an image that can be run (as a container) to execute our favourite script. We just need to provide an ``input`` file and have a look at the output.
+Wow! you did it. Now we have an image that can be run (as a container) to execute our favourite script. We just need to provide an input file and have a look at the output.
 
 ___Task 4:___ Run ``script.R`` using your docker container:
 
@@ -85,24 +85,35 @@ It seems ``script.R`` cannot find ``data/data.txt``. Why? Because it is not ther
 docker run <image> ls
 ```
 
-To be able to _see_ your files and directories within the container, you first need to be in the proper working directory within it (note the default working directory in the container is ``/``). The ``-w`` option sets the working directory inside the container to the current directory. Also, you need to _mount_ your working directory inside the container. The ``-v`` option mounts the current working directory and all child folders inside the container to the same path (host_path:container_path). This is more simple than what it seems:
+To be able to _see_ your files and directories within the container, you first need to to _mount_ your working directory inside the container. The ``-v`` option mounts the current working directory and all child folders inside the container to the same path (host_path:container_path). Also you need to be in the proper working directory within the container (note the default working directory there is ``/``). The ``-w`` option sets the working directory inside the container to the current directory. This is more simple than what it seems:
 
-``
-docker run -v $PWD:$PWD -w $PWD ls
+```bash
+docker run -v $PWD:$PWD -w $PWD <image> pwd
+docker run -v $PWD:$PWD -w $PWD <image> ls
 
-#
-#
-#
+# You should now see your files and folders
+# Dockerfile
+# data
+# scripts
 
-``
+docker run -v $PWD:$PWD -w $PWD -it <image> # You can also check that opening and interactive session
+```
 
+___Task 4 (again):___ Run ``script.R`` using your docker container. Check the output file: which is -most likely- the distribution of the data in ``data/data.txt``?
 
-If your files are in another folder, you can mount extra folders like this:
+```bash
+docker run -v $PWD:$PWD -w $PWD <image> script.R --input data/data.txt --output histogram.pdf
+```
 
-docker run -v $PWD:$PWD
+## 4. Docker image for eQTL mapping pipeline
+
+To execute the software required for the eQTL mapping pipeline, you will need to run a Docker image named ``dgarrimar/eqtlmapping``, already available at [Docker Hub](). To use it, just type ``docker run -v $PWD:$PWD -w $PWD dgarrimar/eqtlmapping`` followed by the command you need. The first time you run any command, the image will be _pulled_ from [Docker Hub]() to your machine. This means you do not need to build the image, nor edit the ``Dockerfile``; just run it as you need it!
 
 ## 4. Exercises
 
 ___Exercise 1:___ 
+- Run the ``echo "Hello World" > helloworld.txt`` using the ``dgarrimar/eqtlmapping`` Docker image.
+
+___Exercise 2:___ 
 - Make a local repo in the Docker hands-on folder, stage and commit the changes using ``Git``.
 - Push the commits to a remote GitHub repo named `docker_HandsOn`

@@ -81,7 +81,7 @@ Here you can practice the commands `awk`, `join`, `mv`, `sed`, `sort` and `wget`
 - Download the file `unknown.samples.tsv` from `URL`
 - Join it with the file `sample-groups` by field 1 (sample ID) of both files, and store the output in a new file named `joint.tsv`. _Hint_ - The files should be sorted by field 1.
 - Print `joint.tsv` columns in reverse order, substituting all whitespaces (` `) by underscores (`_`).
-- Store the output in a file also named `joint.tsv`
+- Store the output in a file with the same name (`joint.tsv`)
 
 ## 5. Conditionals and loops
 ___Task 7___

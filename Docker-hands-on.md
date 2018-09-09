@@ -71,7 +71,7 @@ docker run <image> script.R --input data/data.txt --output histogram.pdf
 ```
 ___Hint:___ You would get an error... What happened? 
 
-```bash
+```
 Error in file(file, "rt") : cannot open the connection
 Calls: read.table -> file
 In addition: Warning message:

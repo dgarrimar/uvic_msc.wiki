@@ -7,7 +7,7 @@ Make sure the Docker Engine is running!. You can install it following the instru
 The first step is to write a Dockerfile with the instructions to build a Docker image. Imagine that you want to use Docker to run an R script ( ``script.R``) that carries out a particular task. In our example, this task will be simply to plot the histogram of a list of numbers (you can check the script [here]()). Therefore, you will need to write a Dockerfile that has R installed, in order to run your script!
 
 ___Task 1:___ Use the ``nano`` editor to write a file with the following content __in the Docker hands-on folder__. Substitute ``you`` and ``your_email`` by your name and email, and add also a description line instead of ``your_description``
-___Hint:___ Name it ``Dockerfile``! Your folder should contain also the files `data.txt` and ``script.R``
+___Hint:___ Name it ``Dockerfile``! Your folder should contain also the folders ``data`` and ``scripts``, with the files ``data.txt`` and ``script.R``, respectively
 
 ```bash
 FROM debian:stable
@@ -24,7 +24,7 @@ RUN R -e 'install.packages("optparse", repos = "http://cloud.r-project.org/")'
 
 RUN mkdir /scripts
 
-ADD script.R /scripts
+ADD scripts/script.R /scripts
 
 
 ``` 
@@ -48,14 +48,38 @@ ___Hint:___ ``docker run`` creates a container from your image, runs your comman
 docker run <image> ls
 ```
 
-Maybe it is more intuitive to run the container interactively. The command ``docker run -it <image>`` moves you _within_ the container. What's inside? Check the path of ``script.R`` You can exit the container using ``exit``. Note any changes you do in this mode will be discarded when exiting.
+Maybe it is more intuitive to run the container interactively in order to understand what is happening. The command ``docker run -it <image>`` _moves you within_ the container. What's inside? Check the path of ``script.R`` You can exit the container using ``exit``. Note any changes you do in this mode will be discarded when exiting.
 
-___Task 4:___ Run ``Rscript script.R --help`` both
-___Task 4:___
-Hint:
+___Task 4:___ Run ``script.R --help`` outside the container (locally) and inside the container (both interactive and non-interactive mode).
+___Hint:___ You need to provide execution permissions to ``script.R``, and to add the ``scripts`` folder to the ``PATH`` environment variable (you already know how to do it _outside_ the container!). However, how to do it _inside_ the container? Just modify your ``Dockerfile`` to include the following statements:
 
+```bash
+RUN chmod +x /scripts/script.R      # Give execution permissions to script.R
+ENV PATH="$PATH:/scripts"           # Add /scripts folder to the PATH environment variable
+```
+
+and build again your image! Note the previous commands are _cached_.
 
 ## 3. Device mount and working directory
+
+Wow! you did it. Now we have an image that can be run (as a container) to execute our favourite script. We just need to provide an ``input`` file and have a look at the output.
+
+___Task 4:___ Run ``script.R`` using your docker container:
+
+```bash
+docker run <image> script.R --input data/data.txt --output histogram.pdf
+```
+___Hint:___ You would get an error... What happened? 
+
+```bash
+Error in file(file, "rt") : cannot open the connection
+Calls: read.table -> file
+In addition: Warning message:
+In file(file, "rt") :
+  cannot open file 'data/data.txt': No such file or directory
+Execution halted
+```
+
 
 ## 4. Exercises
 

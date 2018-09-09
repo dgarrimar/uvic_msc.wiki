@@ -9,7 +9,7 @@ The first step is to write a Dockerfile with the instructions to build a Docker 
 ___Task 1:___ Use the `nano` editor to write a file with the following content __in the Docker hands-on folder__ from the repository (_my repository_) that you cloned during the [Git hands-on](). Substitute `you` and `your_email` by your name and email, and add also a description line instead of `your_description`
 ___Hint:___ Name it ``Dockerfile``! Your folder should contain also the folders `data` and `scripts`, with the files `data.txt` and `script.R`, respectively
 
-```bash
+```
 FROM debian:stable
 
 LABEL maintainer "you <your_email>" \
@@ -32,7 +32,7 @@ ADD scripts/script.R /scripts
 Now we are ready to build a Docker image.
 
 ___Task 2:___ Build a Docker image using your Dockerfile:  
-```bash
+```
 docker build -t <image> .
 ```
 ___Hint:___ If we wanted to push our image to [DockerHub]() we should name it `username/repository:tag`, however you can give it the name that you want! You can list your image(s) using ``docker image ls``. Note the default _tag_ for the last image is `latest`.
@@ -44,7 +44,7 @@ Once the image is built, we can run any command __within__ the container.
 ___Task 3:___ Run a `ls` command using the image you just built. What happens?
 ___Hint:___ `docker run` creates a container from your image, runs your command and stops the container.
 
-```bash
+```
 docker run <image> ls
 ```
 
@@ -53,7 +53,7 @@ Maybe it is more intuitive to run the container interactively in order to unders
 ___Task 4:___ Run `script.R --help` inside the container.
 ___Hint:___ You need to provide execution permissions to `script.R`, and to add the `scripts` folder to the `PATH` environment variable (you already know how to do it _outside_ the container). However, how to do it _inside_ the container? Just modify your ``Dockerfile`` to include the following statements:
 
-```bash
+```
 RUN chmod +x /scripts/script.R      # Give execution permissions to script.R
 ENV PATH="$PATH:/scripts"           # Add /scripts folder to the PATH environment variable
 ```
@@ -66,7 +66,7 @@ Wow! you did it. Now we have an image that can be run (as a container) to execut
 
 ___Task 4:___ Run `script.R` using your docker container:
 
-```bash
+```
 docker run <image> script.R --input data/data.txt --output histogram.pdf
 ```
 ___Hint:___ You would get an error... What happened? 
@@ -81,13 +81,13 @@ Execution halted
 ```
 It seems `script.R` cannot find `data/data.txt`. Why? Because it is not there! You actually checked it before:
 
-```bash
+```
 docker run <image> ls
 ```
 
 To be able to _see_ your files and directories within the container, you first need to to _mount_ your working directory inside the container. The `-v` option mounts the current working directory and all child folders inside the container to the same path (host_path:container_path). Also you need to be in the proper working directory within the container (note the default working directory there is `/`). The `-w` option sets the working directory inside the container to the current directory. This is more simple than what it seems:
 
-```bash
+```
 docker run -v $PWD:$PWD -w $PWD <image> pwd
 docker run -v $PWD:$PWD -w $PWD <image> ls
 
@@ -101,7 +101,7 @@ docker run -v $PWD:$PWD -w $PWD -it <image> # You can also check that opening an
 
 ___Task 4 (again):___ Run `script.R` using your docker container. Check the output file: which is -most likely- the distribution of the data in `data/data.txt`?
 
-```bash
+```
 docker run -v $PWD:$PWD -w $PWD <image> script.R --input data/data.txt --output histogram.pdf
 ```
 

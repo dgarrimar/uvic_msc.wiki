@@ -52,7 +52,7 @@ We will review several topics, from the very basic concepts in molecular biology
 
 
 ## 3. eQTL mapping pipeline<a name="eqtl-mapping-pipeline"></a><br>
-Concepts of eQTL mapping, co-localization and fine-mapping in our [slides]() and [hands-on]().
+Once we have reviewed all the concepts listed above, we are ready to address eQTL mapping. First, we will go over the main topics in eQTL mapping (input data and pre-processing, mapping, downstream analyses, co-localization and fine-mapping, among others) in our [slides](). Then in our [hands-on](), we will build our own eQTL mapping pipeline, to map expression QTLs in the [GEUVADIS project]().
 
 ## 4. Final Exercise<a name="final-exercise"></a><br>
 

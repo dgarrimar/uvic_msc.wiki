@@ -1,15 +1,15 @@
 ## Notes
 
 ### WSL users
-WSL users should work in a folder under ``/c``. Due to a problem with device mount for Docker in WSL, they may also need to install locally the following software: 
+WSL users should work in a folder under `/c`. Due to a problem with device mount for Docker in WSL, they may also need to install locally the following software: 
 
-- ``QTLtools``
-- ``bcftools`` 
+- `QTLtools`
+- `bcftools` 
 
 Instructions are provided in the [Dockerfile](). 
 
 ### Docker
-Docker Engine should be running. Remember to add ``docker run -v <dir>:<dir> -w <dir> dgarrimar/eqtlmapping <command>`` before commands running software installed in the ``dgarrimar/eqtlmapping`` container. You can review the [slides]() and [hands-on]() about Docker if you have any doubt.
+Docker Engine should be running. Remember to add `docker run -v <dir>:<dir> -w <dir> dgarrimar/eqtlmapping <command>` before commands running software installed in the `dgarrimar/eqtlmapping` container. You can review the [slides]() and [hands-on]() about Docker if you have any doubt.
 
 ## 1. _cis_ eQTL mapping
 
@@ -25,7 +25,7 @@ We need to modify the input files to select genes and variants of interest, perf
 
 First, let's _prepare_ the genotype file!
 
-___Task 2:___ Subset the input ``VCF`` file, keeping only __biallelic__ SNPs and _indels_ with __MAF &ge; 0.05__ and those sample IDs for which we have both expression and genotype data data. How many are they? 
+___Task 2:___ Subset the input `VCF` file, keeping only __biallelic__ SNPs and _indels_ with __MAF &ge; 0.05__ and those sample IDs for which we have both expression and genotype data data. How many are they? 
 ___Hint:___ The genotype file contains information from many samples, but only a subset of them has gene expression data in the GEUVADIS project. Note also that the metadata contains duplicated sample IDs, as gene expression in GEUVADIS is calculated from paired-end RNA-Seq data.
 
 ```bash
@@ -41,13 +41,13 @@ tabix input_data/genotypes.chr22.vcf.gz
 
 ```
 
-Now let's parse the GEUVADIS gene expression file to include the fields required by ``QTLtools``: chr, TSS position, length and strand, for each gene. Where can we get this information? 
+Now let's parse the GEUVADIS gene expression file to include the fields required by `QTLtools`: chr, TSS position, length and strand, for each gene. Where can we get this information? 
 
 ___Task 4:___ Use [GENCODE]() human gene annotation to obtain the information above. Which version of GENCODE is GEUVADIS using? To which genome assembly does this annotation correspond? 
 ___Hint:___ Check GEUVADIS [paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3918453/pdf/nihms512974.pdf) 
 
 ```bash
-# Set the variable ``release`` to the version of GENCODE used in GEUVADIS (e.g. ``release=99``) and download the corresponding GENCODE annotation
+# Set the variable `release` to the version of GENCODE used in GEUVADIS (e.g. `release=99`) and download the corresponding GENCODE annotation
 release=
 wget ftp://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_$release/gencode.v$release.annotation.gtf.gz
 mv gencode.v$release.annotation.gtf.gz raw_data/gencode/gencode.annotation.gtf.gz
@@ -64,7 +64,7 @@ zcat raw_data/gencode/gencode.annotation.gtf.gz | grep "gene_type \"protein_codi
 
 Note that we -implicitly- have the information that we wanted. But how to get the TSS positions and the gene lengths from the gene positions?. Besides, do you remember the chromosome names in the VCF? They should match the ones in this BED file!
 
-___Task 4:___ Obtain the gene expression file in the format required by ``QTLtools``
+___Task 4:___ Obtain the gene expression file in the format required by `QTLtools`
 ___Hint___ Let's consider the TSS as the first base of the gene (5' -> 3'). Note BED positions are 0-indexed, with non-inclusive end. Remember also that the gene expression file contains data for all genes in the annotation, while in the BED file you have only a subset (PC and lincRNA).
 
 ```bash
@@ -109,12 +109,12 @@ Let's run a _nominal_ pass. The command below performs, for each phenotype (i.e.
 QTLtools cis --vcf genotypes.chr22.vcf.gz --bed genes.chr22.bed.gz --cov covariates.txt.gz --nominal 0.01 --normal --out nominals.txt
 ```
 We can set the options:
-``--normal`` to normalize gene expression values (remember linear regression [assumptions]()), 
-``--nominal <pv>`` to output only the genotype-phenotype  associations with a _p_-value below ``<pv>``,
-``--window`` to modify the window around the TSS in which variants are tested and/or
-``--region`` to test only genes in a specific genomic region.
+`--normal` to normalize gene expression values (remember linear regression [assumptions]()), 
+`--nominal <pv>` to output only the genotype-phenotype  associations with a _p_-value below ``<pv>``,
+`--window` to modify the window around the TSS in which variants are tested and/or
+`--region` to test only genes in a specific genomic region.
 
-___Task 2:___ Run a nominal pass reporting all _p_-values in (0,1] and check the output file ``nominals.txt``. Have a look at [QTLtools documentation](https://qtltools.github.io/qtltools/) for a detailed description of the output format. Which information contains each field? Are there pairs genotype-phenotype with exactly the same _p_-value and effect size (_&beta;_)? How is this possible?
+___Task 2:___ Run a nominal pass reporting all _p_-values in (0,1] and check the output file `nominals.txt`. Have a look at [QTLtools documentation](https://qtltools.github.io/qtltools/) for a detailed description of the output format. Which information contains each field? Are there pairs genotype-phenotype with exactly the same _p_-value and effect size (_&beta;_)? How is this possible?
 
 Have a look at the _p_-value distribution:
 
@@ -135,7 +135,7 @@ Let's run now a _permutation_ pass. The command below performs 1000 permutations
 ```bash
 QTLtools cis --vcf genotypes.chr22.vcf.gz --bed genes.chr22.bed.gz --cov covariates.txt.gz --permute 1000 --normal --out permutations.txt
 ```
-___Task 2:___ Run a permutation pass and check the output file ``permutation.txt``. Have a look at [QTLtools documentation](https://qtltools.github.io/qtltools/) for a detailed description of the output format.
+___Task 2:___ Run a permutation pass and check the output file `permutation.txt`. Have a look at [QTLtools documentation](https://qtltools.github.io/qtltools/) for a detailed description of the output format.
 ___Hint:___ This can be done faster using a 4 threads:
 ```bash
 for j in $(seq 1 16); do

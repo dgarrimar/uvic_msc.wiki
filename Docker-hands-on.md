@@ -25,8 +25,6 @@ RUN R -e 'install.packages("optparse", repos = "http://cloud.r-project.org/")'
 RUN mkdir /scripts
 
 ADD scripts/script.R /scripts
-
-
 ``` 
 
 Now we are ready to build a Docker image.

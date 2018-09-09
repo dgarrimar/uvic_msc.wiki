@@ -1,6 +1,6 @@
 ## Notes
 
-Make sure the Docker Engine is running!. You can install it following the instructions provided [here](). 
+Make sure the Docker Engine is running! Remember that you should install it following the instructions provided [here](). 
 
 ## 1. Build an image from a Dockerfile
 

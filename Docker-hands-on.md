@@ -105,7 +105,7 @@ ___Task 4 (again):___ Run ``script.R`` using your docker container. Check the ou
 docker run -v $PWD:$PWD -w $PWD <image> script.R --input data/data.txt --output histogram.pdf
 ```
 
-## 4. Docker image for eQTL mapping pipeline
+## 4. Docker image for the eQTL mapping pipeline
 
 To execute the software required for the eQTL mapping pipeline, you will need to run a Docker image named ``dgarrimar/eqtlmapping``, already available at [Docker Hub](). To use it, just type ``docker run -v $PWD:$PWD -w $PWD dgarrimar/eqtlmapping`` followed by the command you need. The first time you run any command, the image will be _pulled_ from [Docker Hub]() to your machine. This means you do not need to build the image, nor edit the ``Dockerfile``; just run it as you need it!
 

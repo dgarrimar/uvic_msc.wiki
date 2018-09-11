@@ -1,5 +1,5 @@
 ### Table of Contents
-**[1. OS and software pre-requisites](#os-and-software-pre-requisites)**<br>
+**[1. OS and software prerequisites](#os-and-software-prerequisites)**<br>
 **[2. Background](#background)**<br>
 &ensp; **[2.1. Basics of Bash Programming](#basics-of-bash-programming)**<br>
 &ensp; **[2.2. Basics of Git and GitHub](#basics-of-git-and-github)**<br>
@@ -10,7 +10,7 @@
 **[4. Final exercise](#final-exercise)**<br>
 
 
-## 1. OS and software pre-requisites <a name="os-and-software-pre-requisites"></a><br>
+## 1. OS and software pre-requisites <a name="os-and-software-prerequisites"></a><br>
 ### 1.1. OS
 Make sure your OS fulfills the following requisites:
 - Linux (Ubuntu >=Trusty/14.04, __64-bit__)

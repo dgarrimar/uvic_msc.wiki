@@ -110,8 +110,5 @@ To execute the software required for the eQTL mapping pipeline, you will need to
 ## 4. Exercises
 
 ___Exercise 1:___ 
-- Run the command `echo "Hello World" > helloworld.txt` using the `dgarrimar/eqtlmapping` Docker image.
+- Run the command `COMMAND` using the `dgarrimar/eqtlmapping` Docker image.
 
-___Exercise 2:___ 
-- Make a local repo in the Docker hands-on folder, stage and commit the changes using Git.
-- Push the commits to a remote GitHub repo named `docker_HandsOn`

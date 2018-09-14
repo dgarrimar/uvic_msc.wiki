@@ -114,8 +114,29 @@ ___Hint:___ Plot the distribution of the values in rows (genes) and columns (sam
 check.norm.R -i tmp/chr22.pclinc.gene_expr_rpkm.normalized.bed -o norm.plots.pdf
 ```
 
-
 ### 1.3. Covariates
+
+In eQTL mapping and other linear regression analyses, it is common to remove the effect of variables (either numerical or categorical) that are not of interest or that may be potential confounding factors, including them as covariates in the model. Usual covariates are gender, age, batch effects...
+
+___Task 7:___ Review the genotype and gene expression metadata to identify potential covariates for your analysis, generate a new metadata file with this information.
+___Hint:___ Maybe you find useful for this task the small `AWK` script called `index`:
+
+```bash
+head -1 <file> | index
+# 1 <field1>
+# 2 <field2>
+# [...]
+``` 
+
+
+Principal Component Analysis (PCA) is a useful technique to visualize high-dimensional data (such as our gene expression or genotype matrices), and can help us to identify outlier samples or groups of samples with similar patterns of expression or related genotypes.
+
+```bash
+
+``` 
+
+
+However, it may happen that the metadata does not give much information, or even that we do not have metadata at all! In this cases, it is usual to _infer_ hidden confounder factors.  
 
 
 ### 1.2. _cis_ eQTL mapping (nominal pass)

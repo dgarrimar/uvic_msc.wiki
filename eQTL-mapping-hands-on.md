@@ -122,7 +122,7 @@ ___Task 7:___ Review the genotype and gene expression metadata to identify poten
 ___Hint:___ Maybe you find useful for this task the small `AWK` script called `index`:
 
 ```bash
-head -1 <file> | index
+head -1 <file> | awk 'BEGIN{FS=OFS="\t"}{for (i=1;i<=NF;i++) {print i, $i}}'
 # 1 <field1>
 # 2 <field2>
 # [...]

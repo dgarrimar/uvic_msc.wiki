@@ -126,8 +126,17 @@ head -1 <file> | awk 'BEGIN{FS=OFS="\t"}{for (i=1;i<=NF;i++) {print i, $i}}'
 # 1 <field1>
 # 2 <field2>
 # [...]
-``` 
 
+# Define the variable fields with the indices of the potential covariate columns (e.g fields="1,2")
+# Sample id field should be always present
+fields=
+
+# Generate a new joint metadata file only with those columns
+# Make sure it has the same number of samples as your expression file!
+# Hint: remember duplicated entries in geuvadis metadata (paired end data) and count also the headers ;)
+join -j 1 -t $'\t' <(cut -f$fields raw_data/1000g/1000g.phase3_metadata.txt | sed '1d' | sort -k1,1) <( cut -f$fields raw_data/geuvadis/geuvadis.metadata.txt | sed '1d' | sort -k1,1 | uniq) > metadata.txt
+
+```
 
 Principal Component Analysis (PCA) is a useful technique to visualize high-dimensional data (such as our gene expression or genotype matrices), and can help us to identify outlier samples or groups of samples with similar patterns of expression or related genotypes.
 

@@ -1,7 +1,7 @@
 ## Notes
 
 ### WSL users
-WSL users should work in a folder under `/c`. Due to a problem with device mount for Docker in WSL, they may also need to install locally the following software: 
+WSL users should work in a folder under `/c` (e.g. `/c/username/eqtl_mapping`). Due to a problem with device mount for Docker in WSL, they may also need to install locally the following software: 
 
 - `QTLtools`
 
@@ -61,10 +61,7 @@ zcat raw_data/gencode/gencode.annotation.gtf.gz | grep "gene_type \"protein_codi
 
 ```
 
-Note that we -implicitly- have the information that we wanted. But how to get the TSS positions and the gene lengths from the gene positions?. Besides, do you remember the chromosome names in the VCF? They should match the ones in this BED file!
-
-___Task 4:___ Obtain the gene expression file in the format required by `QTLtools`
-___Hint___ Let's consider the TSS as the first base of the gene (5' -> 3'). Note BED positions are 0-indexed, with non-inclusive end. Remember also that the gene expression file contains data for all genes in the annotation, while in the BED file you have only a subset (PC and lincRNA).
+Note that we -implicitly- have the information that we wanted. But how to get the TSS position and the gene lengths from it?. ___Hint___ Let's consider the TSS as the first base of the gene (5' -> 3'). Note BED positions are 0-indexed, with non-inclusive end. 
 
 ```bash
 # Compute gene lengths 
@@ -75,8 +72,16 @@ awk 'BEGIN{OFS="\t"}{if($6=="+"){print $1,$2,$2+1,$4,$5,$6}else{print $1,$3-1,$3
 
 # Remove 'chr' from chromosome names (-i option to modify the file 'in place')
 sed -i "s/^chr//" tmp/gencode.annotation.bed
+```
 
-# Join the bed file with the expression file (both files should be ordered, but order and header are lost in the output file)
+Almost there! But we still need to add the expression value on each sample to match the format required by `QTLtools`. Besides, do you remember the chromosome names in the VCF? They should match the ones in the expression file!
+
+___Task 5:___ Obtain the gene expression file in the format required by `QTLtools`
+___Hint___ Remember that the gene expression file contains data for all genes in the annotation, while the BED file that you just created only contains PC and lincRNA.
+
+```bash
+# Join the bed file with the expression file
+# (Both files should be ordered by gene ID. Column order and header are lost in the output file)
 join -1 4 -2 1 -t $'\t' <(sort -k4,4 tmp/gencode.annotation.bed) <(zcat raw_data/geuvadis/geuvadis.gene_expr_rpkm.tsv.gz | sort -k1,1) > tmp/joint.tsv
 
 # Subset chr22 (same as the VCF file)
@@ -87,7 +92,6 @@ paste <(awk 'BEGIN{OFS="\t"}{print $2,$3,$4,$1,$5,$6}' tmp/joint.chr22.tsv) <(cu
 
 # Recover the header
 cat <(zcat raw_data/geuvadis/geuvadis.gene_expr_rpkm.tsv.gz | head -1 | sed "s/TargetID/#chr\tstart\tend\tgene\tlength\tstrand/") tmp/joint.chr22.bed > tmp/chr22.pclinc.gene_expr_rpkm.bed
-
 ```
 
 The last step in gene expression pre-processing is gene expression normalization. We will also remove lowly expressed genes accross all the samples.
@@ -95,8 +99,16 @@ The last step in gene expression pre-processing is gene expression normalization
 ```bash
 # Run gene expression normalization (quantile normalization + genes to normal distribution)
 # Filter out genes with less than 0.1 RPKM in 50% of the samples
-Rscript normalize.R --input tmp/chr22.pclinc.gene_expr_rpkm.normalized.bed.gz --output tmp/chr22.pclinc.gene_expr_rpkm.normalized.bed
+Rscript normalize.R -i tmp/chr22.pclinc.gene_expr_rpkm.bed.gz -o tmp/chr22.pclinc.gene_expr_rpkm.normalized.bed
 ```
+
+___Task 6:___ Check that normalization worked!
+___Hint:___ Plot the distribution of the values in rows (genes) and columns (samples).
+
+```bash
+check.norm.R -i tmp/chr22.pclinc.gene_expr_rpkm.normalized.bed -o norm.plots.pdf
+```
+
 
 ### 1.3. Covariates
 ?PCA

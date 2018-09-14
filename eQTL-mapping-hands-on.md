@@ -118,7 +118,7 @@ check.norm.R -i tmp/chr22.pclinc.gene_expr_rpkm.normalized.bed -o norm.plots.pdf
 
 In eQTL mapping and other linear regression analyses, it is common to remove the effect of variables (either numerical or categorical) that are not of interest or that may be potential confounding factors, including them as covariates in the model. Usual covariates are gender, age, batch effects...
 
-___Task 7:___ Review the genotype and gene expression metadata to identify potential covariates for your analysis, generate a new metadata file with this information.
+___Task 7:___ Review the genotype and gene expression metadata to identify potential covariates for your analysis, and generate a new metadata file with this information.
 ___Hint:___ Maybe you find useful for this task this small oneliner:
 
 ```bash
@@ -127,14 +127,8 @@ head -1 <file> | awk 'BEGIN{FS=OFS="\t"}{for (i=1;i<=NF;i++) {print i, $i}}'
 # 2 <field2>
 # [...]
 
-# Define the variable fields with the indices of the potential covariate columns (e.g fields="1,2")
-# Sample id field should be always present
-fields=
+metadata.R -m1 -m2 -f pop, -o metadata.txt
 
-# Generate a new joint metadata file only with those columns
-# Make sure it has the same number of samples as your expression file!
-# Hint: remember duplicated entries in geuvadis metadata (paired end data) and count also the headers ;)
-join -j 1 -t $'\t' <(cut -f$fields raw_data/1000g/1000g.phase3_metadata.txt | sed '1d' | sort -k1,1) <( cut -f$fields raw_data/geuvadis/geuvadis.metadata.txt | sed '1d' | sort -k1,1 | uniq) > metadata.txt
 
 ```
 

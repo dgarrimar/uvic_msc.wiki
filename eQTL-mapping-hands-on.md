@@ -93,7 +93,9 @@ cat <(zcat raw_data/geuvadis/geuvadis.gene_expr_rpkm.tsv.gz | head -1 | sed "s/T
 The last step in gene expression pre-processing is gene expression normalization. We will also remove lowly expressed genes accross all the samples.
 
 ```bash
-# Run gene expression normalization, keep genes with more than 0.1 RPKM in 25% of the samples
+# Run gene expression normalization (quantile normalization + genes to normal distribution)
+# Filter out genes with less than 0.1 RPKM in 50% of the samples
+Rscript normalize.R --input tmp/chr22.pclinc.gene_expr_rpkm.normalized.bed.gz --output tmp/chr22.pclinc.gene_expr_rpkm.normalized.bed
 ```
 
 ### 1.3. Covariates

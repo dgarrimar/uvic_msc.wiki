@@ -119,7 +119,7 @@ check.norm.R -i tmp/chr22.pclinc.gene_expr_rpkm.normalized.bed -o norm.plots.pdf
 In eQTL mapping and other linear regression analyses, it is common to remove the effect of variables (either numerical or categorical) that are not of interest or that may be potential confounding factors, including them as covariates in the model. Usual covariates are gender, age, batch effects...
 
 ___Task 7:___ Review the genotype and gene expression metadata to identify potential covariates for your analysis, generate a new metadata file with this information.
-___Hint:___ Maybe you find useful for this task the small `AWK` script called `index`:
+___Hint:___ Maybe you find useful for this task this small oneliner:
 
 ```bash
 head -1 <file> | awk 'BEGIN{FS=OFS="\t"}{for (i=1;i<=NF;i++) {print i, $i}}'

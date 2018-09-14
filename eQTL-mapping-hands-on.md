@@ -100,18 +100,22 @@ The last step in gene expression pre-processing is gene expression normalization
 # Run gene expression normalization (quantile normalization + gene expression to normal distribution)
 # Filter out genes with less than 0.1 RPKM in 50% of the samples
 Rscript normalize.R -i tmp/chr22.pclinc.gene_expr_rpkm.bed.gz -o tmp/chr22.pclinc.gene_expr_rpkm.normalized.bed
+
+# Compress and index the final gene expression file
+gzip tmp/chr22.pclinc.gene_expr_rpkm.normalized.bed
+tabix -p bed tmp/chr22.pclinc.gene_expr_rpkm.normalized.bed.gz
+
 ```
 
 ___Task 6:___ Check that normalization worked!
-___Hint:___ Plot the distribution of the values in rows (genes) and columns (samples).
+___Hint:___ Plot the distribution of the values in rows (genes) and columns (samples). Compare the plots before and after normalization. What can you see? 
 
 ```bash
 check.norm.R -i tmp/chr22.pclinc.gene_expr_rpkm.normalized.bed -o norm.plots.pdf
 ```
 
+
 ### 1.3. Covariates
-?PCA
-?Learn covariates
 
 
 ### 1.2. _cis_ eQTL mapping (nominal pass)

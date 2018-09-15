@@ -31,7 +31,7 @@ Use the `nano` text editor to create a bash script named `run.sh`, where you are
 # [...]
 ```
 
-Once done, make sure that you can run `bash run.sh` to reproduce exactly all the steps!. Additionally, you can use the command `echo` to print messages in the screen.
+Once done, make sure that you can run `bash run.sh` to reproduce exactly all the steps!. Remember that you can use the command `echo` to print messages in the screen.
 
 ## 1. _cis_ eQTL mapping
 

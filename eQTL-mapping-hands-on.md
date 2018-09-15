@@ -13,6 +13,24 @@ The Docker Engine should be running. Remember to add `docker run -v $PWD:$PWD -w
 ### Working directory
 You will work within this [folder](../uvic/data/hands-on/eQTL/). You can simply clone my [_repo_]() on GitHub and move to it.
 
+### Your pipeline
+
+Use the `nano` text editor to create a bash script named `run.sh`, where you are going to store all the commands needed on each of the following tasks. Use `#` to add comments in the script explaining what each command does, or answering the corresponding questions:
+
+```shell
+## Author: Your Name
+## Date: DD/MM/YYYY
+## eQTL Hands-On
+
+## Task 1
+<command1>          # This command does [...] 
+                    # Answer to Q1: we need parameter --par 
+# [...]
+
+## Task 2
+# [...]
+```
+
 ## 1. _cis_ eQTL mapping
 
 ### 1.1. Input data and software

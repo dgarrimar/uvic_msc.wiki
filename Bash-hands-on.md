@@ -6,11 +6,13 @@ Use the `nano` text editor to create a bash script named `run.sh`, where you are
 ## Bash Hands-On
 
 ## Task 1
-cd /home/dgarrimar  # I go to my home directory 
-mkdir newFolder     # I create a new folder named 'newFolder'
+echo "Executing task 1"
+cd /home/dgarrimar        # I go to my home directory 
+mkdir newFolder           # I create a new folder named 'newFolder'
 # [...]
 
 ## Task 2
+echo "Executing task 2"
 # [...]
 
 ```

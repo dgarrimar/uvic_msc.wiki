@@ -15,7 +15,7 @@ mkdir newFolder     # I create a new folder named 'newFolder'
 
 ```
 
-Once done, make sure that you can run `bash run.sh` to reproduce exactly all the steps!. Additionally, you can use the command `echo` to print messages in the screen.
+Make sure that you can run `bash run.sh` to reproduce exactly all the commands. Remember that you can use the command `echo` to print messages in the screen.
 
 ## 1. Basic directory commands
 

@@ -118,8 +118,8 @@ check.norm.R -i tmp/chr22.pclinc.gene_expr_rpkm.normalized.bed -o norm.plots.pdf
 
 In eQTL mapping and other linear regression analyses, it is common to remove the effect of variables (either numerical or categorical) that are not of interest or that may be potential confounding factors, including them as covariates in the model. Usual covariates are gender, age, batch effects...
 
-___Task 7:___ Review the genotype and gene expression metadata to identify potential covariates for your analysis, and generate a new metadata file with this information.
-___Hint:___ Maybe you find useful for this task this small oneliner:
+___Task 7:___ Review the genotype and gene expression metadata to identify potential covariates for your analysis.
+___Hint:___ Maybe you find useful this small oneliner:
 
 ```bash
 head -1 <file> | awk 'BEGIN{FS=OFS="\t"}{for (i=1;i<=NF;i++) {print i, $i}}'
@@ -127,19 +127,52 @@ head -1 <file> | awk 'BEGIN{FS=OFS="\t"}{for (i=1;i<=NF;i++) {print i, $i}}'
 # 2 <field2>
 # [...]
 
-metadata.R -m1 -m2 -f pop, -o metadata.txt
-
-
 ```
 
-Principal Component Analysis (PCA) is a useful technique to visualize high-dimensional data (such as our gene expression or genotype matrices), and can help us to identify outlier samples or groups of samples with similar patterns of expression or related genotypes.
+Principal Component Analysis (PCA) is a useful technique to visualize high-dimensional data (such as our gene expression or genotype matrices), and can help us to identify outlier samples or groups of samples with similar patterns of expression or genotypes.
+
+___Task 8:___ Let's use the `pca` tool in `QTLtools` to obtain PCs of our expression and genotype data. What do the parameters employed mean? Which information does the output content?
+___Hint:___ Review [QTLtools documentation]()
 
 ```bash
+# Expression PCA
+QTLtools pca --bed tmp/chr22.pclinc.gene_expr_rpkm.normalized.bed.gz --scale --center --out expression 
 
+# Genotypes PCA
+QTLtools pca --vcf input/genotypes.chr22.vcf.gz --scale --center --maf 0.05 --distance 50000 --out genotypes.chr22 
 ``` 
 
+Now let's plot the first two PCs in each case:
 
-However, it may happen that the metadata does not give much information, or even that we do not have metadata at all! In this cases, it is usual to _infer_ hidden confounder factors.  
+```bash
+# Note the input should coincide with the output of QTLtools pca
+pcaPlot.R --input expression  
+pcaPlot.R --input genotypes.chr22 
+```
+
+You can color the samples by the different values of a field in the corresponding metadata. For example, let's plot the first two genotype PCs and color by the `super_pop` field. Try other combinations! With this information, which covariates seem more relevant to explain the variability in the data?
+
+```bash
+pcaPlot.R --prefix genotypes.chr22 --metadata raw_data/1000g/1000g.phase3_metadata.txt --color super_pop  --out genotypes.chr22.pca.pdf
+```
+
+We can also try to determine which fraction of the total variability in the expression data is explained by each potential covariate:
+
+```bash
+# Generate a common metadata with info about the population, gender and laboratory.
+join -j 1 -t $'\t' <(sort -k1,1 raw_data/1000g/1000g.phase3_metadata.txt) <(cut -f1,20 raw_data/geuvadis0/geuvadis.metadata.txt | sort -k1,1 | uniq) > tmp/metadata.txt
+
+# Recover names
+cat <( paste <(head -1 raw_data/1000g/1000g.phase3_metadata.txt) <(head -1 raw_data/geuvadis0/geuvadis.metadata.txt | cut -f20)) tmp/metadata.txt > tmp/tmp; mv tmp/tmp tmp/metadata.txt
+
+# Build a linear model and plot the contribution of each factor in the metadata to the total variability
+var_partition.R --expression tmp/chr22.pclinc.gene_expr_rpkm.normalized.bed.gz --metadata tmp/metadata.txt --out var_partition.pdf
+```
+
+___Task 8:___ Let's use the `pca` tool in `QTLtools` to obtain PCs of our expression and genotype data. What do the parameters employed mean? Which information does the output content?
+___Hint:___ Review [QTLtools documentation]()
+
+It may also happen that the metadata does not give us much information, or even that we do not have metadata at all! In these cases, it is usual to infer _hidden covariates_ ussing techniques such as [PEER]() or PCA itself.
 
 
 ### 1.2. _cis_ eQTL mapping (nominal pass)

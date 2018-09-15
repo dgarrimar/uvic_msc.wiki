@@ -10,8 +10,8 @@ Instructions are provided in the [Dockerfile]().
 ### Docker
 The Docker Engine should be running. Remember to add `docker run -v $PWD:$PWD -w $PWD dgarrimar/eqtlmapping <command>` before commands running software installed in the `dgarrimar/eqtlmapping` container. You can review the Docker [slides]() and [hands-on]() if you have any doubt.
 
-### Working directory
-You will work within this [dicrectory](../uvic/data/hands-on/eQTL/). You can simply clone [my GitHub _repo_]() and move to it. The directory contains a `bin` folder with the scripts you will need for your pipeline, an `input` folder for the unprocessed and processed input files, a `tmp` folder for intermediate files and a `result` folder for the plots and other result files. 
+### Your working directory
+You will work within this [dicectory](../uvic/data/hands-on/eQTL/). You can simply clone [my GitHub _repo_]() and move to it. The directory contains a `bin` folder with the scripts you will need for your pipeline, an `input` folder for the unprocessed and processed input files, a `tmp` folder for intermediate files and a `result` folder for the plots and other result files. 
 
 ### Your pipeline
 

@@ -153,27 +153,31 @@ pcaPlot.R --input genotypes.chr22
 You can color the samples by the different values of a field in the corresponding metadata. For example, let's plot the first two genotype PCs and color by the `super_pop` field. Try other combinations! With this information, which covariates seem more relevant to explain the variability in the data?
 
 ```bash
-pcaPlot.R --prefix genotypes.chr22 --metadata raw_data/1000g/1000g.phase3_metadata.txt --color super_pop  --out genotypes.chr22.pca.pdf
+pcaPlot.R --input genotypes.chr22 --metadata raw_data/1000g/1000g.phase3_metadata.txt --color super_pop  --out genotypes.chr22.pca.pdf
 ```
 
-We can also try to determine which fraction of the total variability in the expression data is explained by each potential covariate:
+We can also try to determine which fraction of the total variance in the expression data is explained by each potential covariate:
 
 ```bash
 # Generate a common metadata with info about the population, gender and laboratory.
 join -j 1 -t $'\t' <(sort -k1,1 raw_data/1000g/1000g.phase3_metadata.txt) <(cut -f1,20 raw_data/geuvadis0/geuvadis.metadata.txt | sort -k1,1 | uniq) > tmp/metadata.txt
 
-# Recover names
-cat <( paste <(head -1 raw_data/1000g/1000g.phase3_metadata.txt) <(head -1 raw_data/geuvadis0/geuvadis.metadata.txt | cut -f20)) tmp/metadata.txt > tmp/tmp; mv tmp/tmp tmp/metadata.txt
+# Set names for the new metadata
+sed -i '1s/^/sample\tpop\tsuper_pop\tgender\tlab\n/' tmp/metadata.txt
 
-# Build a linear model and plot the contribution of each factor in the metadata to the total variability
-var_partition.R --expression tmp/chr22.pclinc.gene_expr_rpkm.normalized.bed.gz --metadata tmp/metadata.txt --out var_partition.pdf
+# Build a linear model and plot the contribution of each factor in the metadata to the total variance
+var_partition.R -input tmp/chr22.pclinc.gene_expr_rpkm.normalized.bed.gz -m tmp/metadata.txt --formula "~ (1|gender) + (1|pop) + (1|lab)" -o varPar.pdf
 ```
-
-___Task 8:___ Let's use the `pca` tool in `QTLtools` to obtain PCs of our expression and genotype data. What do the parameters employed mean? Which information does the output content?
-___Hint:___ Review [QTLtools documentation]()
 
 It may also happen that the metadata does not give us much information, or even that we do not have metadata at all! In these cases, it is usual to infer _hidden covariates_ ussing techniques such as [PEER]() or PCA itself.
 
+___Task 9:___ Use [PEER]() to infer _hidden covariates_ from the expression matrix. How much variance do they explain?
+
+```bash
+peer.R -i tmp/chr22.pclinc.gene_expr_rpkm.normalized.bed.gz -p 10 -o peer.tsv
+
+var_partition.R -i tmp/chr22.pclinc.gene_expr_rpkm.normalized.bed.gz -m <(paste peer.tsv tmp/metadata.txt) -f "~ PEER1 + PEER2 + PEER3 + PEER4 + PEER5" -o vp.peer.pdf
+```
 
 ### 1.2. _cis_ eQTL mapping (nominal pass)
 Let's run a _nominal_ pass. The command below performs, for each phenotype (i.e. gene expression), linear regressions between it and the genotypes of the variants in a window of 1Mb around the TSS. 

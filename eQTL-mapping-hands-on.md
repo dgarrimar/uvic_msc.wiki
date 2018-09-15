@@ -11,11 +11,11 @@ Instructions are provided in the [Dockerfile]().
 The Docker Engine should be running. Remember to add `docker run -v $PWD:$PWD -w $PWD dgarrimar/eqtlmapping <command>` before commands running software installed in the `dgarrimar/eqtlmapping` container. You can review the Docker [slides]() and [hands-on]() if you have any doubt.
 
 ### Working directory
-You will work within this [folder](../uvic/data/hands-on/eQTL/). You can simply clone my [_repo_]() on GitHub and move to it.
+You will work within this [dicrectory](../uvic/data/hands-on/eQTL/). You can simply clone [my GitHub _repo_]() and move to it. The directory contains a `bin` folder with the scripts you will need for your pipeline, an `input` folder for the unprocessed and processed input files, a `tmp` folder for intermediate files and a `result` folder for the plots and other result files. 
 
 ### Your pipeline
 
-Use the `nano` text editor to create a bash script named `run.sh`, where you are going to store all the commands needed on each of the following tasks. Use `#` to add comments in the script explaining what each command does, or answering the corresponding questions:
+Use the `nano` text editor to create a bash script named `run.sh`, where you are going to store all the commands needed in your pipeline. Use `#` to add comments in the script explaining what each command does and to answer the corresponding questions. Remember that you can use the command `echo` to print messages in the screen.
 
 ```shell
 ## Author: Your Name
@@ -23,15 +23,19 @@ Use the `nano` text editor to create a bash script named `run.sh`, where you are
 ## eQTL Hands-On
 
 ## Task 1
-<command1>          # This command does [...] 
-                    # Answer to Q1: we need parameter --par 
+
+echo "Running command1 to do X"
+
+<command1>          # This command does X 
+                    # Answer to Q1: we need to set the option --opt 
+echo -e "\tdone!"
+
 # [...]
 
-## Task 2
-# [...]
 ```
 
-Once done, make sure that you can run `bash run.sh` to reproduce exactly all the steps!. Remember that you can use the command `echo` to print messages in the screen.
+Once done, make sure that you can run `bash run.sh` to reproduce exactly all your commands.
+
 
 ## 1. _cis_ eQTL mapping
 

@@ -10,6 +10,9 @@ Instructions are provided in the [Dockerfile]().
 ### Docker
 The Docker Engine should be running. Remember to add `docker run -v $PWD:$PWD -w $PWD dgarrimar/eqtlmapping <command>` before commands running software installed in the `dgarrimar/eqtlmapping` container. You can review the Docker [slides]() and [hands-on]() if you have any doubt.
 
+### Working directory
+You will work within this [folder](../uvic/data/hands-on/eQTL/). You can simply clone my [_repo_]() on GitHub and move to it.
+
 ## 1. _cis_ eQTL mapping
 
 ### 1.1. Input data and software
@@ -163,7 +166,7 @@ We can also try to determine which fraction of the total variance in the express
 join -j 1 -t $'\t' <(sort -k1,1 raw_data/1000g/1000g.phase3_metadata.txt) <(cut -f1,20 raw_data/geuvadis0/geuvadis.metadata.txt | sort -k1,1 | uniq) > tmp/metadata.txt
 
 # Set names for the new metadata
-sed -i '1s/^/sample\tpop\tsuper_pop\tgender\tlab\n/' tmp/metadata.txt
+sed -i '1s/^/sampleID\tpop\tsuper_pop\tgender\tlab\n/' tmp/metadata.txt
 
 # Build a linear model and plot the contribution of each factor in the metadata to the total variance
 var_partition.R -input tmp/chr22.pclinc.gene_expr_rpkm.normalized.bed.gz -m tmp/metadata.txt --formula "~ (1|gender) + (1|pop) + (1|lab)" -o varPar.pdf
@@ -177,6 +180,13 @@ ___Task 9:___ Use [PEER]() to infer _hidden covariates_ from the expression matr
 peer.R -i tmp/chr22.pclinc.gene_expr_rpkm.normalized.bed.gz -p 10 -o peer.tsv
 
 var_partition.R -i tmp/chr22.pclinc.gene_expr_rpkm.normalized.bed.gz -m <(paste peer.tsv tmp/metadata.txt) -f "~ PEER1 + PEER2 + PEER3 + PEER4 + PEER5" -o vp.peer.pdf
+```
+
+Finally generate a covariate file in the format required by [QTLtools]().
+
+```bash
+join -j 1 -t $'\t' tmp/metadata.txt peer.tsv  | Rscript -e 'write.table(t(read.table(file("stdin", open = "r", blocking = T), h = F)), file = "covariates.tsv", quote = F, sep = "\t", col.names = F, row.names = F)'
+gzip covariates.tsv
 ```
 
 ### 1.2. _cis_ eQTL mapping (nominal pass)

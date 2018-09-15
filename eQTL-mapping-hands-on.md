@@ -139,7 +139,7 @@ ___Hint:___ Review [QTLtools documentation]()
 QTLtools pca --bed tmp/chr22.pclinc.gene_expr_rpkm.normalized.bed.gz --scale --center --out expression 
 
 # Genotypes PCA
-QTLtools pca --vcf input/genotypes.chr22.vcf.gz --scale --center --maf 0.05 --distance 50000 --out genotypes.chr22 
+QTLtools pca --vcf input_data/genotypes.chr22.vcf.gz --scale --center --maf 0.05 --distance 50000 --out genotypes.chr22 
 ``` 
 
 Now let's plot the first two PCs in each case:

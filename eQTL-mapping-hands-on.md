@@ -47,11 +47,11 @@ ___Task 1:___ Have a look to our [input data](../uvic/data/hands-on/eQTL/raw_dat
 
 ### 1.2. Input data preprocessing
 
-We need to modify the input files to select genes and variants of interest, perform data transformations (e.g. gene expression normalization) and adapt them to the [format required by QTLtools](https://qtltools.github.io/qtltools/pages/input_files.html)
+We need to modify the input files to select genes and variants of interest, perform data transformations (e.g. gene expression normalization) and adapt them to the [format required by QTLtools](https://qtltools.github.io/qtltools/pages/input_files.html).
 
 First, let's _prepare_ the genotype file!
 
-___Task 2:___ Subset the input `VCF` file, keeping only __biallelic__ SNPs and _indels_ with __MAF &ge; 0.05__ and those sample IDs for which we have both expression and genotype data data. ___Q1:___ Which do the `bcftools` options mean? ___Q2:___ How many variants do you get? ___Q3:___ How many samples?
+___Task 2:___ Subset the input `VCF` file, keeping only __biallelic__ SNPs and _indels_ with __MAF &ge; 0.05__ and those sample IDs for which we have both expression and genotype data data. ___Q1:___ Which do the `bcftools` options mean? ___Q2:___ How many variants do you get? ___Q3:___ How many samples do we have before and after subsetting?
 ___Hint:___ The genotype file contains information from many samples, but only a subset of them has gene expression data in the GEUVADIS project. Note also that the metadata contains duplicated sample IDs, as gene expression in GEUVADIS is calculated from paired-end RNA-Seq data.
 
 ```bash

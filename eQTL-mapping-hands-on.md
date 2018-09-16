@@ -88,7 +88,7 @@ zcat input/unprocessed/gencode/gencode.annotation.gtf.gz | grep "gene_type \"pro
 
 ```
 
-Note that we -implicitly- have the information that we wanted. ___Q5:___ But how to get the TSS position and the gene lengths from it? ___Q6:___ to which BED coordinates would correspond the GTF coordinates `chr1 10 20`? Why? ___Q7:___ Why do we need to use `tmpfile` below? ___Hint___ Let's consider the TSS as the first base of the gene (5' -> 3'). Note BED positions are 0-indexed, with non-inclusive end. 
+Note that we _implicitly_ have the information that we wanted. ___Q5:___ But how to get the TSS position and the gene lengths from it? ___Q6:___ to which BED coordinates would correspond the GTF coordinates `chr1 10 20`? Why? ___Q7:___ Why do we need to use `tmpfile` below? ___Hint___ Let's consider the TSS as the first base of the gene (5' -> 3'). Note BED positions are 0-indexed, with non-inclusive end. 
 
 ```bash
 # Compute gene lengths 
@@ -114,7 +114,7 @@ join -1 4 -2 1 -t $'\t' <(sort -k4,4 tmp/gencode.annotation.bed) <(zcat input/un
 # Subset chr22 (same as the VCF file)
 awk '$2==22' tmp/joint.tsv > tmp/joint.chr22.tsv
 
-# Recover the column order, sort rows by chr and start position
+# Recover the column order, sort rows by chr and start position *
 paste <(awk 'BEGIN{OFS="\t"}{print $2,$3,$4,$1,$5,$6}' tmp/joint.chr22.tsv) <(cut -f1-6 --complement tmp/joint.chr22.tsv) | sort -k1,1V -k2,2n > tmp/joint.chr22.bed
 
 # Recover the header
@@ -126,26 +126,27 @@ The last step in gene expression pre-processing is gene expression normalization
 ```bash
 # Run gene expression normalization (quantile normalization + gene expression to normal distribution)
 # Filter out genes with less than 0.1 RPKM in 50% of the samples
-Rscript normalize.R -i tmp/genes.chr22.rpkm.bed -o tmp/chr22.pclinc.gene_expr_rpkm.normalized.bed
+normalize.R -i tmp/genes.chr22.rpkm.bed -o tmp/genes.chr22.norm.bed
 
 # Compress and index the final gene expression file
-gzip tmp/chr22.pclinc.gene_expr_rpkm.normalized.bed
-tabix -p bed tmp/chr22.pclinc.gene_expr_rpkm.normalized.bed.gz
+bgzip tmp/genes.chr22.norm.bed
+tabix -p bed tmp/genes.chr22.norm.bed.gz
+mv tmp/genes.chr22.norm.bed.gz* input/processed
 
 ```
 
-___Task 6:___ Check that normalization worked!
-___Hint:___ Plot the distribution of the values in rows (genes) and columns (samples). Compare the plots before and after normalization. Q1: What can you see? 
+___Task 5:___ Check that normalization worked!
+___Hint:___ Plot the distribution of the values in rows (genes) and columns (samples). Compare the plots before and after normalization. ___Q1:___ What can you see? 
 
 ```bash
-check.norm.R -i tmp/chr22.pclinc.gene_expr_rpkm.normalized.bed -o norm.plots.pdf
+check.norm.R -i input/processed/genes.chr22.norm.bed.gz -o result/plots/check.norm.pdf
 ```
 
 ### 1.3. Covariates
 
 In eQTL mapping and other linear regression analyses, it is common to remove the effect of variables (either numerical or categorical) that are not of interest or that may be potential confounding factors, including them as covariates in the model. Usual covariates are gender, age, batch effects...
 
-___Task 7:___ Review the genotype and gene expression metadata to identify potential covariates for your analysis.
+___Task 6:___ Review the genotype and gene expression metadata to identify potential covariates for your analysis. ___Q1:___ Which ones would you select?
 ___Hint:___ Maybe you find useful this small oneliner:
 
 ```bash
@@ -158,52 +159,58 @@ head -1 <file> | awk 'BEGIN{FS=OFS="\t"}{for (i=1;i<=NF;i++) {print i, $i}}'
 
 Principal Component Analysis (PCA) is a useful technique to visualize high-dimensional data (such as our gene expression or genotype matrices), and can help us to identify outlier samples or groups of samples with similar patterns of expression or genotypes.
 
-___Task 8:___ Let's use the `pca` tool in `QTLtools` to obtain PCs of our expression and genotype data. What do the parameters employed mean? Which information does the output content?
-___Hint:___ Review [QTLtools documentation]()
+___Task 7:___ Let's use the `pca` tool in `QTLtools` to obtain PCs of our expression and genotype data. ___Q1:___ What do the parameters employed mean? ___Q2:___ Which information contain the output files?
+___Hint:___ Review [QTLtools documentation](https://qtltools.github.io/qtltools/)
 
 ```bash
 # Expression PCA
-QTLtools pca --bed tmp/chr22.pclinc.gene_expr_rpkm.normalized.bed.gz --scale --center --out expression 
+QTLtools pca --bed input/processed/genes.chr22.norm.bed.gz --scale --center --out result/expression 
 
 # Genotypes PCA
-QTLtools pca --vcf input_data/genotypes.chr22.vcf.gz --scale --center --maf 0.05 --distance 50000 --out genotypes.chr22 
+QTLtools pca --vcf input/processed/genotypes.chr22.vcf.gz --scale --center --maf 0.05 --distance 50000 --out result/genotypes
 ``` 
 
 Now let's plot the first two PCs in each case:
 
 ```bash
 # Note the input should coincide with the output of QTLtools pca
-pcaPlot.R --input expression  
-pcaPlot.R --input genotypes.chr22 
+pcaPlot.R -i result/expression -o result/plots/expression.pca.pdf
+pcaPlot.R -i result/genotypes -o result/plots/genotypes.pca.pdf
 ```
 
-You can color the samples by the different values of a field in the corresponding metadata. For example, let's plot the first two genotype PCs and color by the `super_pop` field. Try other combinations! With this information, which covariates seem more relevant to explain the variability in the data?
+___Q3:___ What can you notice in the plots?
+
+You can color the samples by the different values of a field in the corresponding metadata. For example, let's plot the first two genotype PCs and color by the `super_pop` field. Try other combinations! ___Q4:___ With this information, which covariates seem more relevant to explain the variability in the data?
 
 ```bash
-pcaPlot.R --input genotypes.chr22 --metadata raw_data/1000g/1000g.phase3_metadata.txt --color super_pop  --out genotypes.chr22.pca.pdf
+pcaPlot.R -i result/genotypes --metadata input/unprocessed/1000g/1000g.phase3_metadata.txt --color super_pop --out result/plots/genotypes.pca.super_pop.pdf
 ```
 
 We can also try to determine which fraction of the total variance in the expression data is explained by each potential covariate:
 
 ```bash
 # Generate a common metadata with info about the population, gender and laboratory.
-join -j 1 -t $'\t' <(sort -k1,1 raw_data/1000g/1000g.phase3_metadata.txt) <(cut -f1,20 raw_data/geuvadis0/geuvadis.metadata.txt | sort -k1,1 | uniq) > tmp/metadata.txt
+join -j 1 -t $'\t' <(sort -k1,1 input/unprocessed/1000g/1000g.phase3_metadata.txt) <(cut -f1,20 input/unprocessed/geuvadis/geuvadis.metadata.txt | sort -k1,1 | uniq) > tmp/metadata.txt
 
 # Set names for the new metadata
 sed -i '1s/^/sampleID\tpop\tsuper_pop\tgender\tlab\n/' tmp/metadata.txt
 
 # Build a linear model and plot the contribution of each factor in the metadata to the total variance
-var_partition.R -input tmp/chr22.pclinc.gene_expr_rpkm.normalized.bed.gz -m tmp/metadata.txt --formula "~ (1|gender) + (1|pop) + (1|lab)" -o varPar.pdf
+var_partition.R -i input/processed/genes.chr22.norm.bed.gz -m tmp/metadata.txt --formula "~ (1|gender) + (1|pop) + (1|lab)" -o result/plots/vp.pdf
 ```
+
+___Q5:___ Which are factors that explain more variance?
 
 It may also happen that the metadata does not give us much information, or even that we do not have metadata at all! In these cases, it is usual to infer _hidden covariates_ ussing techniques such as [PEER]() or PCA itself.
 
-___Task 9:___ Use [PEER]() to infer _hidden covariates_ from the expression matrix. How much variance do they explain?
+___Task 8:___ Use [PEER]() to infer _hidden covariates_ from the expression matrix. ___Q1:___ How much variance do they explain?
 
 ```bash
-peer.R -i tmp/chr22.pclinc.gene_expr_rpkm.normalized.bed.gz -p 10 -o peer.tsv
+# Compute 10 PEER factors
+peer.R -i input/processed/genes.chr22.norm.bed.gz -p 10 -o tmp/peer.tsv
 
-var_partition.R -i tmp/chr22.pclinc.gene_expr_rpkm.normalized.bed.gz -m <(paste peer.tsv tmp/metadata.txt) -f "~ PEER1 + PEER2 + PEER3 + PEER4 + PEER5" -o vp.peer.pdf
+# Check how much variance do the first 5 PEER explain in comparison with the known factors
+var_partition.R -i input/processed/genes.chr22.norm.bed.gz -m <(paste tmp/peer.tsv tmp/metadata.txt) -f "~ (1|pop) + (1|lab) + PEER1 + PEER2 + PEER3 + PEER4 + PEER5" -o result/plots/vp.peer.pdf
 ```
 
 Finally generate a covariate file in the format required by [QTLtools]().

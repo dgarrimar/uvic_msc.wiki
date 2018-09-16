@@ -22,7 +22,7 @@ Use the `nano` text editor to create a bash script named `run.sh`, where you are
 
 echo "Running command1 to do X"
 
-<command1>          # This command does X 
+command1            # This command does X 
                     # Answer to Q1: we need to set the option --opt 
 echo -e "\tdone!"
 
@@ -47,16 +47,19 @@ We need to modify the input files to select genes and variants of interest, perf
 
 First, let's _prepare_ the genotype file!
 
-___Task 2:___ Subset the input `VCF` file, keeping only __biallelic__ SNPs and _indels_ with __MAF &ge; 0.05__ and those sample IDs for which we have both expression and genotype data data. ___Q1:___ Which do the `bcftools` options mean? ___Q2:___ How many variants do you get? ___Q3:___ How many samples do we have before and after subsetting?
+___Task 2:___ Subset the input `VCF` file, keeping only __biallelic__ SNPs and _indels_ with __MAF &ge; 0.05__ and those sample IDs for which we have both expression and genotype data data. Also, discard those variants with less than 10 individuals per genotype group. ___Q1:___ Which do the `bcftools` options mean? ___Q2:___ How many variants do you get? ___Q3:___ How many samples do we have before and after subsetting?
 ___Hint:___ The genotype file contains information from many samples, but only a subset of them has gene expression data in the GEUVADIS project. Note also that the metadata contains duplicated sample IDs, as gene expression in GEUVADIS is calculated from paired-end RNA-Seq data.
 
-```bash
+```shell
  
 # Get GEUVADIS samples from the metadata
 cut -f1 input/unprocessed/geuvadis/geuvadis.metadata.txt | sed '1d' | sort | uniq > tmp/geuvadis.samples.txt 
 
 # Subset the VCF (common samples, biallelic SNPs and indels, MAF >= 0.05)
-bcftools view -v snps,indels -m 2 -M 2 -q 0.05:minor -S tmp/geuvadis.samples.txt -Oz -o input/processed/genotypes.chr22.vcf.gz input/unprocessed/1000g/ALL.chr22.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz
+bcftools view -v snps,indels -m 2 -M 2 -q 0.05:minor -S tmp/geuvadis.samples.txt -Oz -o tmp/genotypes.chr22.vcf.gz input/unprocessed/1000g/ALL.chr22.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz
+
+# Subset the VCF so that there are at least 10 individuals per genotype group
+filter.genotype.py -t 10 -g <(zcat input/processed/genotypes.chr22.vcf.gz) | gzip > tmpfile; mv tmpfile input/processed/genotypes.chr22.vcf.gz
 
 # Index the VCF
 tabix -p vcf input/processed/genotypes.chr22.vcf.gz
@@ -68,7 +71,7 @@ Now let's parse the GEUVADIS gene expression file to include the fields required
 ___Task 3:___ Use [GENCODE]() human gene annotation to obtain the information above. ___Q1:___ Which version of GENCODE is GEUVADIS using? ___Q2:___ To which genome assembly does this annotation correspond? ___Q3:___ How many protein coding genes are annotated in this version?
 ___Hint:___ Check GEUVADIS [paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3918453/pdf/nihms512974.pdf). To run the scripts in `bin` without the need of `bash script.sh` or `./bin/script.sh` add them to the `PATH` environment variable. Q4: Which command do you use to do this?
 
-```bash
+```shell
 # Set the variable `release` to the version of GENCODE used in GEUVADIS (e.g. `release=99`) and download the corresponding GENCODE annotation
 release=
 wget ftp://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_$release/gencode.v$release.annotation.gtf.gz
@@ -86,7 +89,7 @@ zcat input/unprocessed/gencode/gencode.annotation.gtf.gz | grep "gene_type \"pro
 
 Note that we _implicitly_ have the information that we wanted. ___Q5:___ But how to get the TSS position and the gene lengths from it? ___Q6:___ to which BED coordinates would correspond the GTF coordinates `chr1 10 20`? Why? ___Q7:___ Why do we need to use `tmpfile` below? ___Hint___ Let's consider the TSS as the first base of the gene (5' -> 3'). Note BED positions are 0-indexed, with non-inclusive end. 
 
-```bash
+```shell
 # Compute gene lengths 
 awk 'BEGIN{OFS="\t"}{print $1,$2,$3,$4,$3-$2,$6}' tmp/gencode.annotation.bed > tmpfile; mv tmpfile tmp/gencode.annotation.bed
 
@@ -102,7 +105,7 @@ Almost there! But we still need to add the expression value on each sample to ma
 ___Task 4:___ Obtain the gene expression file in the format required by `QTLtools`
 ___Hint___ Remember that the gene expression file contains data for all genes in the annotation, while the BED file that you just created only contains PC and lincRNA.
 
-```bash
+```shell
 # Join the bed file with the expression file
 # (Both files should be ordered by gene ID. Column order and header are lost in the output file)
 join -1 4 -2 1 -t $'\t' <(sort -k4,4 tmp/gencode.annotation.bed) <(zcat input/unprocessed/geuvadis/geuvadis.gene_expr_rpkm.tsv.gz | sort -k1,1) > tmp/joint.tsv
@@ -119,7 +122,7 @@ cat <(zcat input/unprocessed/geuvadis/geuvadis.gene_expr_rpkm.tsv.gz | head -1 |
 
 The last step in gene expression pre-processing is gene expression normalization. We will also remove lowly expressed genes accross all the samples. Q1: Why do we need gene expression to be normal? Q2: How would you check that quantile normalization worked? Q3: and that gene expression of a gene follows a normal distribution? 
 
-```bash
+```shell
 # Run gene expression normalization (quantile normalization + gene expression to normal distribution)
 # Filter out genes with less than 0.1 RPKM in 50% of the samples
 normalize.R -i tmp/genes.chr22.rpkm.bed -o tmp/genes.chr22.norm.bed
@@ -134,7 +137,7 @@ mv tmp/genes.chr22.norm.bed.gz* input/processed
 ___Task 5:___ Check that normalization worked!
 ___Hint:___ Plot the distribution of the values in rows (genes) and columns (samples). Compare the plots before and after normalization. ___Q1:___ What can you see? 
 
-```bash
+```shell
 check.norm.R -i input/processed/genes.chr22.norm.bed.gz -o result/plots/check.norm.pdf
 ```
 
@@ -145,7 +148,7 @@ In eQTL mapping and other linear regression analyses, it is common to remove the
 ___Task 6:___ Review the genotype and gene expression metadata to identify potential covariates for your analysis. ___Q1:___ Which ones would you select?
 ___Hint:___ Maybe you find useful this small oneliner:
 
-```bash
+```
 head -1 <file> | awk 'BEGIN{FS=OFS="\t"}{for (i=1;i<=NF;i++) {print i, $i}}'
 # 1 <field1>
 # 2 <field2>
@@ -158,7 +161,7 @@ Principal Component Analysis (PCA) is a useful technique to visualize high-dimen
 ___Task 7:___ Let's use the `pca` tool in `QTLtools` to obtain PCs of our expression and genotype data. ___Q1:___ What do the parameters employed mean? ___Q2:___ Which information contain the output files?
 ___Hint:___ Review [QTLtools documentation](https://qtltools.github.io/qtltools/)
 
-```bash
+```shell
 # Expression PCA
 QTLtools pca --bed input/processed/genes.chr22.norm.bed.gz --scale --center --out result/expression 
 
@@ -168,7 +171,7 @@ QTLtools pca --vcf input/processed/genotypes.chr22.vcf.gz --scale --center --maf
 
 Now let's plot the first two PCs in each case:
 
-```bash
+```shell
 # Note the input should coincide with the output of QTLtools pca
 pcaPlot.R -i result/expression -o result/plots/expression.pca.pdf
 pcaPlot.R -i result/genotypes -o result/plots/genotypes.pca.pdf
@@ -178,13 +181,13 @@ ___Q3:___ What can you notice in the plots?
 
 You can color the samples by the different values of a field in the corresponding metadata. For example, let's plot the first two genotype PCs and color by the `super_pop` field. Try other combinations! ___Q4:___ With this information, which covariates seem more relevant to explain the variability in the data?
 
-```bash
+```shell
 pcaPlot.R -i result/genotypes --metadata input/unprocessed/1000g/1000g.phase3_metadata.txt --color super_pop --out result/plots/genotypes.pca.super_pop.pdf
 ```
 
 We can also try to determine which fraction of the total variance in the expression data is explained by each potential covariate:
 
-```bash
+```shell
 # Generate a common metadata with info about the population, gender and laboratory.
 join -j 1 -t $'\t' <(sort -k1,1 input/unprocessed/1000g/1000g.phase3_metadata.txt) <(cut -f1,20 input/unprocessed/geuvadis/geuvadis.metadata.txt | sort -k1,1 | uniq) > tmp/metadata.txt
 
@@ -201,7 +204,7 @@ It may also happen that the metadata does not give us much information, or even 
 
 ___Task 8:___ Use [PEER]() to infer _hidden covariates_ from the expression matrix. ___Q1:___ How much variance do they explain?
 
-```bash
+```shell
 # Compute 10 PEER factors
 peer.R -i input/processed/genes.chr22.norm.bed.gz -p 10 -o tmp/peer.tsv
 
@@ -211,7 +214,7 @@ var_partition.R -i input/processed/genes.chr22.norm.bed.gz -m <(paste tmp/peer.t
 
 Finally generate a covariate file in the format required by [QTLtools](https://qtltools.github.io/qtltools/).
 
-```bash
+```shell
 # 'Rscript -e' is just a trick to run an R script without opening an interactive R session in the console. ;)
 join -j 1 -t $'\t' tmp/metadata.txt tmp/peer.tsv  | Rscript -e 'write.table(t(read.table(file("stdin", open = "r", blocking = T), h = F)), file = "input/processed/covariates.tsv", quote = F, sep = "\t", col.names = F, row.names = F)'
 
@@ -223,7 +226,7 @@ gzip input/processed/covariates.tsv
 ### 1.2. _cis_ eQTL mapping (nominal pass)
 Now we are ready to map expression QTLs! Let's run a _nominal_ pass. The command below performs, for each phenotype (i.e. gene expression), linear regressions between it and the genotypes of the variants in a window of 1Mb around the TSS. 
 
-```bash
+```shell
 QTLtools cis --vcf input/processed/genotypes.chr22.vcf.gz --bed input/processed/genes.chr22.norm.bed.gz --cov input/processed/covariates.tsv.gz --nominal 0.01 --out result/nominals.txt
 ```
 
@@ -231,20 +234,20 @@ ___Task 9:___ Run a nominal pass reporting all _p_-values in (0,1] and check the
 
 Have a look at the _p_-value distribution. ___Q2:___ What do you observe?
 
-```bash
+```shell
 pvdist.R -i result/nominals.txt --col 12 -o result/plots/pvdist.pdf
 ```
 
 Calculate LD between a pair of variants with exactly the same _p_-value and effect size using [PLINK](https://www.cog-genomics.org/plink2). ___Q3:___ Which SNPs did you select? What do you observe?
 
-```bash
+```shell
 plink --ld <snp_id1> <snp_id2> --vcf input/processed/genotypes.chr22.vcf.gz --out tmp/ld2
 ```
 
 ### 1.3. _cis_ eQTL mapping (permutation pass)
 Let's run now a _permutation_ pass. The command below performs 1000 permutations of the phenotypes and carries out linear regressions on the permuted data analogously to the nominal pass. The distribution of permuted _p_-values for each phenotype would be used to correct nominal _p_-values (review our [slides]()).
 
-```bash
+```shell
 QTLtools cis --vcf input/processed/genotypes.chr22.vcf.gz --bed input/processed/genes.chr22.norm.bed.gz --cov input/processed/covariates.tsv.gz --permute 1000 --out result/permutations.txt
 ```
 ___Task 10:___ Run a permutation pass and check the output file `permutation.txt`. Have a look at [QTLtools documentation](https://qtltools.github.io/qtltools/) for a detailed description of the output format.
@@ -255,7 +258,7 @@ for j in $(seq 1 16); do
 done | xargs -P4 -n14 QTLtools
 cat result/permutations_*.txt > result/permutations.txt; rm result/permutations_*.txt 
 ```
-Check that the beta approximation _p_-values look like the permutation _p_-values in R. First open R typing `R`.
+Check that the beta approximation _p_-values look like the permutation _p_-values in R. First open R by typing (guess what!) `R`,
 
 ```
 R
@@ -295,20 +298,22 @@ quit("no")                                                                      
 ### 1.4. Multiple testing correction
 In eQTL mapping i) multiple genetic variants are tested per per phenotype, and ii) multiple phenotypes are tested genome-wide. We will use phenotype permutations to correct for the former, and FDR to correct for the latter (review our [slides]()).
 
-___Task 11:___ Use the script ``mtc.R`` to perform multiple testing correction through different methods: i) Bonferroni on all tests, ii) FDR on all tests, iii) permutation + FDR. Set _&alpha;_ to 0.05 (default). How many significant eQTLs do we find in each case in comparison with the nominal pass? 
-___Hint:___  Run ``Rscript mtc.R --help``. Note the output file now has a header, and ``\t`` as column separator. 
+___Task 11:___ Use the script `mtc.R` to perform multiple testing correction through different methods: i) Bonferroni on all tests, ii) FDR on all tests, iii) permutation + FDR. Set _&alpha;_ to 0.05 (default). ___Q1:___ How many significant eQTLs do we find in each case in comparison with the nominal pass? 
+___Hint:___  Run `Rscript mtc.R --help`. Note the output file now has a header, and `\t` as column separator. 
 
-```bash
-Rscript mtc.R -n <nominal pass output> -p <permutation pass output> --method <method> --alpha <alpha> --out <output file> 
 ```
+mtc.R -n <nominal pass output> -p <permutation pass output> --method <method> --alpha <alpha> --out <output file> 
+```
+Store i) and ii) results in `tmp`. Store iii) results in `results/eqtls.tsv`.
 
-___Task 4:___ Now have a look at your results! Use ``eQTLviewer.R`` to make a plot for the top 10 eQTLs
-```bash
-Rscript eQTLviewer.R -i <(head -n 10 <mtc output>) -g <genotype VCF> -expression <expression BED> -o <output>
+___Task 12:___ Now have a look at your results! Use ``eQTLviewer.R`` to make a plot for the top 10 eQTLs
+
+```
+eQTLviewer.R -i <(head -n 10 result/eqtls.tsv) -g input/processed/genotypes.chr22.vcf.gz -e input/processed/genes.chr22.norm.bed.gz -o result/plots/eQTLs_head.pdf --verbose
 ```
 
 ## 4. eQTL functional analysis
-Once we have a set of significant eQTLs, our goal is to study their functional characteristics. Are 
+Once we have a set of significant eQTLs, our goal is to study their functional characteristics. 
 
 ___Task 4:___ Use the [Ensembl Regulatory Build](http://grch37.ensembl.org/info/genome/funcgen/regulatory_build.html) to assess the enrichment of eQTLs in annotated functional features. (density?) Compare with non-eQTLs.
 
@@ -331,7 +336,7 @@ done > ERB.collapsed.bed
 ```
 
 Prepare input files
-```bash
+```
 sed '1d' <mtc output> | awk '{if($14 == 1){print $9, $10-1, $10, $8, $1, "+"}}' > eqtl.bed
 sed '1d' <mtc output> | awk '{print $2, $3-1, $3, $1, ".", $5}' | sort | uniq > phenotypes.bed
 ```

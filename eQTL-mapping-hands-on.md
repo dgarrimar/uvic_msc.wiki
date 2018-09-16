@@ -110,7 +110,7 @@ join -1 4 -2 1 -t $'\t' <(sort -k4,4 tmp/gencode.annotation.bed) <(zcat input/un
 # Subset chr22 (same as the VCF file)
 awk '$2==22' tmp/joint.tsv > tmp/joint.chr22.tsv
 
-# Recover the column order, sort rows by chr and start position *
+# Recover the column order, sort rows by chr and start position (this command may not work within the docker container for WSL users)
 paste <(awk 'BEGIN{OFS="\t"}{print $2,$3,$4,$1,$5,$6}' tmp/joint.chr22.tsv) <(cut -f1-6 --complement tmp/joint.chr22.tsv) | sort -k1,1V -k2,2n > tmp/joint.chr22.bed
 
 # Recover the header
@@ -247,7 +247,7 @@ Let's run now a _permutation_ pass. The command below performs 1000 permutations
 ```bash
 QTLtools cis --vcf input/processed/genotypes.chr22.vcf.gz --bed input/processed/genes.chr22.norm.bed.gz --cov input/processed/covariates.tsv.gz --permute 1000 --out result/permutations.txt
 ```
-___Task 2:___ Run a permutation pass and check the output file `permutation.txt`. Have a look at [QTLtools documentation](https://qtltools.github.io/qtltools/) for a detailed description of the output format.
+___Task 10:___ Run a permutation pass and check the output file `permutation.txt`. Have a look at [QTLtools documentation](https://qtltools.github.io/qtltools/) for a detailed description of the output format.
 ___Hint:___ This can be done faster using a 4 threads:
 ```bash
 for j in $(seq 1 16); do
@@ -266,7 +266,7 @@ Rscript -e 'p <- read.table("result/permutations.txt"); plot(-log10(p[, 18]), -l
 ### 1.4. Multiple testing correction
 In eQTL mapping i) multiple genetic variants are tested per per phenotype, and ii) multiple phenotypes are tested genome-wide. We will use phenotype permutations to correct for the former, and FDR to correct for the latter (review our [slides]()).
 
-___Task 3:___ Use the script ``mtc.R`` to perform multiple testing correction through different methods: i) Bonferroni on all tests, ii) FDR on all tests, iii) permutation + FDR. Set _&alpha;_ to 0.05 (default). How many significant eQTLs do we find in each case in comparison with the nominal pass? 
+___Task 11:___ Use the script ``mtc.R`` to perform multiple testing correction through different methods: i) Bonferroni on all tests, ii) FDR on all tests, iii) permutation + FDR. Set _&alpha;_ to 0.05 (default). How many significant eQTLs do we find in each case in comparison with the nominal pass? 
 ___Hint:___  Run ``Rscript mtc.R --help``. Note the output file now has a header, and ``\t`` as column separator. 
 
 ```bash

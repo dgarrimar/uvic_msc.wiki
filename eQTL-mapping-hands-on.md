@@ -51,7 +51,7 @@ We need to modify the input files to select genes and variants of interest, perf
 
 First, let's _prepare_ the genotype file!
 
-___Task 2:___ Subset the input `VCF` file, keeping only __biallelic__ SNPs and _indels_ with __MAF &ge; 0.05__ and those sample IDs for which we have both expression and genotype data data. Q1: How many variants do you get? How many samples?
+___Task 2:___ Subset the input `VCF` file, keeping only __biallelic__ SNPs and _indels_ with __MAF &ge; 0.05__ and those sample IDs for which we have both expression and genotype data data. Q1: Which do the `bcftools` options mean? Q2: How many variants do you get? Q3: How many samples?
 ___Hint:___ The genotype file contains information from many samples, but only a subset of them has gene expression data in the GEUVADIS project. Note also that the metadata contains duplicated sample IDs, as gene expression in GEUVADIS is calculated from paired-end RNA-Seq data.
 
 ```bash

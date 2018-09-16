@@ -1,5 +1,5 @@
 ## Notes
-[[Link Text|WikiLink]]
+
 ### WSL users
 WSL users should work in a folder under `/c` (e.g. `/c/username/eqtl_mapping`). Due to a problem with device mount for Docker in WSL, they may also need to install locally `QTLtools`. Instructions are provided in the [Dockerfile](). They may need to run all the `QTLtools` commands outside the docker container. 
 

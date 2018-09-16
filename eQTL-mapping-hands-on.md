@@ -70,7 +70,7 @@ tabix -p vcf input/processed/genotypes.chr22.vcf.gz
 Now let's parse the GEUVADIS gene expression file to include the fields required by `QTLtools`: chr, TSS position, length and strand, for each gene. Where can we get this information? 
 
 ___Task 4:___ Use [GENCODE]() human gene annotation to obtain the information above. Q1: Which version of GENCODE is GEUVADIS using? Q2: To which genome assembly does this annotation correspond? Q3: How many protein coding genes are annotated in this version?
-___Hint:___ Check GEUVADIS [paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3918453/pdf/nihms512974.pdf). To run the scripts in `bin` without the need of `bash script.sh` or `./bin/script.sh` add them to the PATH environment variable. Q4: Which command do you use to do this?
+___Hint:___ Check GEUVADIS [paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3918453/pdf/nihms512974.pdf). To run the scripts in `bin` without the need of `bash script.sh` or `./bin/script.sh` add them to the `PATH` environment variable. Q4: Which command do you use to do this?
 
 ```bash
 # Set the variable `release` to the version of GENCODE used in GEUVADIS (e.g. `release=99`) and download the corresponding GENCODE annotation

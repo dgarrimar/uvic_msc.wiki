@@ -255,12 +255,41 @@ for j in $(seq 1 16); do
 done | xargs -P4 -n14 QTLtools
 cat result/permutations_*.txt > result/permutations.txt; rm result/permutations_*.txt 
 ```
-Check that the beta approximation _p_-values look like the permutation _p_-values:
-```bash
-# This is a trick to run R code without opening an interactive R session in the console. Check the output file Rplots.pdf
-Rscript -e 'p <- read.table("result/permutations.txt"); plot(p[, 18], p[, 19], xlab = "pv (perm)", ylab = "pv (beta)"); abline(0, 1, col = "red")'
-# Try now in -log10 space to check the behaviour of the small p-avlues. Note Rplots.pdf has been overwritten
-Rscript -e 'p <- read.table("result/permutations.txt"); plot(-log10(p[, 18]), -log10(p[, 19]), xlab = "pv (perm)", ylab = "pv (beta)"); abline(0, 1, col = "red")'
+Check that the beta approximation _p_-values look like the permutation _p_-values in R. First open R typing `R`.
+
+```
+R
+
+R version 3.4.4 (2018-03-15) -- "Someone to Lean On"
+Copyright (C) 2018 The R Foundation for Statistical Computing
+Platform: x86_64-pc-linux-gnu (64-bit)
+
+R is free software and comes with ABSOLUTELY NO WARRANTY.
+You are welcome to redistribute it under certain conditions.
+Type 'license()' or 'licence()' for distribution details.
+
+R is a collaborative project with many contributors.
+Type 'contributors()' for more information and
+'citation()' on how to cite R or R packages in publications.
+
+Type 'demo()' for some demos, 'help()' for on-line help, or
+'help.start()' for an HTML browser interface to help.
+Type 'q()' to quit R.
+
+>
+```
+
+and then run:
+
+```R
+p <- read.table("result/permutations.txt")                                                      # Read input file
+pdf("result/plots/pv-correlation.pdf",  paper = 'a4r', width = 9, height = 6)                   # Open PDF device
+plot(p[, 18], p[, 19], xlab = "pv (perm)", ylab = "pv (beta)")                                  # Plot p-values
+abline(0, 1, col = "red")                                                                       # Add red line 1=1
+plot(-log10(p[, 18]), -log10(p[, 19]), xlab = "-log10 pv (perm)", ylab = "-log10 pv (beta)")    # Repeat in -log10 space to check the behaviour of the small p-values.
+abline(0, 1, col = "red")
+dev.off()                                                                                       # Close device
+quit("no")                                                                                      # Exit R
 ```
 
 ### 1.4. Multiple testing correction

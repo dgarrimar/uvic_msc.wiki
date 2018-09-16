@@ -1,11 +1,7 @@
 ## Notes
 
 ### WSL users
-WSL users should work in a folder under `/c` (e.g. `/c/username/eqtl_mapping`). Due to a problem with device mount for Docker in WSL, they may also need to install locally the following software: 
-
-- `QTLtools`
-
-Instructions are provided in the [Dockerfile](). 
+WSL users should work in a folder under `/c` (e.g. `/c/username/eqtl_mapping`). Due to a problem with device mount for Docker in WSL, they may also need to install locally `QTLtools`. Instructions are provided in the [Dockerfile](). They may need to run all the `QTLtools` commands outside the docker container. 
 
 ### Docker
 The Docker Engine should be running. You should run `docker run -v $PWD:$PWD -w $PWD -it dgarrimar/eqtlmapping` to work within the the `dgarrimar/eqtlmapping` container. You can review the Docker [slides]() and [hands-on]() if you have any doubt.
@@ -213,60 +209,58 @@ peer.R -i input/processed/genes.chr22.norm.bed.gz -p 10 -o tmp/peer.tsv
 var_partition.R -i input/processed/genes.chr22.norm.bed.gz -m <(paste tmp/peer.tsv tmp/metadata.txt) -f "~ (1|pop) + (1|lab) + PEER1 + PEER2 + PEER3 + PEER4 + PEER5" -o result/plots/vp.peer.pdf
 ```
 
-Finally generate a covariate file in the format required by [QTLtools]().
+Finally generate a covariate file in the format required by [QTLtools](https://qtltools.github.io/qtltools/).
 
 ```bash
-join -j 1 -t $'\t' tmp/metadata.txt peer.tsv  | Rscript -e 'write.table(t(read.table(file("stdin", open = "r", blocking = T), h = F)), file = "covariates.tsv", quote = F, sep = "\t", col.names = F, row.names = F)'
-gzip covariates.tsv
+# 'Rscript -e' is just a trick to run an R script without opening an interactive R session in the console. ;)
+join -j 1 -t $'\t' tmp/metadata.txt tmp/peer.tsv  | Rscript -e 'write.table(t(read.table(file("stdin", open = "r", blocking = T), h = F)), file = "input/processed/covariates.tsv", quote = F, sep = "\t", col.names = F, row.names = F)'
+
+# Compress it
+gzip input/processed/covariates.tsv
+
 ```
 
 ### 1.2. _cis_ eQTL mapping (nominal pass)
-Let's run a _nominal_ pass. The command below performs, for each phenotype (i.e. gene expression), linear regressions between it and the genotypes of the variants in a window of 1Mb around the TSS. 
+Now we are ready to map expression QTLs! Let's run a _nominal_ pass. The command below performs, for each phenotype (i.e. gene expression), linear regressions between it and the genotypes of the variants in a window of 1Mb around the TSS. 
 
 ```bash
-QTLtools cis --vcf genotypes.chr22.vcf.gz --bed genes.chr22.bed.gz --cov covariates.txt.gz --nominal 0.01 --normal --out nominals.txt
+QTLtools cis --vcf input/processed/genotypes.chr22.vcf.gz --bed input/processed/genes.chr22.norm.bed.gz --cov input/processed/covariates.tsv.gz --nominal 0.01 --out result/nominals.txt
 ```
-We can set the options:
-`--normal` to normalize gene expression values (remember linear regression [assumptions]()), 
-`--nominal <pv>` to output only the genotype-phenotype  associations with a _p_-value below ``<pv>``,
-`--window` to modify the window around the TSS in which variants are tested and/or
-`--region` to test only genes in a specific genomic region.
 
-___Task 2:___ Run a nominal pass reporting all _p_-values in (0,1] and check the output file `nominals.txt`. Have a look at [QTLtools documentation](https://qtltools.github.io/qtltools/) for a detailed description of the output format. Which information contains each field? Are there pairs genotype-phenotype with exactly the same _p_-value and effect size (_&beta;_)? How is this possible?
+___Task 9:___ Run a nominal pass reporting all _p_-values in (0,1] and check the output file `nominals.txt`. Have a look at [QTLtools documentation](https://qtltools.github.io/qtltools/) for a detailed description of the options and the output format. Which information contains each field in the ouptut file? ___Q1:___ Are there pairs genotype-phenotype with exactly the same _p_-value and effect size (_&beta;_)? How is this possible?
 
-Have a look at the _p_-value distribution:
+Have a look at the _p_-value distribution. ___Q2:___ What do you observe?
 
 ```bash
-Rscript pvdist.R --input nominals.txt --col 12 --output pvdist.pdf
+pvdist.R -i result/nominals.txt --col 12 -o result/plots/pvdist.pdf
 ```
 
-Calculate LD between a pair of variants with exactly the same _p_-value and effect size using [PLINK](https://www.cog-genomics.org/plink2), for instance:
+Calculate LD between a pair of variants with exactly the same _p_-value and effect size using [PLINK](https://www.cog-genomics.org/plink2). ___Q3:___ Which SNPs did you select? What do you observe?
 
 ```bash
-plink --ld XXXXX XXXXX --vcf genotypes.chr22.vcf.gz
+plink --ld <snp_id1> <snp_id2> --vcf input/processed/genotypes.chr22.vcf.gz --out tmp/ld2
 ```
-
 
 ### 1.3. _cis_ eQTL mapping (permutation pass)
-Let's run now a _permutation_ pass. The command below performs 1000 permutations (you can change this number) of the phenotypes and carries out linear regressions on the permuted data analogously to the nominal pass. The distribution of permuted _p_-values for each phenotype would be used to correct nominal _p_-values (review our [slides]()).
+Let's run now a _permutation_ pass. The command below performs 1000 permutations of the phenotypes and carries out linear regressions on the permuted data analogously to the nominal pass. The distribution of permuted _p_-values for each phenotype would be used to correct nominal _p_-values (review our [slides]()).
 
 ```bash
-QTLtools cis --vcf genotypes.chr22.vcf.gz --bed genes.chr22.bed.gz --cov covariates.txt.gz --permute 1000 --normal --out permutations.txt
+QTLtools cis --vcf input/processed/genotypes.chr22.vcf.gz --bed input/processed/genes.chr22.norm.bed.gz --cov input/processed/covariates.tsv.gz --permute 1000 --out result/permutations.txt
 ```
 ___Task 2:___ Run a permutation pass and check the output file `permutation.txt`. Have a look at [QTLtools documentation](https://qtltools.github.io/qtltools/) for a detailed description of the output format.
 ___Hint:___ This can be done faster using a 4 threads:
 ```bash
 for j in $(seq 1 16); do
-  echo "cis --vcf genotypes.chr22.vcf.gz --bed genes.chr22.bed.gz --cov covariates.txt.gz --permute 1000 --normal --chunk $j 16 --out permutations_$j\_16.txt"
-done | xargs -P4 -n15 QTLtools
-cat permutations_*.txt > permutations.txt; rm permutations_*.txt 
+  echo "cis --vcf input/processed/genotypes.chr22.vcf.gz --bed input/processed/genes.chr22.norm.bed.gz --cov input/processed/covariates.tsv.gz --permute 1000 --chunk $j 16 --out result/permutations_$j.txt"
+done | xargs -P4 -n14 QTLtools
+cat result/permutations_*.txt > result/permutations.txt; rm result/permutations_*.txt 
 ```
 Check that the beta approximation _p_-values look like the permutation _p_-values:
 ```bash
 # This is a trick to run R code without opening an interactive R session in the console. Check the output file Rplots.pdf
-Rscript -e 'p <- read.table("permutations.txt"); plot(p[, 18], p[, 19], xlab = "pv (perm)", ylab = "pv (beta)"); abline(0, 1, col = "red")'
+Rscript -e 'p <- read.table("result/permutations.txt"); plot(p[, 18], p[, 19], xlab = "pv (perm)", ylab = "pv (beta)"); abline(0, 1, col = "red")'
 # Try now in -log10 space to check the behaviour of the small p-avlues. Note Rplots.pdf has been overwritten
-Rscript -e 'p <- read.table("permutations.txt"); plot(-log10(p[, 18]), -log10(p[, 19]), xlab = "pv (perm)", ylab = "pv (beta)"); abline(0, 1, col = "red")'
+Rscript -e 'p <- read.table("result/permutations.txt"); plot(-log10(p[, 18]), -log10(p[, 19]), xlab = "pv (perm)", ylab = "pv (beta)"); abline(0, 1, col = "red")'
 ```
 
 ### 1.4. Multiple testing correction

@@ -51,7 +51,7 @@ We need to modify the input files to select genes and variants of interest, perf
 
 First, let's _prepare_ the genotype file!
 
-___Task 2:___ Subset the input `VCF` file, keeping only __biallelic__ SNPs and _indels_ with __MAF &ge; 0.05__ and those sample IDs for which we have both expression and genotype data data. Q1: Which do the `bcftools` options mean? Q2: How many variants do you get? Q3: How many samples?
+___Task 2:___ Subset the input `VCF` file, keeping only __biallelic__ SNPs and _indels_ with __MAF &ge; 0.05__ and those sample IDs for which we have both expression and genotype data data. ___Q1:___ Which do the `bcftools` options mean? ___Q2:___ How many variants do you get? ___Q3:___ How many samples?
 ___Hint:___ The genotype file contains information from many samples, but only a subset of them has gene expression data in the GEUVADIS project. Note also that the metadata contains duplicated sample IDs, as gene expression in GEUVADIS is calculated from paired-end RNA-Seq data.
 
 ```bash
@@ -69,7 +69,7 @@ tabix -p vcf input/processed/genotypes.chr22.vcf.gz
 
 Now let's parse the GEUVADIS gene expression file to include the fields required by `QTLtools`: chr, TSS position, length and strand, for each gene. Where can we get this information? 
 
-___Task 4:___ Use [GENCODE]() human gene annotation to obtain the information above. Q1: Which version of GENCODE is GEUVADIS using? Q2: To which genome assembly does this annotation correspond? Q3: How many protein coding genes are annotated in this version?
+___Task 3:___ Use [GENCODE]() human gene annotation to obtain the information above. ___Q1:___ Which version of GENCODE is GEUVADIS using? ___Q2:___ To which genome assembly does this annotation correspond? ___Q3:___ How many protein coding genes are annotated in this version?
 ___Hint:___ Check GEUVADIS [paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3918453/pdf/nihms512974.pdf). To run the scripts in `bin` without the need of `bash script.sh` or `./bin/script.sh` add them to the `PATH` environment variable. Q4: Which command do you use to do this?
 
 ```bash
@@ -88,7 +88,7 @@ zcat input/unprocessed/gencode/gencode.annotation.gtf.gz | grep "gene_type \"pro
 
 ```
 
-Note that we -implicitly- have the information that we wanted. Q1: But how to get the TSS position and the gene lengths from it? Q2: to which BED coordinates would correspond the GTF coordinates `chr1 10 20`? Why? Q3: Why do we need to use `tmpfile` below? ___Hint___ Let's consider the TSS as the first base of the gene (5' -> 3'). Note BED positions are 0-indexed, with non-inclusive end. 
+Note that we -implicitly- have the information that we wanted. ___Q5:___ But how to get the TSS position and the gene lengths from it? ___Q6:___ to which BED coordinates would correspond the GTF coordinates `chr1 10 20`? Why? ___Q7:___ Why do we need to use `tmpfile` below? ___Hint___ Let's consider the TSS as the first base of the gene (5' -> 3'). Note BED positions are 0-indexed, with non-inclusive end. 
 
 ```bash
 # Compute gene lengths 
@@ -103,7 +103,7 @@ sed -i "s/^chr//" tmp/gencode.annotation.bed
 
 Almost there! But we still need to add the expression value on each sample to match the format required by `QTLtools`. Besides, do you remember the chromosome names in the VCF? They should match the ones in the expression file!
 
-___Task 5:___ Obtain the gene expression file in the format required by `QTLtools`
+___Task 4:___ Obtain the gene expression file in the format required by `QTLtools`
 ___Hint___ Remember that the gene expression file contains data for all genes in the annotation, while the BED file that you just created only contains PC and lincRNA.
 
 ```bash

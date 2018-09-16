@@ -109,6 +109,8 @@ To execute the software required for the eQTL mapping pipeline, you will need to
 
 ## 4. Exercises
 
+___Note:___ Data for the exercises is available [here](../uvic/AdvBI/data/exercises/docker)
+
 ___Exercise 1:___ 
 - Use the `dgarrimar/eqtlmapping` container to run `bcftools query --list-samples genotypes.vcf.gz`. This gives you a list of the number of samples in your VCF file. How many are they? Save the output of the command in a file called `samples.txt`
 

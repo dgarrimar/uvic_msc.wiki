@@ -59,7 +59,7 @@ cut -f1 input/unprocessed/geuvadis/geuvadis.metadata.txt | sed '1d' | sort | uni
 bcftools view -v snps,indels -m 2 -M 2 -q 0.05:minor -S tmp/geuvadis.samples.txt -Oz -o tmp/genotypes.chr22.vcf.gz input/unprocessed/1000g/ALL.chr22.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz
 
 # Subset the VCF so that there are at least 10 individuals per genotype group
-filter.genotype.py -t 10 -g <(zcat tmp/processed/genotypes.chr22.vcf.gz) | gzip > input/processed/genotypes.chr22.vcf.gz
+filter.genotype.py -t 10 -g <(zcat tmp/genotypes.chr22.vcf.gz) | gzip > input/processed/genotypes.chr22.vcf.gz
 
 # Index the VCF
 tabix -p vcf input/processed/genotypes.chr22.vcf.gz

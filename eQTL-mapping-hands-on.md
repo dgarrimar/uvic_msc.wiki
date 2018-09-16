@@ -8,7 +8,7 @@ WSL users should work in a folder under `/c` (e.g. `/c/username/eqtl_mapping`). 
 Instructions are provided in the [Dockerfile](). 
 
 ### Docker
-The Docker Engine should be running. Remember to add `docker run -v $PWD:$PWD -w $PWD dgarrimar/eqtlmapping <command>` before commands running software installed in the `dgarrimar/eqtlmapping` container. You can review the Docker [slides]() and [hands-on]() if you have any doubt.
+The Docker Engine should be running. You should run `docker run -v $PWD:$PWD -w $PWD -it dgarrimar/eqtlmapping` to work within the the `dgarrimar/eqtlmapping` container. You can review the Docker [slides]() and [hands-on]() if you have any doubt.
 
 ### Your working directory
 You will work within this [dicectory](../uvic/data/hands-on/eQTL/). You can simply clone [my GitHub _repo_]() and move to it. The directory contains a `bin` folder with the scripts you will need for your pipeline, an `input` folder for the unprocessed and processed input files, a `tmp` folder for intermediate files and a `result` folder for the plots and other result files. 
@@ -51,35 +51,35 @@ We need to modify the input files to select genes and variants of interest, perf
 
 First, let's _prepare_ the genotype file!
 
-___Task 2:___ Subset the input `VCF` file, keeping only __biallelic__ SNPs and _indels_ with __MAF &ge; 0.05__ and those sample IDs for which we have both expression and genotype data data. How many are they? 
+___Task 2:___ Subset the input `VCF` file, keeping only __biallelic__ SNPs and _indels_ with __MAF &ge; 0.05__ and those sample IDs for which we have both expression and genotype data data. Q1: How many variants do you get? How many samples?
 ___Hint:___ The genotype file contains information from many samples, but only a subset of them has gene expression data in the GEUVADIS project. Note also that the metadata contains duplicated sample IDs, as gene expression in GEUVADIS is calculated from paired-end RNA-Seq data.
 
 ```bash
  
 # Get GEUVADIS samples from the metadata
-cut -f1 raw_data/geuvadis/geuvadis.metadata.txt | sed '1d' | sort | uniq > tmp/geuvadis.samples.txt 
+cut -f1 input/unprocessed/geuvadis/geuvadis.metadata.txt | sed '1d' | sort | uniq > tmp/geuvadis.samples.txt 
 
 # Subset the VCF (common samples, biallelic SNPs and indels, MAF >= 0.05)
-bcftools view -v snps,indels -m 2 -M 2 -q 0.05:minor -S tmp/geuvadis.samples.txt -Oz -o input_data/genotypes.chr22.vcf.gz raw_data/1000g/ALL.chr22.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz 
+bcftools view -v snps,indels -m 2 -M 2 -q 0.05:minor -S tmp/geuvadis.samples.txt -Oz -o input/processed/genotypes.chr22.vcf.gz input/unprocessed/1000g/ALL.chr22.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz
 
 # Index the VCF
-tabix input_data/genotypes.chr22.vcf.gz
+tabix -p vcf input/processed/genotypes.chr22.vcf.gz
 
 ```
 
 Now let's parse the GEUVADIS gene expression file to include the fields required by `QTLtools`: chr, TSS position, length and strand, for each gene. Where can we get this information? 
 
-___Task 4:___ Use [GENCODE]() human gene annotation to obtain the information above. Which version of GENCODE is GEUVADIS using? To which genome assembly does this annotation correspond? 
-___Hint:___ Check GEUVADIS [paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3918453/pdf/nihms512974.pdf) 
+___Task 4:___ Use [GENCODE]() human gene annotation to obtain the information above. Q1: Which version of GENCODE is GEUVADIS using? Q2: To which genome assembly does this annotation correspond? Q3: How many protein coding genes are annotated in this version?
+___Hint:___ Check GEUVADIS [paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3918453/pdf/nihms512974.pdf). To run the scripts in `bin` without the need of `bash script.sh` or `./bin/script.sh` add them to the PATH environment variable. Q4: Which command do you use to do this?
 
 ```bash
 # Set the variable `release` to the version of GENCODE used in GEUVADIS (e.g. `release=99`) and download the corresponding GENCODE annotation
 release=
 wget ftp://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_$release/gencode.v$release.annotation.gtf.gz
-mv gencode.v$release.annotation.gtf.gz raw_data/gencode/gencode.annotation.gtf.gz
+mv gencode.v$release.annotation.gtf.gz input/unprocessed/gencode/gencode.annotation.gtf.gz
 
 # Obtain a BED file from the GTF, selecting just the 'protein coding' and 'lincRNA' genes
-zcat raw_data/gencode/gencode.annotation.gtf.gz | grep "gene_type \"protein_coding\"\|gene_type \"lincRNA\"" | gtf2bed.sh > tmp/gencode.annotation.bed
+zcat input/unprocessed/gencode/gencode.annotation.gtf.gz | grep "gene_type \"protein_coding\"\|gene_type \"lincRNA\"" | gtf2bed.sh > tmp/gencode.annotation.bed
 
 # The BED file should look like this:
 # chr1    34553   36081   ENSG00000237613.2       .       -
@@ -88,14 +88,14 @@ zcat raw_data/gencode/gencode.annotation.gtf.gz | grep "gene_type \"protein_codi
 
 ```
 
-Note that we -implicitly- have the information that we wanted. But how to get the TSS position and the gene lengths from it?. ___Hint___ Let's consider the TSS as the first base of the gene (5' -> 3'). Note BED positions are 0-indexed, with non-inclusive end. 
+Note that we -implicitly- have the information that we wanted. Q1: But how to get the TSS position and the gene lengths from it? Q2: to which BED coordinates would correspond the GTF coordinates `chr1 10 20`? Why? Q3: Why do we need to use `tmpfile` below? ___Hint___ Let's consider the TSS as the first base of the gene (5' -> 3'). Note BED positions are 0-indexed, with non-inclusive end. 
 
 ```bash
 # Compute gene lengths 
-awk 'BEGIN{OFS="\t"}{print $1,$2,$3,$4,$3-$2,$6}' tmp/gencode.annotation.bed > tmp/tmp; mv tmp/tmp tmp/gencode.annotation.bed
+awk 'BEGIN{OFS="\t"}{print $1,$2,$3,$4,$3-$2,$6}' tmp/gencode.annotation.bed > tmpfile; mv tmpfile tmp/gencode.annotation.bed
 
 # Compute TSS positions. Note that for genes in the '+' strand, the TSS is the start position, and for genes in the '-' strand is the end position!
-awk 'BEGIN{OFS="\t"}{if($6=="+"){print $1,$2,$2+1,$4,$5,$6}else{print $1,$3-1,$3,$4,$5,$6}}' tmp/gencode.annotation.bed > tmp/tmp; mv tmp/tmp tmp/gencode.annotation.bed
+awk 'BEGIN{OFS="\t"}{if($6=="+"){print $1,$2,$2+1,$4,$5,$6}else{print $1,$3-1,$3,$4,$5,$6}}' tmp/gencode.annotation.bed > tmpfile; mv tmpfile tmp/gencode.annotation.bed
 
 # Remove 'chr' from chromosome names (-i option to modify the file 'in place')
 sed -i "s/^chr//" tmp/gencode.annotation.bed
@@ -109,24 +109,24 @@ ___Hint___ Remember that the gene expression file contains data for all genes in
 ```bash
 # Join the bed file with the expression file
 # (Both files should be ordered by gene ID. Column order and header are lost in the output file)
-join -1 4 -2 1 -t $'\t' <(sort -k4,4 tmp/gencode.annotation.bed) <(zcat raw_data/geuvadis/geuvadis.gene_expr_rpkm.tsv.gz | sort -k1,1) > tmp/joint.tsv
+join -1 4 -2 1 -t $'\t' <(sort -k4,4 tmp/gencode.annotation.bed) <(zcat input/unprocessed/geuvadis/geuvadis.gene_expr_rpkm.tsv.gz | sort -k1,1) > tmp/joint.tsv
 
 # Subset chr22 (same as the VCF file)
 awk '$2==22' tmp/joint.tsv > tmp/joint.chr22.tsv
 
-# Recover the column order, sort by chr and start position
+# Recover the column order, sort rows by chr and start position
 paste <(awk 'BEGIN{OFS="\t"}{print $2,$3,$4,$1,$5,$6}' tmp/joint.chr22.tsv) <(cut -f1-6 --complement tmp/joint.chr22.tsv) | sort -k1,1V -k2,2n > tmp/joint.chr22.bed
 
 # Recover the header
-cat <(zcat raw_data/geuvadis/geuvadis.gene_expr_rpkm.tsv.gz | head -1 | sed "s/TargetID/#chr\tstart\tend\tgene\tlength\tstrand/") tmp/joint.chr22.bed > tmp/chr22.pclinc.gene_expr_rpkm.bed
+cat <(zcat input/unprocessed/geuvadis/geuvadis.gene_expr_rpkm.tsv.gz | head -1 | sed "s/TargetID/#chr\tstart\tend\tgene\tlength\tstrand/") tmp/joint.chr22.bed > tmp/genes.chr22.rpkm.bed
 ```
 
-The last step in gene expression pre-processing is gene expression normalization. We will also remove lowly expressed genes accross all the samples.
+The last step in gene expression pre-processing is gene expression normalization. We will also remove lowly expressed genes accross all the samples. Q1: Why do we need gene expression to be normal? Q2: How would you check that quantile normalization worked? Q3: and that gene expression of a gene follows a normal distribution? 
 
 ```bash
 # Run gene expression normalization (quantile normalization + gene expression to normal distribution)
 # Filter out genes with less than 0.1 RPKM in 50% of the samples
-Rscript normalize.R -i tmp/chr22.pclinc.gene_expr_rpkm.bed.gz -o tmp/chr22.pclinc.gene_expr_rpkm.normalized.bed
+Rscript normalize.R -i tmp/genes.chr22.rpkm.bed -o tmp/chr22.pclinc.gene_expr_rpkm.normalized.bed
 
 # Compress and index the final gene expression file
 gzip tmp/chr22.pclinc.gene_expr_rpkm.normalized.bed
@@ -135,7 +135,7 @@ tabix -p bed tmp/chr22.pclinc.gene_expr_rpkm.normalized.bed.gz
 ```
 
 ___Task 6:___ Check that normalization worked!
-___Hint:___ Plot the distribution of the values in rows (genes) and columns (samples). Compare the plots before and after normalization. What can you see? 
+___Hint:___ Plot the distribution of the values in rows (genes) and columns (samples). Compare the plots before and after normalization. Q1: What can you see? 
 
 ```bash
 check.norm.R -i tmp/chr22.pclinc.gene_expr_rpkm.normalized.bed -o norm.plots.pdf

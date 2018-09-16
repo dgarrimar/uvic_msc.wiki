@@ -58,8 +58,8 @@ cut -f1 input/unprocessed/geuvadis/geuvadis.metadata.txt | sed '1d' | sort | uni
 # Subset the VCF (common samples, biallelic SNPs and indels, MAF >= 0.05)
 bcftools view -v snps,indels -m 2 -M 2 -q 0.05:minor -S tmp/geuvadis.samples.txt -Oz -o tmp/genotypes.chr22.vcf.gz input/unprocessed/1000g/ALL.chr22.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz
 
-# Subset the VCF so that there are at least 10 individuals per genotype group
-filter.genotype.py -t 10 -g <(zcat tmp/genotypes.chr22.vcf.gz) | gzip > input/processed/genotypes.chr22.vcf.gz
+# Subset the VCF so that there are at least 10 individuals per genotype group and compress it (for indexing we require 'bgzip' compression)
+filter.genotype.py -t 10 -g <(zcat tmp/genotypes.chr22.vcf.gz) | bgzip > input/processed/genotypes.chr22.vcf.gz
 
 # Index the VCF
 tabix -p vcf input/processed/genotypes.chr22.vcf.gz
@@ -258,7 +258,7 @@ for j in $(seq 1 16); do
 done | xargs -P4 -n14 QTLtools
 cat result/permutations_*.txt > result/permutations.txt; rm result/permutations_*.txt 
 ```
-Check that the beta approximation _p_-values look like the permutation _p_-values in R. First open R by typing (guess what!) `R`,
+Check that the beta approximation _p_-values look like the permutation _p_-values in R. First open R by typing (guess what!) `R`:
 
 ```
 R

@@ -355,14 +355,14 @@ ___Task 5:___ Use the [Variant Effect Predictor (VEP)](http://grch37.ensembl.org
 ___Task 6:___ And what about eGenes? Perform a GO enrichment to learn more about their function.
 
 ## 5. eQTL sharing
-- different populations and compute pi1/jaccard index.
+- Map eQTLs for different populations and compute eQTL sharing (&pi<sub>1</sub>; _jaccard index_). ___Note:___ We will skip this analysis.
 
-## 6. eQTL and GWAS co-localization (2 tools ecaviar and rtc)
+## 6. eQTL and GWAS co-localization 
 - Download and parse the GWAS catalog
 - Run co-localization
 - Plot examples (Locus zoom)
 
-## 7. eQTL fine-mapping (2 tools: caviar and caveman)
+## 7. eQTL fine-mapping 
 [CAVIAR](http://www.cell.com/ajhg/fulltext/S0002-9297(16)30439-6) (CAusal Variants Identification in Associated Regions) uses LD structure to model the observed marginal test statistics for each eGene as following a multivariate normal distribution (MVN). Applying this model, CAVIAR can define a credible set containing all causal variants with probability _&rho;_. 
 
 Prepare input files for CAVIAR:

@@ -369,12 +369,28 @@ awk '{if($1==22) print $4}' tmp/gencode.annotation.bed | sed 's/\..\+//' | sort 
 Use [GOrilla](http://cbl-gorilla.cs.technion.ac.il/) to perform the enrichment. Select the options `Two unranked lists of genes (target and background lists)`, ontology `All` and `Show output also in REVIGO`. ___Q1:___ In which biological processes are your eGenes enriched? Which molecular functions and components correspond to those processes? ___Hint:___ When you have many GO terms, [REViGO](http://revigo.irb.hr/) is a very useful tool to visualize them.
 
 ## 5. eQTL sharing
-- Map eQTLs for different populations and compute eQTL sharing (&pi;<sub>1</sub> _jaccard index_). ___Note:___ We will skip this analysis.
+- Map eQTLs for different populations and compute eQTL sharing (&pi;<sub>1</sub> _jaccard index_). 
+___Warning:___ We will skip this analysis.
 
 ## 6. eQTL and GWAS co-localization 
-- Download and parse the GWAS catalog
-- Run co-localization
-- Plot examples (Locus zoom)
+In `input/unprocessed/gwas` you will find the file `gwas.catalog.hg19.merged1.bed`, which contains a parsed version of the [GWAS Catalog](https://www.ebi.ac.uk/gwas/). We will use a method, called [Regulatory Trait Concordance (RTC)](https://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1000895), to ___co-localize___ our eQTLs with the GWAS variants in the Catalog.
+
+___Task 16:___ Perform a co-localization analysis. 
+
+```
+# Generate input files for QTLtools rtc
+grep -Fwf <(cut -f1 result/eqtls.tsv ) result/permutations.txt > tmp/rtc_input
+cut -f4,7 input/unprocessed/gwas/gwas.catalog.hg19.merged1.bed > tmp/gwas_trait
+
+# Run RTC
+QTLtools rtc --vcf input/processed/genotypes.chr22.vcf.gz --bed input/processed/genes.chr22.norm.bed.gz --cov input/processed/covariates.tsv.gz --hotspot input/unprocessed/gwas/hotspots_b37_hg19.bed --gwas-cis tmp/gwas_trait tmp/rtc_input --out result/rtc.txt
+
+```
+
+Explore the output file. Review [QTLtools documentation] to know which information contains each column. ___Q1:___ How many pairs of variants have a RTC value above 0.9? ___Q2:___ In these pairs, we have a GWAS hit and an eQTL. Find the trait to which the GWAS variant is associated, and the gene to which the eQTL is associated. Has this gene any relationship to the disease? Explore the biological databases that you know to gather this information. ___Q3:___ Which consequences, according to the variant effect predictor, do these variants have?
+
+Let's plot 
+
 
 ## 7. eQTL fine-mapping 
 [CAVIAR](http://www.cell.com/ajhg/fulltext/S0002-9297(16)30439-6) (CAusal Variants Identification in Associated Regions) uses LD structure to model the observed marginal test statistics for each eGene as following a multivariate normal distribution (MVN). Applying this model, CAVIAR can define a credible set containing all causal variants with probability _&rho;_. 
@@ -386,7 +402,9 @@ Prepare input files for CAVIAR:
 # Generate the LD matrix 
 ```
 
-___Task X:___ Obtain a credible set of causal variants with probability _&rho;_=0.9. qnorm(1-(_p_-value/2))
+___Task 17:___ Obtain a credible set of causal variants with probability _&rho;_=0.9. 
+
+qnorm(1-(_p_-value/2))
 
 ```bash
 

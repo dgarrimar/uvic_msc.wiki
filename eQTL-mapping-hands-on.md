@@ -358,10 +358,15 @@ sed '1d' result/eqtls.tsv | cut -f8 | sort | uniq > tmp/eqtls_snps.tsv
 
 ___Task 15:___ And what about eGenes? Perform a GO enrichment to learn more about their function. 
 
+```
+# Generate a list of sGenes
+cut -f1 result/eqtls.tsv | sed '1d' | sed 's/\..\+//' | sort | uniq > tmp/egenes.txt
 
+# We will use as background all the genes (PC and lincRNA) in chr22
+awk '{if($1==22) print $4}' tmp/gencode.annotation.bed | sed 's/\..\+//' | sort | uniq > tmp/bg.txt
+```
 
-
-Use [REVIGO](http://revigo.irb.hr/) to visualize the results.  ___Q1:___   ___Q2:___  ___Q1:___ 
+Use [GOrilla](http://cbl-gorilla.cs.technion.ac.il/) to perform the enrichment. Select the options `Two unranked lists of genes (target and background lists)`, ontology `All` and `Show output also in REVIGO`. ___Q1:___ In which biological processes are your eGenes enriched? Which molecular functions and components correspond to those processes? ___Hint:___ When you have many GO terms, [REViGO](http://revigo.irb.hr/) is a very useful tool to visualize them.
 
 ## 5. eQTL sharing
 - Map eQTLs for different populations and compute eQTL sharing (&pi;<sub>1</sub> _jaccard index_). ___Note:___ We will skip this analysis.

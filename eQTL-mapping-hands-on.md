@@ -364,7 +364,7 @@ ___Task 15:___ And what about eGenes? Perform a GO enrichment to learn more abou
 Use [REVIGO](http://revigo.irb.hr/) to visualize the results.  ___Q1:___   ___Q2:___  ___Q1:___ 
 
 ## 5. eQTL sharing
-- Map eQTLs for different populations and compute eQTL sharing (&pi<sub>1</sub>; _jaccard index_). ___Note:___ We will skip this analysis.
+- Map eQTLs for different populations and compute eQTL sharing (&pi;<sub>1</sub> _jaccard index_). ___Note:___ We will skip this analysis.
 
 ## 6. eQTL and GWAS co-localization 
 - Download and parse the GWAS catalog

@@ -7,7 +7,7 @@ WSL users should work in a folder under `/c` (e.g. `/c/username/eqtl_mapping`). 
 The Docker Engine should be running. You should run `docker run -v $PWD:$PWD -w $PWD -it dgarrimar/eqtlmapping` to work within the the `dgarrimar/eqtlmapping` container. You can review the Docker [slides]() and [hands-on]() if you have any doubt.
 
 ### Your working directory
-You will work within this [directory](../uvic/data/hands-on/eQTL/). You can simply clone [my GitHub _repo_]() and move to it. The directory contains a `bin` folder with the scripts you will need for your pipeline, an `input` folder for the unprocessed and processed input files, a `tmp` folder for intermediate files and a `result` folder for the plots and other result files. 
+You will work within this [directory](../uvic/data/hands-on/eQTL/). You can simply clone [my GitHub _repo_]() and move to it. The directory contains a `bin` folder with the scripts you will need for your pipeline (remember to give them execution permissions), an `input` folder for the unprocessed and processed input files, a `tmp` folder for intermediate files and a `result` folder for the plots and other result files. 
 
 ### Your pipeline
 
@@ -315,7 +315,7 @@ eQTLviewer.R -i <(head -n 10 result/eqtls.tsv) -g input/processed/genotypes.chr2
 ## 4. eQTL functional analysis
 Once we have a set of significant eQTLs, our goal is to study their functional characteristics. 
 
-___Task 13:___ Use the [Ensembl Regulatory Build](http://grch37.ensembl.org/info/genome/funcgen/regulatory_build.html) to assess the enrichment of eQTLs in annotated functional features. Compare with non-eQTLs.
+___Task 13:___ Use the [Ensembl Regulatory Build](http://grch37.ensembl.org/info/genome/funcgen/regulatory_build.html) to assess the enrichment of eQTLs in annotated functional features. 
 
 Download and parse the Ensembl Regulatory Build:
 
@@ -331,28 +331,37 @@ zcat input/unprocessed/ensembl/AnnotatedFeatures.gff.gz | awk 'BEGIN{FS=OFS="\t"
 #      chr1 150 300 feat1     =>     chr1 100 250 feat2
 #      chr1 100 250 feat2
 for feat in $(cut -f4 tmp/ERB.bed | sort | uniq); do 
-  bedtools merge -i <(grep -F $feat tmp/ERB.bed) -c 4 -o collapse
+  bedtools merge -i <(grep -Fw $feat tmp/ERB.bed) -c 4 -o distinct
 done > input/processed/ERB.collapsed.bed
+
+# Remove 'chr' from chromosome names (-i option to modify the file 'in place')
+sed -i "s/^chr//" input/processed/ERB.collapsed.bed
 ```
 
-Prepare input files
-```
-sed '1d' <mtc output> | awk '{if($14 == 1){print $9, $10-1, $10, $8, $1, "+"}}' > eqtl.bed
-sed '1d' <mtc output> | awk '{print $2, $3-1, $3, $1, ".", $5}' | sort | uniq > phenotypes.bed
-```
-
-Perform the enrichment
-```bash
+Perform the enrichment of top eQTLs: 
 
 ```
+for feat in $(cut -f4 input/processed/ERB.collapsed.bed | sort | uniq); do 
+  QTLtools fenrich --qtl <(sed '1d' result/eqtls.tsv | awk '{print $9, $10-1, $10, $8, $1, "."}') --tss tmp/gencode.annotation.bed  --bed <(grep -Fw $feat input/processed/ERB.collapsed.bed) --out tmp/enrich.txt > /dev/null; echo "$(cat tmp/enrich.txt) $feat" 
+done | grep -Fwv inf | grep -Fwv nan > result/enrichments.txt
 
-Have a look at the distribution of the distance to the TSS
-```bash
+plot.enrich.R -i result/enrichments.txt -o result/plots/enrich.pdf
+```
+
+___Q1:___ Which are the top enriched features? Which kind of factors are they? ___Q2:___ What does an odds ratio lower than one mean?
+
+___Task 14:___ Now use the [Variant Effect Predictor (VEP)](http://grch37.ensembl.org/Tools/VEP) to assess the impact of the eQTL variants. ___Q1:___ Which kind of consequences have they, according to the VEP? In which proportion? ___Q2:___ How many eQTLs are high impact variants? Which consequences are related to those high impact variants? ___Q3:___ Out of all high impact variants, how many of them are falling in acceptor splice sites of protein coding genes? ___Hint:___ Use the command below to get the variants that you will upload to the VEP. 
 
 ```
-___Task 5:___ Use the [Variant Effect Predictor (VEP)](http://grch37.ensembl.org/info/docs/tools/vep/index.html) to assess the impact of your eQTL variants.
+sed '1d' result/eqtls.tsv | cut -f8 | sort | uniq > tmp/eqtls_snps.tsv
+```
 
-___Task 6:___ And what about eGenes? Perform a GO enrichment to learn more about their function.
+___Task 15:___ And what about eGenes? Perform a GO enrichment to learn more about their function. 
+
+
+
+
+Use [REVIGO](http://revigo.irb.hr/) to visualize the results.  ___Q1:___   ___Q2:___  ___Q1:___ 
 
 ## 5. eQTL sharing
 - Map eQTLs for different populations and compute eQTL sharing (&pi<sub>1</sub>; _jaccard index_). ___Note:___ We will skip this analysis.

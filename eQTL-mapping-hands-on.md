@@ -1,13 +1,13 @@
 ## Notes
 
 ### WSL users
-WSL users should work in a folder under `/c` (e.g. `/c/username/eqtl_mapping`). Due to a problem with device mount for Docker in WSL, they may also need to install locally `QTLtools`. Instructions are provided in the [Dockerfile](). They may need to run all the `QTLtools` commands outside the docker container. 
+WSL users should work in a folder under `/c` (e.g. `/c/username/eqtl_mapping`). Due to a problem with device mount for Docker in WSL, they may also need to install locally `QTLtools`. Instructions are provided in the [Dockerfile](https://github.com/dgarrimar/teaching/blob/master/uvic/AdvBI_2018/docker/Dockerfile). They may need to run all the `QTLtools` commands outside the docker container. 
 
 ### Docker
-The Docker Engine should be running. You should run `docker run -v $PWD:$PWD -w $PWD -it dgarrimar/eqtlmapping` to work within the the `dgarrimar/eqtlmapping` container. You can review the Docker [slides]() and [hands-on]() if you have any doubt.
+The Docker Engine should be running. You should run `docker run -v $PWD:$PWD -w $PWD -it dgarrimar/eqtlmapping` to work within the the `dgarrimar/eqtlmapping` container. You can review the Docker [slides]() and [hands-on]() if you have any doubt. __Alternatively, you can install the required tools locally. Instructions are provided in the [Dockerfile](https://github.com/dgarrimar/teaching/blob/master/uvic/AdvBI_2018/docker/Dockerfile).__
 
 ### Your working directory
-You will work within this [directory](). You can simply clone [my GitHub _repo_]() and move to it. The directory contains a `bin` folder with the scripts you will need for your pipeline (remember to give them execution permissions), an `input` folder for the unprocessed and processed input files, a `tmp` folder for intermediate files and a `result` folder for the plots and other result files. 
+You will work within this [directory](https://github.com/dgarrimar/teaching/tree/master/uvic/AdvBI_2018/data/hands-on/eQTL). You can simply clone [my GitHub _repo_](https://github.com/dgarrimar/teaching) and move to it. The directory contains a `bin` folder with the scripts you will need for your pipeline (remember to give them execution permissions), an `input` folder for the unprocessed and processed input files, a `tmp` folder for intermediate files and a `result` folder for the plots and other result files. 
 
 ### Your pipeline
 
@@ -39,7 +39,7 @@ Once done, make sure that you can run `bash run.sh` __to reproduce exactly all y
 
 For eQTL mapping we need gene expression and genotype data from a set of individuals. We may also have covariate information (gender, age, inferred covariates, etc.). In terms of computation, it requires performing thousands of linear regressions (as well as hypothesis testing for the _&beta;'s_ and a multiple testing correcction) in a very fast manner.
 
-___Task 1:___ Have a look to our [input data](): gene expression (RPKM) of all annotated human genes obtained from the [GEUVADIS](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3918453/pdf/nihms512974.pdf) project and genotype data from the [1000G]() project (chr22), both with their corresponding metadata; and also to [QTLtools](https://qtltools.github.io/qtltools/), one of the standard methods for eQTL mapping and the one that we will use during this hands-on.
+___Task 1:___ Have a look to our input data: gene expression (RPKM) of all annotated human genes obtained from the [GEUVADIS](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3918453/pdf/nihms512974.pdf) project and genotype data from the [1000G](http://www.internationalgenome.org/about) project (chr22), both with their corresponding metadata; and also to [QTLtools](https://qtltools.github.io/qtltools/), one of the standard methods for eQTL mapping and the one that we will use during this hands-on.
 
 ### 1.2. Input data preprocessing
 

@@ -47,8 +47,8 @@ We need to modify the input files to select genes and variants of interest, perf
 
 First, let's _prepare_ the genotype file!
 
-___Task 2:___ Subset the input `VCF` file, keeping only __biallelic__ SNPs and _indels_ with __MAF &ge; 0.05__ and those sample IDs for which we have both expression and genotype data data. Also, discard those variants with less than 10 individuals per genotype group. ___Q1:___ Which do the `bcftools` options mean? ___Q2:___ How many variants do you get? ___Q3:___ How many samples do we have before and after subsetting?
-___Hint:___ The genotype file contains information from many samples, but only a subset of them has gene expression data in the GEUVADIS project. Note also that the metadata contains duplicated sample IDs, as gene expression in GEUVADIS is calculated from paired-end RNA-Seq data.
+___Task 2:___ Subset the input `VCF` file, keeping only __biallelic__ SNPs and _indels_ with __MAF &ge; 0.05__ and those sample IDs for which we have both expression and genotype data data. Also, discard those variants with less than 10 individuals per genotype group. ___Q1:___ What do the `bcftools` options mean?  ___Q2:___ How many variants do you get? ___Q3:___ How many samples do we have before and after subsetting?
+___Hint:___ The genotype file contains information from many samples, but only a subset of them has gene expression data in the GEUVADIS project. Note also that the metadata contains duplicated sample IDs, as gene expression in GEUVADIS is calculated from paired-end RNA-Seq data. Here is the [BCFtools documentation](http://www.htslib.org/doc/bcftools.html).
 
 ```shell
  
@@ -56,7 +56,7 @@ ___Hint:___ The genotype file contains information from many samples, but only a
 cut -f1 input/unprocessed/geuvadis/geuvadis.metadata.txt | sed '1d' | sort | uniq > tmp/geuvadis.samples.txt 
 
 # Subset the VCF (common samples, biallelic SNPs and indels, MAF >= 0.05)
-bcftools view -v snps,indels -m 2 -M 2 -q 0.05:minor -S tmp/geuvadis.samples.txt -Oz -o tmp/genotypes.chr22.vcf.gz input/unprocessed/1000g/ALL.chr22.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz
+bcftools norm -Ob -m+any input/processed/genotypes.chr22.vcf.gz input/unprocessed/1000g/ALL.chr22.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz | bcftools view -v snps,indels -m 2 -M 2 -q 0.05:minor -S tmp/geuvadis.samples.txt -Oz -o tmp/genotypes.chr22.vcf.gz 
 
 # Subset the VCF so that there are at least 10 individuals per genotype group and compress it (for indexing we require 'bgzip' compression)
 filter.genotype.py -t 10 -g <(zcat tmp/genotypes.chr22.vcf.gz) | bgzip > input/processed/genotypes.chr22.vcf.gz
@@ -398,7 +398,9 @@ Let's plot
 Prepare input files for CAVIAR:
 
 ```bash
-# Generate the ID/Z-scores input file
+# Generate the ID/Z-scores input file. Select your favourite gene (e.g. gene="ENS00000000000.0")
+gene=""
+Rscript bin/compZscore.R --gene $gene --nominal result/nominals.txt --output tmp/rs_Z.$gene.txt
 
 # Generate the LD matrix 
 

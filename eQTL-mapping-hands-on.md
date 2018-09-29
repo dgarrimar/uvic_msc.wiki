@@ -7,7 +7,7 @@ WSL users should work in a folder under `/c` (e.g. `/c/username/eqtl_mapping`). 
 The Docker Engine should be running. You should run `docker run -v $PWD:$PWD -w $PWD -it dgarrimar/eqtlmapping` to work within the the `dgarrimar/eqtlmapping` container. You can review the Docker [slides]() and [hands-on]() if you have any doubt.
 
 ### Your working directory
-You will work within this [directory](../uvic/data/hands-on/eQTL/). You can simply clone [my GitHub _repo_]() and move to it. The directory contains a `bin` folder with the scripts you will need for your pipeline (remember to give them execution permissions), an `input` folder for the unprocessed and processed input files, a `tmp` folder for intermediate files and a `result` folder for the plots and other result files. 
+You will work within this [directory](). You can simply clone [my GitHub _repo_]() and move to it. The directory contains a `bin` folder with the scripts you will need for your pipeline (remember to give them execution permissions), an `input` folder for the unprocessed and processed input files, a `tmp` folder for intermediate files and a `result` folder for the plots and other result files. 
 
 ### Your pipeline
 
@@ -30,7 +30,7 @@ echo -e "\tdone!"
 
 ```
 
-Once done, make sure that you can run `bash run.sh` to reproduce exactly all your commands.
+Once done, make sure that you can run `bash run.sh` __to reproduce exactly all your commands__.
 
 
 ## 1. _cis_ eQTL mapping
@@ -39,7 +39,7 @@ Once done, make sure that you can run `bash run.sh` to reproduce exactly all you
 
 For eQTL mapping we need gene expression and genotype data from a set of individuals. We may also have covariate information (gender, age, inferred covariates, etc.). In terms of computation, it requires performing thousands of linear regressions (as well as hypothesis testing for the _&beta;'s_ and a multiple testing correcction) in a very fast manner.
 
-___Task 1:___ Have a look to our [input data](../uvic/data/hands-on/eQTL/raw_data): gene expression (RPKM) of all annotated human genes obtained from the [GEUVADIS](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3918453/pdf/nihms512974.pdf) project and genotype data from the [1000G]() project (chr22), both with their corresponding metadata; and also to [QTLtools](https://qtltools.github.io/qtltools/), one of the standard methods for eQTL mapping and the one that we will use during this hands-on.
+___Task 1:___ Have a look to our [input data](): gene expression (RPKM) of all annotated human genes obtained from the [GEUVADIS](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3918453/pdf/nihms512974.pdf) project and genotype data from the [1000G]() project (chr22), both with their corresponding metadata; and also to [QTLtools](https://qtltools.github.io/qtltools/), one of the standard methods for eQTL mapping and the one that we will use during this hands-on.
 
 ### 1.2. Input data preprocessing
 
@@ -387,7 +387,7 @@ QTLtools rtc --vcf input/processed/genotypes.chr22.vcf.gz --bed input/processed/
 
 ```
 
-Explore the output file. Review [QTLtools documentation] to know which information contains each column. ___Q1:___ How many pairs of variants have a RTC value above 0.9? ___Q2:___ In these pairs, we have a GWAS hit and an eQTL. Find the trait to which the GWAS variant is associated, and the gene to which the eQTL is associated. Has this gene any relationship to the disease? Explore the biological databases that you know to gather this information. ___Q3:___ Which consequences, according to the variant effect predictor, do these variants have?
+Explore the output file. Review [QTLtools documentation]() to know which information contains each column. ___Q1:___ How many pairs of variants have a RTC value above 0.9? ___Q2:___ For each pair, we have a GWAS hit and an eQTL. Find the trait/disease to which the GWAS variant is associated, and the gene to which the eQTL is associated. Does this gene has any relationship to the trait/disease? Explore the biological databases that you know to gather more information. ___Q3:___ Which consequences, according to the variant effect predictor, do these variants have? 
 
 Let's plot 
 

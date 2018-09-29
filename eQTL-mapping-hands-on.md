@@ -400,21 +400,19 @@ Prepare input files for CAVIAR:
 ```bash
 # Generate the ID/Z-scores input file. Select your favourite gene (e.g. gene="ENS00000000000.0")
 gene=""
-Rscript bin/compZscore.R --gene $gene --nominal result/nominals.txt --output tmp/rs_Z.$gene.txt
+Rscript bin/compZscore.R --gene $gene --nominal result/nominals.txt --output tmp/rs_Z.$gene.rs_z
 
 # Generate the LD matrix 
-
+plink --r square --snps $(cut -f1 tmp/$gene.rs_z) --vcf input/processed/genotypes.chr22.vcf.gz --out tmp/$gene
 ```
 
-___Task 17:___ Obtain a credible set of causal variants with probability _&rho;_=0.9. 
-
-qnorm(1-(_p_-value/2))
+___Task 17:___ Obtain a credible set of causal variants with probability _&rho;_=0.95. 
 
 ```bash
-
+CAVIAR -z tmp/$gene.rs_z -l tmp/$gene.ld -o results/$gene
 ```
 
-
+Explore the output files. ___Q1:___ How many variants are there in the credible (_&rho;_=0.95) set? For each of these variants, which is the probability to be causal? ___Q2:___ Which are the p-values and effect sizes of these variants? How are they in comparison to the p-values and effect sizes of other variants tested for the same gene? ___Q4:___ Which consequences, according to the variant effect predictor, do these variants have? 
 
 
 

@@ -7,7 +7,7 @@ WSL users should work in a folder under `/c` (e.g. `/c/username/eqtl_mapping`). 
 The Docker Engine should be running. You should run `docker run -v $PWD:$PWD -w $PWD -it dgarrimar/eqtlmapping` to work within the the `dgarrimar/eqtlmapping` container. You can review the Docker [slides]() and [hands-on]() if you have any doubt. __Alternatively, you can install the required tools locally. Instructions are provided in the [Dockerfile](https://github.com/dgarrimar/teaching/blob/master/uvic/AdvBI_2018/docker/Dockerfile).__
 
 ### Your working directory
-You will work within this [directory](https://github.com/dgarrimar/teaching/tree/master/uvic/AdvBI_2018/data/hands-on/eQTL). You can simply clone [my GitHub _repo_](https://github.com/dgarrimar/teaching) and move to it. The directory contains a `bin` folder with the scripts you will need for your pipeline (remember to give them execution permissions), an `input` folder for the unprocessed and processed input files, a `tmp` folder for intermediate files and a `result` folder for the plots and other result files. 
+You will work within this [directory](https://github.com/dgarrimar/teaching/tree/master/uvic/AdvBI_2018/data/hands-on/eQTL). You can simply clone [my GitHub _repo_](https://github.com/dgarrimar/teaching) and go to it. The directory contains a `bin` folder with the scripts you will need for your pipeline (remember to give them execution permissions), an `input` folder for the unprocessed and processed input files, a `tmp` folder for intermediate files and a `result` folder for the plots and other result files. 
 
 ### Your pipeline
 
@@ -47,8 +47,8 @@ We need to modify the input files to select genes and variants of interest, perf
 
 First, let's _prepare_ the genotype file!
 
-___Task 2:___ Subset the input `VCF` file, keeping only __biallelic__ SNPs and _indels_ with __MAF &ge; 0.05__ and those sample IDs for which we have both expression and genotype data data. Also, discard those variants with less than 10 individuals per genotype group. ___Q1:___ What do the `bcftools` options mean?  ___Q2:___ How many variants do you get? ___Q3:___ How many samples do we have before and after subsetting?
-___Hint:___ The genotype file contains information from many samples, but only a subset of them has gene expression data in the GEUVADIS project. Note also that the metadata contains duplicated sample IDs, as gene expression in GEUVADIS is calculated from paired-end RNA-Seq data. Here is the [BCFtools documentation](http://www.htslib.org/doc/bcftools.html).
+___Task 2:___ Subset the input `VCF` file, keeping only __biallelic__ SNPs and _indels_ with __MAF &ge; 0.05__ and those sample IDs for which we have both expression and genotype data data. Also, discard those variants with less than 10 individuals per genotype group. To do that, we will use [bcftools](http://www.htslib.org/doc/bcftools.html). ___Q1:___ What do the `bcftools` options employed mean?  ___Q2:___ How many variants do you get in `input/processed/genotypes.chr22.vcf.gz`? ___Q3:___ How many samples do you have before and after subsetting?
+___Hint:___ The genotype file contains information from many samples, but only a subset of them has gene expression data in the GEUVADIS project. Note also that the metadata contains duplicated sample IDs, as gene expression in GEUVADIS is calculated from paired-end RNA-Seq data. 
 
 ```shell
  

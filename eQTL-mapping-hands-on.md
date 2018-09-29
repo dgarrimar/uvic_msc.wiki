@@ -373,7 +373,7 @@ Use [GOrilla](http://cbl-gorilla.cs.technion.ac.il/) to perform the enrichment. 
 ___Warning:___ We will skip this analysis.
 
 ## 6. eQTL and GWAS co-localization 
-In `input/unprocessed/gwas` you will find the file `gwas.catalog.hg19.merged1.bed`, which contains a parsed version of the [GWAS Catalog](https://www.ebi.ac.uk/gwas/). We will use a method, called [Regulatory Trait Concordance (RTC)](https://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1000895), to ___co-localize___ our eQTLs with the GWAS variants in the Catalog.
+In `input/unprocessed/gwas` you will find the file `gwas.catalog.hg19.merged1.bed`, which contains a parsed version of the [GWAS Catalog](https://www.ebi.ac.uk/gwas/). We will use the [Regulatory Trait Concordance (RTC)](https://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1000895) method to ___co-localize___ our eQTLs with the GWAS variants in the Catalog.
 
 ___Task 16:___ Perform a co-localization analysis. 
 
@@ -399,7 +399,9 @@ Prepare input files for CAVIAR:
 
 ```bash
 # Generate the ID/Z-scores input file
+
 # Generate the LD matrix 
+
 ```
 
 ___Task 17:___ Obtain a credible set of causal variants with probability _&rho;_=0.9. 

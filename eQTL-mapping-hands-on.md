@@ -389,8 +389,6 @@ QTLtools rtc --vcf input/processed/genotypes.chr22.vcf.gz --bed input/processed/
 
 Explore the output file. Review [QTLtools documentation]() to know which information contains each column. ___Q1:___ How many pairs of variants have a RTC value above 0.9? ___Q2:___ For each pair, we have a GWAS hit and an eQTL. Find the trait/disease to which the GWAS variant is associated, and the gene to which the eQTL is associated. Does this gene has any relationship to the trait/disease? Explore the biological databases that you know to gather more information. ___Q3:___ Which consequences, according to the variant effect predictor, do these variants have? 
 
-Let's plot 
-
 
 ## 7. eQTL fine-mapping 
 [CAVIAR](http://www.cell.com/ajhg/fulltext/S0002-9297(16)30439-6) (CAusal Variants Identification in Associated Regions) uses LD structure to model the observed marginal test statistics for each eGene as following a multivariate normal distribution (MVN). Applying this model, CAVIAR can define a credible set containing all causal variants with probability _&rho;_. 
@@ -415,6 +413,6 @@ CAVIAR -z tmp/$gene.rs_z -l tmp/$gene.ld -o results/$gene
 Explore the output files. ___Q1:___ How many variants are there in the credible (_&rho;_=0.95) set? For each of these variants, which is the probability to be causal? ___Q2:___ Which are the p-values and effect sizes of these variants? How are they in comparison to the p-values and effect sizes of other variants tested for the same gene? ___Q4:___ Which consequences, according to the variant effect predictor, do these variants have? 
 
 
-
+___Task 18:___ Generate a [LocusZoom] plot.
 
 

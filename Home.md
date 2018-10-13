@@ -9,7 +9,7 @@
 Make sure your OS fulfills the following requisites:
 - Linux (Ubuntu >=Trusty/14.04, __64-bit__)
 - Mac (OS X El Capitán >=10.11)
-- Windows 10 (build >=16215, __64-bit__ ) 
+- Windows 7/10
 
 ### 1.2. Bash
 #### Linux and Mac

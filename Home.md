@@ -18,7 +18,7 @@ The Bash shell is available on Linux and Mac OS. Read the documentation at Docke
 Use [VirtualBox](https://www.virtual.box.org/) or [VMWare player](https://www.vmware.com/es/products/workstation-player.html) to import this [virtual machine]() with `Ubuntu 18.04` and Docker pre-installed.
 
 
-## 2 Basics of Git and GitHub<a name="basics-of-git-and-github"></a><br>
+## 2. Basics of Git and GitHub<a name="basics-of-git-and-github"></a><br>
 Git is a version control system that enables tracking changes in computer files and coordinating the work on these files among multiple collaborators. GitHub is a web-based hosting service for version control using Git. Learn the basics about them on our [slides]() and [hands-on](https://github.com/dgarrimar/teaching_test/wiki/2.-Git-hands-on).
 
 ## 3. Basics of Docker<a name="basics-of-docker"></a><br>

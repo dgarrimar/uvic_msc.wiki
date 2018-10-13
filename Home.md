@@ -22,7 +22,7 @@ Use [VirtualBox](https://www.virtual.box.org/) or [VMWare player](https://www.vm
 Git is a version control system that enables tracking changes in computer files and coordinating the work on these files among multiple collaborators. GitHub is a web-based hosting service for version control using Git. Learn the basics about them on our [slides]() and [hands-on]().
 
 ### 3. Basics of Docker<a name="basics-of-docker"></a><br>
-Docker is a software that performs operating-system-level virtualization _aka_ containerization. This is an advanced topic and we will only cover the most basic concepts and usage. You can find here our [slides]() and [hands-on]().
+Docker is a software that performs operating-system-level virtualization _aka_ containerization. This is an advanced topic and we will only cover the most basic concepts and usage. You can find here our [slides]() and [hands-on](https://github.com/dgarrimar/teaching_test/wiki/3.-Docker-hands-on).
 
 
 

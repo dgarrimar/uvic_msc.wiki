@@ -2,7 +2,6 @@
 **[1. OS and software prerequisites](#os-and-software-prerequisites)**<br>
 **[2. Basics of Git and Github](#basics-of-git-and-github)**<br>
 **[3. Docker](#basics-of-docker)**<br>
-**[4. Final exercise](#final-exercise)**<br>
 
 
 ## 1. OS and software pre-requisites <a name="os-and-software-prerequisites"></a><br>

@@ -15,7 +15,7 @@ Make sure your OS fulfills the following requisites:
 #### Linux and Mac
 The Bash shell is available on Linux and Mac OS. Read the documentation at Docker website to install [Docker for Ubuntu](https://docs.docker.com/install/linux/docker-ce/ubuntu/) or [Docker for Mac](https://docs.docker.com/docker-for-mac/install/).
 #### Windows
-Use [VirtualBox](https://www.virtual.box.org/) or [VMWare player](https://www.vmware.com/es/products/workstation-player.html) to import this [virtual machine]() with `Ubuntu 18.04` and Docker pre-installed.
+Use [VirtualBox](https://www.virtual.box.org/) or [VMWare player](https://www.vmware.com/es/products/workstation-player.html) to import this [virtual machine]() with `Ubuntu 18.04` and Docker pre-installed. Make sure virtualization is ___enabled___ in the BIOS.
 
 
 ## 2. Basics of Git and GitHub<a name="basics-of-git-and-github"></a><br>

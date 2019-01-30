@@ -2,6 +2,7 @@
 **[1. OS and software prerequisites](#os-and-software-prerequisites)**<br>
 **[2. Basics of Git and Github](#basics-of-git-and-github)**<br>
 **[3. Docker](#basics-of-docker)**<br>
+**[4. eQTL mapping](#eqtl-mapping)**<br>
 
 
 ## 1. OS and software pre-requisites <a name="os-and-software-prerequisites"></a><br>
@@ -24,6 +25,6 @@ Git is a version control system that enables tracking changes in computer files 
 ## 3. Basics of Docker<a name="basics-of-docker"></a><br>
 Docker is a software that performs operating-system-level virtualization _aka_ containerization. This is an advanced topic and we will only cover the most basic concepts and usage. You can find here our [slides](https://docs.google.com/presentation/d/1w9Qsndskr1ll0YxaWqTcK8a5Qm27CYT_jANipIbgQcg/edit?usp=sharing) and [hands-on](https://github.com/dgarrimar/teaching_test/wiki/3.-Docker-hands-on).
 
-
+## 4. eQTL mapping<a name="eqtl-mapping"></a><br>
 
 

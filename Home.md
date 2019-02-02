@@ -26,5 +26,6 @@ Git is a version control system that enables tracking changes in computer files 
 Docker is a software that performs operating-system-level virtualization _aka_ containerization. This is an advanced topic and we will only cover the most basic concepts and usage. You can find here our [slides](https://docs.google.com/presentation/d/1w9Qsndskr1ll0YxaWqTcK8a5Qm27CYT_jANipIbgQcg/edit?usp=sharing) and [hands-on](https://github.com/dgarrimar/uvic_msc/wiki/3.-Docker-hands-on).
 
 ## 4. eQTL mapping<a name="eqtl-mapping"></a><br>
-You can find here some [slides]() and the [hands-on](https://github.com/dgarrimar/uvic_msc/wiki/4.-eQTL-mapping).
+Expression quantitative trait loci (eQTLs) are genomic loci associated to the expression of a given gene. Identifying them allows a better understanding of the mechanisms underlying GWAS associations and gene expression regulation, helping to bridge the gap between genotypes and phenotypes. In our [slides]() we will go over the main topics in eQTL mapping (input data pre-processing, cis and trans mapping, functional analyses, co-localization with GWAS hits, fine-mapping, etc.). Then in our [hands-on](https://github.com/dgarrimar/uvic_msc/wiki/4.-eQTL-mapping), we will build our own eQTL mapping pipeline, to identify and analyze cis expression QTLs in the framework of the GEUVADIS project.
+
 

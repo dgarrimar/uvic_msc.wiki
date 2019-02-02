@@ -26,5 +26,5 @@ Git is a version control system that enables tracking changes in computer files 
 Docker is a software that performs operating-system-level virtualization _aka_ containerization. This is an advanced topic and we will only cover the most basic concepts and usage. You can find here our [slides](https://docs.google.com/presentation/d/1w9Qsndskr1ll0YxaWqTcK8a5Qm27CYT_jANipIbgQcg/edit?usp=sharing) and [hands-on](https://github.com/dgarrimar/teaching_test/wiki/3.-Docker-hands-on).
 
 ## 4. eQTL mapping<a name="eqtl-mapping"></a><br>
-
+You can find here some [slides]() and the [hands-on](https://github.com/dgarrimar/teaching_test/wiki/3.-eQTL-mapping).
 
